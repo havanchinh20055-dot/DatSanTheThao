@@ -45,4 +45,5 @@
     <color name="ds_heart">#FB7185</color>
     <color name="ds_cover_icon">#C6F432</color>
     <color name="ds_star">#FBBF24</color>
+    <color name="ds_scan_line">#C6F432</color>
 </resources>

@@ -13,6 +13,7 @@ import com.google.android.material.snackbar.Snackbar;
 import vn.edu.hau.datsan.R;
 import vn.edu.hau.datsan.ui.common.AccountFragment;
 import vn.edu.hau.datsan.ui.common.TabSwitcher;
+import vn.edu.hau.datsan.ui.scan.ScanActivity;
 
 /** Màn chính của người chơi: Trang chủ · Lịch đặt · [Quét QR] · Yêu thích · Tài khoản. */
 public class PlayerMainActivity extends AppCompatActivity {
@@ -87,8 +88,6 @@ public class PlayerMainActivity extends AppCompatActivity {
     }
 
     public void openScanner() {
-        // Task 7: mở ScanActivity
-        Snackbar.make(findViewById(R.id.container), R.string.coming_soon, Snackbar.LENGTH_SHORT)
-                .setAnchorView(R.id.scanFab).show();
+        ScanActivity.start(this);
     }
 }

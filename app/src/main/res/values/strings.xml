@@ -219,4 +219,31 @@
     <string name="empty_past_msg">Các lượt đã chơi hoặc vắng mặt sẽ hiện ở đây.</string>
     <string name="empty_cancelled_title">Không có lượt đã hủy</string>
     <string name="empty_cancelled_msg">Các lượt bạn hoặc chủ sân hủy sẽ hiện ở đây.</string>
+
+    <!-- Quét QR check-in -->
+    <string name="close">Đóng</string>
+    <string name="scan_title">Quét mã QR tại sân</string>
+    <string name="scan_hint">Hướng camera vào mã QR dán ở sân</string>
+    <string name="scan_pick_image">Chọn ảnh QR từ thư viện</string>
+    <string name="scan_camera_desc">Khung camera để quét mã QR</string>
+    <string name="scan_no_camera">Chưa có quyền dùng camera. Bạn vẫn có thể chọn ảnh mã QR từ thư viện.</string>
+    <string name="scan_no_camera_settings">Quyền camera đang bị tắt. Mở Cài đặt để bật lại, hoặc chọn ảnh mã QR từ thư viện.</string>
+    <string name="scan_allow_camera">Cho phép camera</string>
+    <string name="scan_open_settings">Mở Cài đặt</string>
+    <string name="scan_image_no_qr">Không tìm thấy mã QR trong ảnh này</string>
+    <string name="scan_ok_title">Check-in thành công!</string>
+    <string name="scan_ok_msg">Chúc bạn chơi vui</string>
+    <string name="scan_already_title">Bạn đã check-in rồi</string>
+    <string name="scan_already_msg">Đã check-in lúc %1$s</string>
+    <string name="scan_early_title">Còn sớm một chút</string>
+    <string name="scan_early_msg">Bạn có thể check-in từ %1$s</string>
+    <string name="scan_none_title">Chưa có lượt đặt</string>
+    <string name="scan_none_msg">Bạn không có lượt đặt nào ở sân này lúc này</string>
+    <string name="scan_none_closed_msg">Bạn không có lượt đặt nào ở sân này lúc này. Sân đang tạm đóng nên chưa thể đặt.</string>
+    <string name="scan_invalid_title">Mã QR không hợp lệ</string>
+    <string name="scan_invalid_msg">Đây không phải mã QR của sân trên DatSan. Hãy quét mã dán tại sân.</string>
+    <string name="scan_done">Xong</string>
+    <string name="scan_again">Quét lại</string>
+    <string name="scan_book_court">Đặt sân này</string>
+    <string name="scan_time_line">%1$s · %2$s</string>
 </resources>
