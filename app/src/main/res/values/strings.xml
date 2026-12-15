@@ -246,4 +246,94 @@
     <string name="scan_again">Quét lại</string>
     <string name="scan_book_court">Đặt sân này</string>
     <string name="scan_time_line">%1$s · %2$s</string>
+
+    <!-- Chủ sân: Sân của tôi -->
+    <string name="my_courts_subtitle">%1$d sân · %2$d đang nhận đặt</string>
+    <string name="my_courts_subtitle_empty">Thêm sân để người chơi tìm và đặt</string>
+    <string name="owner_empty_title">Bạn chưa có sân nào</string>
+    <string name="owner_empty_msg">Thêm sân đầu tiên, app sẽ tự tạo mã QR check-in cho sân.</string>
+    <string name="owner_court_meta">%1$s · %2$s · %3$s</string>
+    <string name="owner_court_price">%1$s thường · %2$s giờ vàng</string>
+    <string name="court_closed_pill">Tạm đóng · không nhận đặt</string>
+    <string name="court_open_switch_desc">Nhận đặt sân %1$s</string>
+    <string name="court_add">Thêm sân</string>
+    <string name="court_qr">Mã QR</string>
+    <string name="court_edit">Sửa</string>
+    <string name="court_opened">Sân đã mở lại, người chơi có thể đặt</string>
+    <string name="court_closed_msg">Đã tạm đóng sân. Người chơi sẽ không thấy sân này</string>
+    <string name="later">Để sau</string>
+
+    <!-- Chủ sân: Thêm / sửa sân -->
+    <string name="court_add_title">Thêm sân</string>
+    <string name="court_edit_title">Sửa sân</string>
+    <string name="court_photo_pick">Chọn ảnh</string>
+    <string name="court_photo_change">Đổi ảnh</string>
+    <string name="court_photo_remove">Bỏ ảnh, dùng bìa minh họa</string>
+    <string name="court_photo_hint">Không bắt buộc. Chưa có ảnh thì app dùng bìa minh họa theo môn.</string>
+    <string name="court_photo_failed">Không đọc được ảnh này, hãy thử ảnh khác</string>
+    <string name="court_name_hint">Tên sân</string>
+    <string name="court_sport_label">Môn</string>
+    <string name="court_type_label">Loại sân</string>
+    <string name="court_address_hint">Địa chỉ</string>
+    <string name="court_district_hint">Quận</string>
+    <string name="court_price_label">Giá mỗi giờ</string>
+    <string name="court_price_normal_hint">Giờ thường</string>
+    <string name="court_price_peak_hint">Giờ vàng</string>
+    <string name="court_price_note">Giờ vàng: 17:00–22:00 hằng ngày. Giá giờ vàng không thấp hơn giờ thường.</string>
+    <string name="court_amenities_label">Tiện ích</string>
+    <string name="court_save">Lưu sân</string>
+    <string name="court_added">Đã thêm %1$s</string>
+    <string name="court_saved">Đã lưu thay đổi của %1$s</string>
+    <string name="err_court_name">Nhập tên sân</string>
+    <string name="err_court_name_long">Tên sân tối đa %1$d ký tự</string>
+    <string name="err_pick_sport">Chọn môn của sân</string>
+    <string name="err_pick_type">Chọn loại sân</string>
+    <string name="err_court_address">Nhập địa chỉ sân</string>
+    <string name="err_court_district">Chọn quận</string>
+    <string name="err_price_required">Nhập giá</string>
+    <string name="err_price_invalid">Giá không hợp lệ</string>
+    <string name="err_price_too_high">Tối đa 10.000.000đ</string>
+    <string name="err_peak_below_normal">Không thấp hơn giờ thường</string>
+    <string name="discard_title">Bỏ thay đổi?</string>
+    <string name="discard_msg">Những gì bạn vừa nhập sẽ không được lưu.</string>
+    <string name="discard_keep">Tiếp tục sửa</string>
+    <string name="discard_confirm">Bỏ thay đổi</string>
+    <string name="court_delete">Xóa sân</string>
+    <string name="court_delete_title">Xóa sân này?</string>
+    <string name="court_delete_msg">Sân sẽ biến mất khỏi danh sách và không thể đặt hay quét mã nữa. Lịch sử đặt và doanh thu cũ vẫn được giữ.</string>
+    <string name="court_deleted">Đã xóa %1$s</string>
+    <string name="court_delete_blocked_title">Chưa thể xóa sân</string>
+    <string name="court_delete_blocked_msg">Sân còn lượt đặt sắp tới. Bạn có thể tạm đóng sân để ngừng nhận lượt mới; các lượt đã đặt vẫn giữ nguyên.</string>
+    <string name="court_delete_blocked_closed_msg">Sân còn lượt đặt sắp tới nên chưa xóa được. Hãy xóa sau khi các lượt này kết thúc.</string>
+    <string name="court_close_instead">Tạm đóng sân</string>
+
+    <!-- Chủ sân: Mã QR -->
+    <string name="court_qr_title">Mã QR check-in</string>
+    <string name="court_qr_print_hint">In và dán mã này tại sân</string>
+    <string name="court_qr_closed_note">Sân đang tạm đóng</string>
+    <string name="court_qr_explain">Người chơi quét mã khi tới sân để check-in lượt đặt của mình.</string>
+    <string name="court_qr_desc">Mã QR check-in của %1$s</string>
+    <string name="court_qr_save">Lưu ảnh vào máy</string>
+    <string name="court_qr_share">Chia sẻ / In</string>
+    <string name="court_qr_saved">Đã lưu vào thư mục Ảnh › DatSan</string>
+    <string name="court_qr_save_failed">Không lưu được ảnh, hãy thử lại</string>
+    <string name="court_qr_save_denied">Cần quyền bộ nhớ để lưu ảnh</string>
+    <string name="court_qr_share_failed">Không tạo được ảnh để chia sẻ</string>
+    <string name="court_qr_share_text">Mã QR check-in của %1$s</string>
+    <string name="court_qr_poster_note">Quét mã khi tới sân để check-in lượt đặt</string>
+
+    <string-array name="districts_hanoi">
+        <item>Ba Đình</item>
+        <item>Bắc Từ Liêm</item>
+        <item>Cầu Giấy</item>
+        <item>Đống Đa</item>
+        <item>Hà Đông</item>
+        <item>Hai Bà Trưng</item>
+        <item>Hoàn Kiếm</item>
+        <item>Hoàng Mai</item>
+        <item>Long Biên</item>
+        <item>Nam Từ Liêm</item>
+        <item>Tây Hồ</item>
+        <item>Thanh Xuân</item>
+    </string-array>
 </resources>

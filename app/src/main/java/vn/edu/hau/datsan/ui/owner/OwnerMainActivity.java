@@ -38,7 +38,7 @@ public class OwnerMainActivity extends AppCompatActivity {
         } else if (itemId == R.id.nav_schedule) {
             tabs.show("schedule", () -> PlaceholderFragment.of(getString(R.string.nav_schedule)));
         } else if (itemId == R.id.nav_courts) {
-            tabs.show("courts", () -> PlaceholderFragment.of(getString(R.string.nav_my_courts)));
+            tabs.show("courts", MyCourtsFragment::new);
         } else if (itemId == R.id.nav_stats) {
             tabs.show("stats", () -> PlaceholderFragment.of(getString(R.string.nav_stats)));
         } else if (itemId == R.id.nav_account) {

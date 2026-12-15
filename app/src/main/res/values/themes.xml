@@ -198,6 +198,19 @@
         <item name="endIconTint">@color/ds_text_tertiary</item>
     </style>
 
+    <!-- Ô chọn từ danh sách (quận) -->
+    <style name="Widget.DatSan.TextInput.Dropdown" parent="Widget.Material3.TextInputLayout.FilledBox.ExposedDropdownMenu">
+        <item name="boxBackgroundColor">@color/ds_field_bg</item>
+        <item name="boxStrokeWidth">0dp</item>
+        <item name="boxStrokeWidthFocused">2dp</item>
+        <item name="boxCornerRadiusTopStart">14dp</item>
+        <item name="boxCornerRadiusTopEnd">14dp</item>
+        <item name="boxCornerRadiusBottomStart">14dp</item>
+        <item name="boxCornerRadiusBottomEnd">14dp</item>
+        <item name="startIconTint">@color/ds_text_tertiary</item>
+        <item name="endIconTint">@color/ds_text_tertiary</item>
+    </style>
+
     <style name="Widget.DatSan.Chip" parent="Widget.Material3.Chip.Filter">
         <item name="chipBackgroundColor">@color/chip_bg_selector</item>
         <item name="android:textColor">@color/chip_text_selector</item>
