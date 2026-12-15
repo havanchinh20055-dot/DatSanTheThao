@@ -43,4 +43,13 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="ic_launcher_background">#16A34A</color>
+
+    <!-- Task 5: thẻ sân, bìa, nút nổi trên ảnh -->
+    <color name="ds_rating_bg">#FFFFFF</color>
+    <color name="ds_rating_fg">#15803D</color>
+    <color name="ds_overlay_btn">#EBFFFFFF</color>
+    <color name="ds_overlay_icon">#14231A</color>
+    <color name="ds_heart">#E11D48</color>
+    <color name="ds_cover_icon">#FFFFFF</color>
+    <color name="ds_star">#F59E0B</color>
 </resources>

@@ -33,6 +33,7 @@
         <activity
             android:name=".ui.player.PlayerMainActivity"
             android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.player.CourtDetailActivity" />
         <activity
             android:name=".ui.owner.OwnerMainActivity"
             android:windowSoftInputMode="adjustResize" />

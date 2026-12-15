@@ -30,8 +30,9 @@
         <item name="colorErrorContainer">@color/ds_bad_bg</item>
 
         <!-- Phông chữ Be Vietnam Pro cho toàn app -->
-        <item name="android:fontFamily">@font/be_vietnam_pro</item>
-        <item name="fontFamily">@font/be_vietnam_pro</item>
+        <!-- Phông mặc định đặt qua kiểu TextView (không đặt android:fontFamily ở theme,
+             vì như vậy sẽ đè độ đậm của từng textAppearance) -->
+        <item name="android:textViewStyle">@style/Widget.DatSan.TextView</item>
         <item name="textAppearanceDisplaySmall">@style/TextAppearance.DatSan.DisplaySmall</item>
         <item name="textAppearanceHeadlineMedium">@style/TextAppearance.DatSan.HeadlineMedium</item>
         <item name="textAppearanceHeadlineSmall">@style/TextAppearance.DatSan.HeadlineSmall</item>
@@ -55,6 +56,7 @@
         <item name="materialButtonStyle">@style/Widget.DatSan.Button</item>
         <item name="textInputStyle">@style/Widget.DatSan.TextInput</item>
         <item name="chipStyle">@style/Widget.DatSan.Chip</item>
+        <item name="bottomSheetDialogTheme">@style/ThemeOverlay.DatSan.BottomSheetDialog</item>
 
         <!-- Thanh hệ thống trong suốt, nội dung tràn viền -->
         <item name="android:statusBarColor">@android:color/transparent</item>
@@ -257,5 +259,79 @@
     <style name="ShapeAppearance.DatSan.Circle" parent="">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">50%</item>
+    </style>
+
+    <!-- Task 5 -->
+    <!-- Nút tròn nổi trên ảnh bìa (quay lại, yêu thích) -->
+    <style name="Widget.DatSan.IconButton.Overlay" parent="Widget.Material3.Button.IconButton.Filled">
+        <item name="backgroundTint">@color/ds_overlay_btn</item>
+        <item name="iconTint">@color/ds_overlay_icon</item>
+        <item name="iconSize">20dp</item>
+        <item name="android:minWidth">40dp</item>
+        <item name="android:minHeight">40dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:insetLeft">0dp</item>
+        <item name="android:insetRight">0dp</item>
+        <item name="android:padding">10dp</item>
+        <item name="iconPadding">0dp</item>
+        <item name="iconGravity">textStart</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.DatSan.Circle</item>
+    </style>
+
+    <!-- Nút vuông bo góc cạnh ô tìm kiếm -->
+    <style name="Widget.DatSan.IconButton.Field" parent="Widget.Material3.Button.IconButton.Filled">
+        <item name="backgroundTint">@color/ds_field_bg</item>
+        <item name="iconTint">@color/ds_text</item>
+        <item name="iconSize">22dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:insetLeft">0dp</item>
+        <item name="android:insetRight">0dp</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.DatSan.Field</item>
+    </style>
+    <style name="ShapeAppearance.DatSan.Field" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">14dp</item>
+    </style>
+
+    <!-- Chip chỉ để hiển thị (loại sân, tiện ích) -->
+    <style name="Widget.DatSan.Chip.Info" parent="Widget.Material3.Chip.Assist">
+        <item name="chipBackgroundColor">@color/ds_card</item>
+        <item name="android:textColor">@color/ds_text</item>
+        <item name="chipIconTint">@color/ds_accent_strong</item>
+        <item name="chipIconSize">18dp</item>
+        <item name="chipStrokeWidth">0dp</item>
+        <item name="chipCornerRadius">999dp</item>
+        <item name="chipMinHeight">36dp</item>
+        <item name="android:clickable">false</item>
+        <item name="android:focusable">false</item>
+        <item name="android:textAppearance">@style/TextAppearance.DatSan.LabelMedium</item>
+    </style>
+
+    <!-- Bảng trượt từ dưới lên -->
+    <style name="ThemeOverlay.DatSan.BottomSheetDialog" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/Widget.DatSan.BottomSheet</item>
+        <!-- Giữ đúng màu nền ds_bg, không phủ màu theo độ cao -->
+        <item name="elevationOverlayEnabled">false</item>
+        <item name="materialButtonStyle">@style/Widget.DatSan.Button</item>
+        <item name="enableEdgeToEdge">true</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">@bool/ds_light_bars</item>
+    </style>
+    <style name="Widget.DatSan.BottomSheet" parent="Widget.Material3.BottomSheet.Modal">
+        <item name="backgroundTint">@color/ds_bg</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.DatSan.SheetTop</item>
+    </style>
+    <style name="ShapeAppearance.DatSan.SheetTop" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeTopLeft">28dp</item>
+        <item name="cornerSizeTopRight">28dp</item>
+        <item name="cornerSizeBottomLeft">0dp</item>
+        <item name="cornerSizeBottomRight">0dp</item>
+    </style>
+
+    <style name="Widget.DatSan.TextView" parent="android:Widget.TextView">
+        <item name="android:textAppearance">@style/TextAppearance.DatSan.BodyMedium</item>
     </style>
 </resources>

@@ -87,6 +87,7 @@
     <string name="nav_schedule">Lịch đặt</string>
     <string name="nav_my_courts">Sân của tôi</string>
     <string name="nav_stats">Thống kê</string>
+    <string name="court_not_found">Không tìm thấy sân này</string>
     <string name="coming_soon">Đang xây dựng</string>
 
     <!-- Tài khoản -->
@@ -96,4 +97,69 @@
     <string name="theme_dark">Tối</string>
     <string name="logout">Đăng xuất</string>
     <string name="logout_confirm">Bạn muốn đăng xuất khỏi tài khoản này?</string>
+
+    <!-- Task 5: Trang chủ, chi tiết sân, yêu thích -->
+    <string name="greet_morning">Chào buổi sáng 👋</string>
+    <string name="greet_noon">Chào buổi trưa 👋</string>
+    <string name="greet_afternoon">Chào buổi chiều 👋</string>
+    <string name="greet_evening">Chào buổi tối 👋</string>
+    <string name="home_question">Hôm nay chơi gì, %1$s?</string>
+    <string name="search_hint">Tìm sân, địa chỉ, quận…</string>
+    <string name="filter_open">Mở bộ lọc</string>
+    <string name="home_section">Sân cho bạn</string>
+    <plurals name="court_count">
+        <item quantity="other">%1$d sân</item>
+    </plurals>
+    <string name="per_hour">/giờ</string>
+    <string name="slots_free">Còn %1$d khung trống</string>
+    <string name="slots_full">Hôm nay đã kín</string>
+    <string name="court_closed">Tạm đóng</string>
+    <string name="rating_short">%1$.1f</string>
+    <string name="fav_add">Thêm vào yêu thích</string>
+    <string name="fav_remove">Bỏ yêu thích</string>
+    <string name="fav_added">Đã thêm vào Yêu thích</string>
+    <string name="fav_removed">Đã bỏ khỏi Yêu thích</string>
+    <string name="undo">Hoàn tác</string>
+    <string name="empty_search_title">Không tìm thấy sân phù hợp</string>
+    <string name="empty_search_msg">Thử từ khoá khác hoặc bỏ bớt bộ lọc nhé.</string>
+    <string name="empty_search_action">Xoá bộ lọc</string>
+    <string name="empty_courts_title">Chưa có sân nào</string>
+    <string name="empty_courts_msg">Các chủ sân chưa mở sân nào để đặt.</string>
+
+    <string name="filter_title">Bộ lọc</string>
+    <string name="filter_price">Giá giờ thường</string>
+    <string name="filter_price_range">%1$s – %2$s</string>
+    <string name="filter_free_today">Chỉ sân còn trống hôm nay</string>
+    <string name="filter_free_today_desc">Ẩn các sân đã kín lịch trong ngày</string>
+    <string name="filter_sort">Sắp xếp</string>
+    <string name="sort_default">Phù hợp</string>
+    <string name="sort_price_asc">Giá thấp trước</string>
+    <string name="sort_price_desc">Giá cao trước</string>
+    <string name="sort_rating">Điểm cao nhất</string>
+    <string name="filter_reset">Đặt lại</string>
+    <string name="filter_apply">Áp dụng</string>
+
+    <string name="rating_full">%1$.1f (%2$d đánh giá)</string>
+    <string name="price_normal">Giờ thường</string>
+    <string name="price_peak">Giờ vàng %1$02d:00–%2$02d:00</string>
+    <string name="price_per_hour">%1$s/giờ</string>
+    <string name="open_hours">Mở cửa %1$02d:00 – %2$02d:00 hằng ngày</string>
+    <string name="amenities">Tiện ích</string>
+    <string name="today_free">Hôm nay còn %1$d khung trống</string>
+    <string name="today_next">Gần nhất lúc %1$02d:00</string>
+    <string name="today_full">Hôm nay đã kín lịch</string>
+    <string name="today_full_desc">Bạn có thể đặt cho những ngày tới</string>
+    <string name="closed_title">Sân đang tạm đóng</string>
+    <string name="closed_desc">Chủ sân tạm ngưng nhận đặt sân này</string>
+    <string name="price_from">Từ</string>
+    <string name="book_now">Đặt sân</string>
+
+    <string name="fav_title">Yêu thích</string>
+    <string name="fav_subtitle">Những sân bạn đã lưu</string>
+    <plurals name="fav_count">
+        <item quantity="other">%1$d sân bạn đã lưu</item>
+    </plurals>
+    <string name="empty_fav_title">Chưa có sân yêu thích</string>
+    <string name="empty_fav_msg">Nhấn biểu tượng trái tim trên thẻ sân để lưu lại sân bạn hay chơi.</string>
+    <string name="empty_fav_action">Khám phá sân</string>
 </resources>

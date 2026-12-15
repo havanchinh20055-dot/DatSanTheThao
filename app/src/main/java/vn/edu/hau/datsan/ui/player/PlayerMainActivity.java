@@ -37,14 +37,19 @@ public class PlayerMainActivity extends AppCompatActivity {
 
     void showTab(int itemId) {
         if (itemId == R.id.nav_home) {
-            tabs.show("home", () -> PlaceholderFragment.of(getString(R.string.nav_home)));
+            tabs.show("home", HomeFragment::new);
         } else if (itemId == R.id.nav_bookings) {
             tabs.show("bookings", () -> PlaceholderFragment.of(getString(R.string.nav_bookings)));
         } else if (itemId == R.id.nav_favorites) {
-            tabs.show("favorites", () -> PlaceholderFragment.of(getString(R.string.nav_favorites)));
+            tabs.show("favorites", FavoritesFragment::new);
         } else if (itemId == R.id.nav_account) {
             tabs.show("account", AccountFragment::new);
         }
+    }
+
+    /** Chuyển tab từ trong một tab khác (ví dụ "Khám phá sân" ở Yêu thích). */
+    public void selectTab(int itemId) {
+        nav.setSelectedItemId(itemId);
     }
 
     void openScanner() {

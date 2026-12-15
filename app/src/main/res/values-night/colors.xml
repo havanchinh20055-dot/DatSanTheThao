@@ -37,4 +37,12 @@
     <color name="cover_tennis_end">#1F150A</color>
     <color name="cover_pickleball_start">#1B2A45</color>
     <color name="cover_pickleball_end">#0E1626</color>
+
+    <color name="ds_rating_bg">#C6F432</color>
+    <color name="ds_rating_fg">#0E1113</color>
+    <color name="ds_overlay_btn">#80000000</color>
+    <color name="ds_overlay_icon">#FFFFFF</color>
+    <color name="ds_heart">#FB7185</color>
+    <color name="ds_cover_icon">#C6F432</color>
+    <color name="ds_star">#FBBF24</color>
 </resources>

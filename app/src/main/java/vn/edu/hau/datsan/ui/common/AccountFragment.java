@@ -81,7 +81,8 @@ public class AccountFragment extends Fragment {
                 ? R.string.role_owner : R.string.role_player);
     }
 
-    private static String initial(User u) {
+    /** Chữ cái đầu của tên gọi, dùng cho ảnh đại diện. */
+    public static String initial(User u) {
         String s = u.shortName();
         return s.isEmpty() ? "?" : s.substring(0, 1).toUpperCase();
     }

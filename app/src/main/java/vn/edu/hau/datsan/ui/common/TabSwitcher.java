@@ -33,7 +33,9 @@ public class TabSwitcher {
         } else {
             tx.show(f);
         }
-        tx.commit();
+        // commitNow: thực hiện ngay, để lần gọi kế tiếp tìm thấy fragment vừa thêm
+        // (commit() bất đồng bộ từng làm tab bị thêm hai lần).
+        tx.commitNow();
         current = tag;
     }
 
