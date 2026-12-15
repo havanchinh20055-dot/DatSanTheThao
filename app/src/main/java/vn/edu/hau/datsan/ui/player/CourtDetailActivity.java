@@ -196,9 +196,7 @@ public class CourtDetailActivity extends AppCompatActivity {
     }
 
     void openBooking() {
-        // Task 6: mở màn chọn giờ (BookingActivity)
-        Snackbar.make(findViewById(R.id.root), R.string.coming_soon, Snackbar.LENGTH_SHORT)
-                .setAnchorView(R.id.bottomBar).show();
+        if (court != null && court.open) BookingActivity.start(this, courtId);
     }
 
     private void setStatusIconsDark(boolean dark) {

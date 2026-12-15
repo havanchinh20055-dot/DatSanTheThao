@@ -75,7 +75,7 @@
     <string name="password_reset_done">Đã đặt lại mật khẩu, hãy đăng nhập lại</string>
     <string name="code_resent">Đã gửi mã mới</string>
     <string name="ok">Đã hiểu</string>
-    <string name="cancel">Huỷ</string>
+    <string name="cancel">Hủy</string>
 
     <!-- Điều hướng -->
     <string name="nav_home">Trang chủ</string>
@@ -162,4 +162,61 @@
     <string name="empty_fav_title">Chưa có sân yêu thích</string>
     <string name="empty_fav_msg">Nhấn biểu tượng trái tim trên thẻ sân để lưu lại sân bạn hay chơi.</string>
     <string name="empty_fav_action">Khám phá sân</string>
+
+    <!-- Task 6: Đặt sân, Lịch đặt của tôi -->
+    <string name="booking_title">Chọn giờ chơi</string>
+    <string name="legend_free">Trống</string>
+    <string name="legend_taken">Đã đặt</string>
+    <string name="legend_mine">Của bạn</string>
+    <string name="legend_selected">Bạn chọn</string>
+    <string name="legend_past">Đã qua</string>
+    <string name="slot_taken">Đã đặt</string>
+    <string name="slot_mine">Của bạn</string>
+    <string name="slot_desc">%1$s, %2$s</string>
+    <string name="slot_free_desc">trống, %1$s</string>
+    <string name="slot_selected_desc">đang chọn</string>
+    <string name="slot_past_desc">đã qua</string>
+    <string name="booking_pick_hint">Chọn khung giờ để đặt</string>
+    <string name="booking_summary">%1$d giờ · %2$s</string>
+    <string name="booking_continue">Tiếp tục</string>
+    <string name="booking_peak_note">Khung %1$s–%2$s tính giá giờ vàng</string>
+    <string name="not_contiguous">Chỉ chọn được các khung giờ liền nhau</string>
+    <string name="selection_dropped">Khung giờ bạn chọn vừa có người đặt hoặc đã qua, hãy chọn lại</string>
+    <string name="day_today">Hôm nay</string>
+
+    <string name="confirm_title">Xác nhận đặt sân</string>
+    <string name="confirm_peak">Giờ vàng</string>
+    <string name="confirm_total">Tổng cộng</string>
+    <string name="confirm_pay_at_court">Thanh toán tại sân khi đến chơi. Có thể hủy miễn phí trước giờ chơi 2 tiếng.</string>
+    <string name="confirm_button">Xác nhận đặt</string>
+    <string name="book_ok">Đặt sân thành công! Hẹn gặp bạn ở sân</string>
+    <string name="book_conflict">Rất tiếc, khung giờ vừa có người đặt. Lưới giờ đã được cập nhật.</string>
+    <string name="book_closed">Sân vừa tạm đóng, chưa thể đặt</string>
+
+    <string name="my_bookings_title">Lịch đặt của tôi</string>
+    <string name="tab_upcoming">Sắp tới</string>
+    <string name="tab_past">Đã qua</string>
+    <string name="tab_cancelled">Đã hủy</string>
+    <string name="ticket_not_checked_in">Chưa check-in</string>
+    <string name="ticket_free_cancel">Hủy miễn phí trước 2 giờ</string>
+    <string name="ticket_checkin_from">Check-in từ %1$s</string>
+    <string name="ticket_checked_in">Đã check-in</string>
+    <string name="ticket_absent">Vắng mặt</string>
+    <string name="ticket_cancelled">Đã hủy</string>
+    <string name="ticket_cancelled_owner">Chủ sân đã hủy</string>
+    <string name="ticket_cancel">Hủy</string>
+    <string name="ticket_scan">Quét QR</string>
+    <string name="cancel_title">Hủy lượt đặt này?</string>
+    <string name="cancel_msg">%1$s\n%2$s · %3$s</string>
+    <string name="cancel_confirm">Hủy lượt đặt</string>
+    <string name="keep">Giữ lại</string>
+    <string name="cancel_done">Đã hủy lượt đặt</string>
+    <string name="cancel_too_late">Đã quá hạn hủy (phải hủy trước giờ chơi 2 tiếng)</string>
+    <string name="empty_upcoming_title">Chưa có lịch sắp tới</string>
+    <string name="empty_upcoming_msg">Đặt sân ngay để giữ chỗ cho trận đấu tiếp theo.</string>
+    <string name="empty_upcoming_action">Tìm sân</string>
+    <string name="empty_past_title">Chưa có lượt chơi nào</string>
+    <string name="empty_past_msg">Các lượt đã chơi hoặc vắng mặt sẽ hiện ở đây.</string>
+    <string name="empty_cancelled_title">Không có lượt đã hủy</string>
+    <string name="empty_cancelled_msg">Các lượt bạn hoặc chủ sân hủy sẽ hiện ở đây.</string>
 </resources>

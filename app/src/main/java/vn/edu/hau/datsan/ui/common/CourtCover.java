@@ -24,6 +24,8 @@ import vn.edu.hau.datsan.data.model.Sport;
 public class CourtCover extends ViewGroup {
     private static final float ICON_RATIO = 0.40f;
     private static final float WATERMARK_RATIO = 1.25f;
+    private static final float SMALL_ICON_RATIO = 0.58f;
+    private static final int SMALL_DP = 80;
 
     private final ImageView watermark;
     private final ImageView icon;
@@ -88,7 +90,10 @@ public class CourtCover extends ViewGroup {
         int w = MeasureSpec.getSize(widthSpec);
         int h = MeasureSpec.getSize(heightSpec);
         setMeasuredDimension(w, h);
-        int s = (int) (h * ICON_RATIO);
+        // Bìa nhỏ (ví dụ trên vé): bỏ hình mờ, phóng to hình chính cho dễ nhìn.
+        boolean small = h < getResources().getDisplayMetrics().density * SMALL_DP;
+        watermark.setVisibility(small ? GONE : VISIBLE);
+        int s = (int) (h * (small ? SMALL_ICON_RATIO : ICON_RATIO));
         int b = (int) (h * WATERMARK_RATIO);
         exact(icon, s, s);
         exact(watermark, b, b);
