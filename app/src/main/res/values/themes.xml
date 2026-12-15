@@ -169,6 +169,19 @@
         <item name="android:letterSpacing">0</item>
         <item name="android:textColor">@color/ds_bad_fg</item>
         <item name="rippleColor">@color/ds_bad_bg</item>
+        <item name="iconTint">@color/ds_bad_fg</item>
+    </style>
+
+    <!-- Nút viền đỏ cho thao tác phá huỷ đứng riêng (đăng xuất, xoá sân) -->
+    <style name="Widget.DatSan.Button.DangerOutlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">52dp</item>
+        <item name="cornerRadius">14dp</item>
+        <item name="android:textAppearance">@style/TextAppearance.DatSan.LabelLarge</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textColor">@color/ds_bad_fg</item>
+        <item name="iconTint">@color/ds_bad_fg</item>
+        <item name="strokeColor">@color/ds_bad_fg</item>
+        <item name="rippleColor">@color/ds_bad_bg</item>
     </style>
 
     <style name="Widget.DatSan.TextInput" parent="Widget.Material3.TextInputLayout.FilledBox">
@@ -192,5 +205,57 @@
         <item name="checkedIconVisible">false</item>
         <item name="chipIconTint">@color/chip_text_selector</item>
         <item name="android:textAppearance">@style/TextAppearance.DatSan.LabelMedium</item>
+    </style>
+
+    <!-- Nhóm lựa chọn dạng viên thuốc trượt (vai trò, chế độ sáng/tối, kỳ thống kê) -->
+    <style name="Widget.DatSan.SegmentTabs" parent="Widget.Material3.TabLayout">
+        <item name="android:background">@android:color/transparent</item>
+        <item name="tabIndicator">@drawable/bg_segment_indicator</item>
+        <item name="tabIndicatorColor">@color/ds_segment_on</item>
+        <item name="tabIndicatorGravity">stretch</item>
+        <item name="tabIndicatorFullWidth">true</item>
+        <item name="tabIndicatorAnimationMode">elastic</item>
+        <item name="tabMode">fixed</item>
+        <item name="tabGravity">fill</item>
+        <item name="tabInlineLabel">true</item>
+        <item name="tabRippleColor">@null</item>
+        <item name="tabTextColor">@color/ds_text_secondary</item>
+        <item name="tabSelectedTextColor">@color/ds_text</item>
+        <item name="tabIconTint">@color/segment_tab_selector</item>
+        <item name="tabTextAppearance">@style/TextAppearance.DatSan.Segment</item>
+        <item name="tabMinWidth">0dp</item>
+        <item name="tabPaddingStart">8dp</item>
+        <item name="tabPaddingEnd">8dp</item>
+    </style>
+
+    <style name="TextAppearance.DatSan.Segment" parent="TextAppearance.DatSan.LabelLarge">
+        <item name="textAllCaps">false</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <style name="Widget.DatSan.SegmentBox" parent="">
+        <item name="android:background">@drawable/bg_segment</item>
+        <item name="android:padding">4dp</item>
+    </style>
+
+    <style name="Widget.DatSan.BottomNav" parent="Widget.Material3.BottomNavigationView">
+        <item name="android:background">@color/ds_nav_bg</item>
+        <item name="backgroundTint">@color/ds_nav_bg</item>
+        <item name="itemIconTint">@color/nav_item_selector</item>
+        <item name="itemTextColor">@color/nav_item_selector</item>
+        <item name="itemActiveIndicatorStyle">@style/Widget.DatSan.BottomNav.Indicator</item>
+        <item name="itemTextAppearanceActive">@style/TextAppearance.DatSan.LabelSmall</item>
+        <item name="itemTextAppearanceInactive">@style/TextAppearance.DatSan.LabelSmall</item>
+        <item name="labelVisibilityMode">labeled</item>
+        <item name="elevation">8dp</item>
+    </style>
+
+    <style name="Widget.DatSan.BottomNav.Indicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/ds_accent_soft</item>
+    </style>
+
+    <style name="ShapeAppearance.DatSan.Circle" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
     </style>
 </resources>

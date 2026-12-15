@@ -15,4 +15,85 @@
     <string name="amenity_drinks">Nước uống</string>
     <string name="amenity_rental">Cho thuê dụng cụ</string>
     <string name="amenity_wifi">Wi-Fi</string>
+
+    <!-- Vai trò -->
+    <string name="role_player">Người chơi</string>
+    <string name="role_owner">Chủ sân</string>
+
+    <!-- Đăng nhập / đăng ký -->
+    <string name="login_title">Chào mừng trở lại</string>
+    <string name="login_subtitle">Đăng nhập để đặt sân nhanh hơn</string>
+    <string name="hint_login">Số điện thoại hoặc email</string>
+    <string name="hint_password">Mật khẩu</string>
+    <string name="hint_password_confirm">Nhập lại mật khẩu</string>
+    <string name="hint_full_name">Họ và tên</string>
+    <string name="hint_phone">Số điện thoại</string>
+    <string name="hint_email">Email</string>
+    <string name="forgot_password">Quên mật khẩu?</string>
+    <string name="action_login">Đăng nhập</string>
+    <string name="no_account">Chưa có tài khoản?</string>
+    <string name="action_register">Đăng ký</string>
+    <string name="register_title">Tạo tài khoản</string>
+    <string name="register_subtitle">Chọn vai trò phù hợp, mỗi tài khoản chỉ có một vai trò</string>
+    <string name="have_account">Đã có tài khoản?</string>
+    <string name="back">Quay lại</string>
+
+    <string name="err_login_empty">Nhập số điện thoại hoặc email</string>
+    <string name="err_password_empty">Nhập mật khẩu</string>
+    <string name="err_account_not_found">Không tìm thấy tài khoản này</string>
+    <string name="err_wrong_password">Mật khẩu không đúng</string>
+    <string name="err_wrong_role">Tài khoản này là tài khoản %1$s</string>
+    <string name="err_name_empty">Nhập họ và tên</string>
+    <string name="err_phone_invalid">Số điện thoại gồm 10 số, bắt đầu bằng 0</string>
+    <string name="err_email_invalid">Email chưa đúng định dạng</string>
+    <string name="err_password_short">Mật khẩu tối thiểu 6 ký tự</string>
+    <string name="err_password_mismatch">Mật khẩu nhập lại không khớp</string>
+    <string name="err_phone_taken">Số điện thoại này đã được đăng ký</string>
+    <string name="err_email_taken">Email này đã được đăng ký</string>
+
+    <!-- Quên mật khẩu -->
+    <string name="forgot_title">Quên mật khẩu</string>
+    <string name="forgot_step">Bước %1$d/3</string>
+    <string name="forgot_step1_desc">Nhập số điện thoại hoặc email của tài khoản. Chúng tôi sẽ gửi mã xác thực 6 số.</string>
+    <string name="forgot_send_code">Gửi mã</string>
+    <string name="forgot_step2_desc">Mã 6 số đã được gửi tới thông báo trên điện thoại. Mã có hiệu lực trong 5 phút.</string>
+    <string name="hint_code">Mã xác thực</string>
+    <string name="forgot_verify">Xác nhận mã</string>
+    <string name="forgot_resend">Gửi lại mã</string>
+    <string name="forgot_step3_desc">Đặt mật khẩu mới cho tài khoản %1$s.</string>
+    <string name="hint_new_password">Mật khẩu mới</string>
+    <string name="forgot_save">Lưu mật khẩu mới</string>
+    <string name="err_code_wrong">Mã không đúng</string>
+    <string name="err_code_expired">Mã đã hết hạn, hãy gửi lại mã</string>
+    <string name="err_code_too_many">Bạn đã nhập sai 5 lần, hãy gửi lại mã mới</string>
+    <string name="err_code_format">Mã gồm 6 chữ số</string>
+    <string name="otp_dialog_title">Mã xác thực của bạn</string>
+    <string name="otp_dialog_message">Ứng dụng chưa được phép gửi thông báo nên mã được hiển thị ở đây:\n\n%1$s\n\nMã có hiệu lực trong 5 phút.</string>
+    <string name="otp_channel_name">Mã xác thực</string>
+    <string name="otp_notification_title">Mã đặt lại mật khẩu: %1$s</string>
+    <string name="otp_notification_text">Mã có hiệu lực trong 5 phút. Không chia sẻ mã này cho ai.</string>
+    <string name="password_reset_done">Đã đặt lại mật khẩu, hãy đăng nhập lại</string>
+    <string name="code_resent">Đã gửi mã mới</string>
+    <string name="ok">Đã hiểu</string>
+    <string name="cancel">Huỷ</string>
+
+    <!-- Điều hướng -->
+    <string name="nav_home">Trang chủ</string>
+    <string name="nav_bookings">Lịch đặt</string>
+    <string name="nav_scan">Quét QR</string>
+    <string name="nav_favorites">Yêu thích</string>
+    <string name="nav_account">Tài khoản</string>
+    <string name="nav_dashboard">Tổng quan</string>
+    <string name="nav_schedule">Lịch đặt</string>
+    <string name="nav_my_courts">Sân của tôi</string>
+    <string name="nav_stats">Thống kê</string>
+    <string name="coming_soon">Đang xây dựng</string>
+
+    <!-- Tài khoản -->
+    <string name="theme_title">Giao diện</string>
+    <string name="theme_system">Theo hệ thống</string>
+    <string name="theme_light">Sáng</string>
+    <string name="theme_dark">Tối</string>
+    <string name="logout">Đăng xuất</string>
+    <string name="logout_confirm">Bạn muốn đăng xuất khỏi tài khoản này?</string>
 </resources>
