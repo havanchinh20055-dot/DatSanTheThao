@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">Đặt Sân</string>
+
+    <!-- Môn thể thao -->
+    <string name="sport_all">Tất cả</string>
+    <string name="sport_football">Bóng đá</string>
+    <string name="sport_badminton">Cầu lông</string>
+    <string name="sport_tennis">Tennis</string>
+    <string name="sport_pickleball">Pickleball</string>
+
+    <!-- Tiện ích -->
+    <string name="amenity_parking">Gửi xe</string>
+    <string name="amenity_lights">Đèn đêm</string>
+    <string name="amenity_shower">Phòng tắm</string>
+    <string name="amenity_drinks">Nước uống</string>
+    <string name="amenity_rental">Cho thuê dụng cụ</string>
+    <string name="amenity_wifi">Wi-Fi</string>
+</resources>

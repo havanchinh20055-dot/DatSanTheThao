@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <style name="Theme.DatSan" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Vai trò màu Material 3, ánh xạ từ bảng màu ds_* (đổi theo sáng/tối) -->
+        <item name="colorPrimary">@color/ds_accent</item>
+        <item name="colorOnPrimary">@color/ds_on_accent</item>
+        <item name="colorPrimaryContainer">@color/ds_accent_soft</item>
+        <item name="colorOnPrimaryContainer">@color/ds_text</item>
+        <item name="colorSecondary">@color/ds_accent_strong</item>
+        <item name="colorOnSecondary">@color/ds_on_accent</item>
+        <item name="colorSecondaryContainer">@color/ds_accent_soft</item>
+        <item name="colorOnSecondaryContainer">@color/ds_text</item>
+        <item name="colorTertiary">@color/ds_wait_fg</item>
+        <item name="colorTertiaryContainer">@color/ds_wait_bg</item>
+        <item name="android:colorBackground">@color/ds_bg</item>
+        <item name="colorOnBackground">@color/ds_text</item>
+        <item name="colorSurface">@color/ds_bg</item>
+        <item name="colorOnSurface">@color/ds_text</item>
+        <item name="colorSurfaceVariant">@color/ds_segment_bg</item>
+        <item name="colorOnSurfaceVariant">@color/ds_text_secondary</item>
+        <item name="colorSurfaceContainerLowest">@color/ds_card</item>
+        <item name="colorSurfaceContainerLow">@color/ds_card</item>
+        <item name="colorSurfaceContainer">@color/ds_card</item>
+        <item name="colorSurfaceContainerHigh">@color/ds_card</item>
+        <item name="colorSurfaceContainerHighest">@color/ds_field_bg</item>
+        <item name="colorOutline">@color/ds_slot_border</item>
+        <item name="colorOutlineVariant">@color/ds_divider</item>
+        <item name="colorError">@color/ds_bad_fg</item>
+        <item name="colorErrorContainer">@color/ds_bad_bg</item>
+
+        <!-- Phông chữ Be Vietnam Pro cho toàn app -->
+        <item name="android:fontFamily">@font/be_vietnam_pro</item>
+        <item name="fontFamily">@font/be_vietnam_pro</item>
+        <item name="textAppearanceDisplaySmall">@style/TextAppearance.DatSan.DisplaySmall</item>
+        <item name="textAppearanceHeadlineMedium">@style/TextAppearance.DatSan.HeadlineMedium</item>
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.DatSan.HeadlineSmall</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.DatSan.TitleLarge</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.DatSan.TitleMedium</item>
+        <item name="textAppearanceTitleSmall">@style/TextAppearance.DatSan.TitleSmall</item>
+        <item name="textAppearanceBodyLarge">@style/TextAppearance.DatSan.BodyLarge</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.DatSan.BodyMedium</item>
+        <item name="textAppearanceBodySmall">@style/TextAppearance.DatSan.BodySmall</item>
+        <item name="textAppearanceLabelLarge">@style/TextAppearance.DatSan.LabelLarge</item>
+        <item name="textAppearanceLabelMedium">@style/TextAppearance.DatSan.LabelMedium</item>
+        <item name="textAppearanceLabelSmall">@style/TextAppearance.DatSan.LabelSmall</item>
+
+        <!-- Hình dạng bo góc -->
+        <item name="shapeAppearanceCornerSmall">@style/ShapeAppearance.DatSan.Small</item>
+        <item name="shapeAppearanceCornerMedium">@style/ShapeAppearance.DatSan.Medium</item>
+        <item name="shapeAppearanceCornerLarge">@style/ShapeAppearance.DatSan.Large</item>
+
+        <!-- Kiểu mặc định của các thành phần -->
+        <item name="materialCardViewStyle">@style/Widget.DatSan.Card</item>
+        <item name="materialButtonStyle">@style/Widget.DatSan.Button</item>
+        <item name="textInputStyle">@style/Widget.DatSan.TextInput</item>
+        <item name="chipStyle">@style/Widget.DatSan.Chip</item>
+
+        <!-- Thanh hệ thống trong suốt, nội dung tràn viền -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">@bool/ds_light_bars</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">@bool/ds_light_bars</item>
+    </style>
+
+    <!-- Màn hình khởi động -->
+    <style name="Theme.DatSan.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/ds_bg</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_logo</item>
+        <item name="postSplashScreenTheme">@style/Theme.DatSan</item>
+    </style>
+
+    <!-- Chữ -->
+    <style name="TextAppearance.DatSan.DisplaySmall" parent="TextAppearance.Material3.DisplaySmall">
+        <item name="fontFamily">@font/be_vietnam_pro_extrabold</item>
+        <item name="android:fontFamily">@font/be_vietnam_pro_extrabold</item>
+    </style>
+    <style name="TextAppearance.DatSan.HeadlineMedium" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="fontFamily">@font/be_vietnam_pro_extrabold</item>
+        <item name="android:fontFamily">@font/be_vietnam_pro_extrabold</item>
+        <item name="android:textSize">26sp</item>
+    </style>
+    <style name="TextAppearance.DatSan.HeadlineSmall" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="fontFamily">@font/be_vietnam_pro_extrabold</item>
+        <item name="android:fontFamily">@font/be_vietnam_pro_extrabold</item>
+        <item name="android:textSize">22sp</item>
+    </style>
+    <style name="TextAppearance.DatSan.TitleLarge" parent="TextAppearance.Material3.TitleLarge">
+        <item name="fontFamily">@font/be_vietnam_pro_bold</item>
+        <item name="android:fontFamily">@font/be_vietnam_pro_bold</item>
+        <item name="android:textSize">20sp</item>
+    </style>
+    <style name="TextAppearance.DatSan.TitleMedium" parent="TextAppearance.Material3.TitleMedium">
+        <item name="fontFamily">@font/be_vietnam_pro_bold</item>
+        <item name="android:fontFamily">@font/be_vietnam_pro_bold</item>
+    </style>
+    <style name="TextAppearance.DatSan.TitleSmall" parent="TextAppearance.Material3.TitleSmall">
+        <item name="fontFamily">@font/be_vietnam_pro_semibold</item>
+        <item name="android:fontFamily">@font/be_vietnam_pro_semibold</item>
+    </style>
+    <style name="TextAppearance.DatSan.BodyLarge" parent="TextAppearance.Material3.BodyLarge">
+        <item name="fontFamily">@font/be_vietnam_pro_regular</item>
+        <item name="android:fontFamily">@font/be_vietnam_pro_regular</item>
+    </style>
+    <style name="TextAppearance.DatSan.BodyMedium" parent="TextAppearance.Material3.BodyMedium">
+        <item name="fontFamily">@font/be_vietnam_pro_regular</item>
+        <item name="android:fontFamily">@font/be_vietnam_pro_regular</item>
+    </style>
+    <style name="TextAppearance.DatSan.BodySmall" parent="TextAppearance.Material3.BodySmall">
+        <item name="fontFamily">@font/be_vietnam_pro_regular</item>
+        <item name="android:fontFamily">@font/be_vietnam_pro_regular</item>
+    </style>
+    <style name="TextAppearance.DatSan.LabelLarge" parent="TextAppearance.Material3.LabelLarge">
+        <item name="fontFamily">@font/be_vietnam_pro_bold</item>
+        <item name="android:fontFamily">@font/be_vietnam_pro_bold</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+    <style name="TextAppearance.DatSan.LabelMedium" parent="TextAppearance.Material3.LabelMedium">
+        <item name="fontFamily">@font/be_vietnam_pro_semibold</item>
+        <item name="android:fontFamily">@font/be_vietnam_pro_semibold</item>
+    </style>
+    <style name="TextAppearance.DatSan.LabelSmall" parent="TextAppearance.Material3.LabelSmall">
+        <item name="fontFamily">@font/be_vietnam_pro_semibold</item>
+        <item name="android:fontFamily">@font/be_vietnam_pro_semibold</item>
+    </style>
+
+    <!-- Hình dạng -->
+    <style name="ShapeAppearance.DatSan.Small" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">10dp</item>
+    </style>
+    <style name="ShapeAppearance.DatSan.Medium" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">16dp</item>
+    </style>
+    <style name="ShapeAppearance.DatSan.Large" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">24dp</item>
+    </style>
+
+    <!-- Thành phần -->
+    <style name="Widget.DatSan.Card" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardBackgroundColor">@color/ds_card</item>
+        <item name="cardCornerRadius">18dp</item>
+        <item name="cardElevation">@dimen/card_elevation</item>
+        <item name="strokeColor">@color/ds_card_stroke</item>
+        <item name="strokeWidth">@dimen/card_stroke</item>
+    </style>
+
+    <style name="Widget.DatSan.Button" parent="Widget.Material3.Button">
+        <item name="android:minHeight">52dp</item>
+        <item name="cornerRadius">14dp</item>
+        <item name="android:textAppearance">@style/TextAppearance.DatSan.LabelLarge</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+    <style name="Widget.DatSan.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">52dp</item>
+        <item name="cornerRadius">14dp</item>
+        <item name="android:textAppearance">@style/TextAppearance.DatSan.LabelLarge</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="strokeColor">@color/ds_accent</item>
+    </style>
+    <style name="Widget.DatSan.Button.Text" parent="Widget.Material3.Button.TextButton">
+        <item name="android:textAppearance">@style/TextAppearance.DatSan.LabelMedium</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+    <style name="Widget.DatSan.Button.Danger" parent="Widget.Material3.Button.TextButton">
+        <item name="android:textAppearance">@style/TextAppearance.DatSan.LabelMedium</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textColor">@color/ds_bad_fg</item>
+        <item name="rippleColor">@color/ds_bad_bg</item>
+    </style>
+
+    <style name="Widget.DatSan.TextInput" parent="Widget.Material3.TextInputLayout.FilledBox">
+        <item name="boxBackgroundColor">@color/ds_field_bg</item>
+        <item name="boxStrokeWidth">0dp</item>
+        <item name="boxStrokeWidthFocused">2dp</item>
+        <item name="boxCornerRadiusTopStart">14dp</item>
+        <item name="boxCornerRadiusTopEnd">14dp</item>
+        <item name="boxCornerRadiusBottomStart">14dp</item>
+        <item name="boxCornerRadiusBottomEnd">14dp</item>
+        <item name="startIconTint">@color/ds_text_tertiary</item>
+        <item name="endIconTint">@color/ds_text_tertiary</item>
+    </style>
+
+    <style name="Widget.DatSan.Chip" parent="Widget.Material3.Chip.Filter">
+        <item name="chipBackgroundColor">@color/chip_bg_selector</item>
+        <item name="android:textColor">@color/chip_text_selector</item>
+        <item name="chipStrokeWidth">0dp</item>
+        <item name="chipCornerRadius">999dp</item>
+        <item name="chipMinHeight">38dp</item>
+        <item name="checkedIconVisible">false</item>
+        <item name="chipIconTint">@color/chip_text_selector</item>
+        <item name="android:textAppearance">@style/TextAppearance.DatSan.LabelMedium</item>
+    </style>
+</resources>
