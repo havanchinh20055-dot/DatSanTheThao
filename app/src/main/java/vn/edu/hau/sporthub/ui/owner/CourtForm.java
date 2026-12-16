@@ -13,6 +13,12 @@ public final class CourtForm {
     public enum Field { NAME, SPORT, ADDRESS, PRICE, HOURS, IMAGE_URL }
 
     public static final int NAME_MAX = 60;
+
+    /** Khớp giới hạn trong firestore.rules. */
+
+    public static final int ADDRESS_MAX = 200;
+
+    public static final int IMAGE_URL_MAX = 1000;
     /** Giá tối đa một giờ: 10.000.000đ (chặn gõ thừa số 0). */
     public static final long PRICE_MAX = 10_000_000L;
     /** Ô giờ 30 phút; đặt tối thiểu 60 phút, nên sân phải mở ít nhất 60 phút. */
@@ -37,6 +43,8 @@ public final class CourtForm {
         }
         if (address == null || address.trim().isEmpty()) {
             e.put(Field.ADDRESS, R.string.err_address_required);
+        } else if (address.trim().length() > ADDRESS_MAX) {
+            e.put(Field.ADDRESS, R.string.err_address_too_long);
         }
         Long p = parsePrice(price);
         if (p == null || p <= 0 || p > PRICE_MAX) {
@@ -46,7 +54,8 @@ public final class CourtForm {
             e.put(Field.HOURS, R.string.err_hours_invalid);
         }
         String url = imageUrl == null ? "" : imageUrl.trim();
-        if (!url.isEmpty() && !url.startsWith("http://") && !url.startsWith("https://")) {
+        if (!url.isEmpty() && (url.length() > IMAGE_URL_MAX
+                || (!url.startsWith("http://") && !url.startsWith("https://")))) {
             e.put(Field.IMAGE_URL, R.string.err_image_url_invalid);
         }
         return e;

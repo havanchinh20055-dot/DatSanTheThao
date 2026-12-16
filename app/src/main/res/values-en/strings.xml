@@ -128,4 +128,28 @@
     <string name="court_open_hours">Open %1$s – %2$s</string>
     <string name="court_booking_title">Booking</string>
     <string name="court_booking_coming">Picking a time slot arrives in phase 3</string>
+
+    <!-- Booking (phase 3) -->
+    <string name="err_slot_taken">Someone just booked this time. Please pick another.</string>
+    <string name="err_court_unavailable">This court is no longer taking bookings or its hours changed.</string>
+    <string name="err_cannot_cancel">This booking can no longer be cancelled.</string>
+    <string name="err_address_too_long">Address can be at most 200 characters</string>
+    <string-array name="weekdays_short">
+        <item>Mon</item>
+        <item>Tue</item>
+        <item>Wed</item>
+        <item>Thu</item>
+        <item>Fri</item>
+        <item>Sat</item>
+        <item>Sun</item>
+    </string-array>
+    <string-array name="weekdays_long">
+        <item>Monday</item>
+        <item>Tuesday</item>
+        <item>Wednesday</item>
+        <item>Thursday</item>
+        <item>Friday</item>
+        <item>Saturday</item>
+        <item>Sunday</item>
+    </string-array>
 </resources>

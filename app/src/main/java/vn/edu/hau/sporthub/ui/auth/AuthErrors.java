@@ -8,7 +8,10 @@ import com.google.firebase.auth.FirebaseAuthException;
 import com.google.firebase.firestore.FirebaseFirestoreException;
 
 import vn.edu.hau.sporthub.R;
+import vn.edu.hau.sporthub.data.repository.BookingNotCancellableException;
+import vn.edu.hau.sporthub.data.repository.CourtUnavailableException;
 import vn.edu.hau.sporthub.data.repository.NetworkTimeoutException;
+import vn.edu.hau.sporthub.data.repository.SlotTakenException;
 
 /** Đổi lỗi của Firebase sang câu thông báo người dùng hiểu được (id chuỗi, có bản vi và en). */
 public final class AuthErrors {
@@ -17,6 +20,21 @@ public final class AuthErrors {
 
     @StringRes
     public static int messageFor(@Nullable Exception e) {
+        // Lỗi ném ra trong transaction có thể bị Firestore bọc lại: tìm trong cả chuỗi nguyên nhân.
+        for (Throwable t = e; t != null; t = t.getCause()) {
+            if (t instanceof SlotTakenException) {
+                return R.string.err_slot_taken;
+            }
+            if (t instanceof CourtUnavailableException) {
+                return R.string.err_court_unavailable;
+            }
+            if (t instanceof BookingNotCancellableException) {
+                return R.string.err_cannot_cancel;
+            }
+            if (t.getCause() == t) {
+                break;
+            }
+        }
         if (e instanceof FirebaseNetworkException || e instanceof NetworkTimeoutException) {
             return R.string.err_no_network;
         }

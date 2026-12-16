@@ -8,7 +8,10 @@ import com.google.firebase.firestore.FirebaseFirestoreException.Code;
 import org.junit.Test;
 
 import vn.edu.hau.sporthub.R;
+import vn.edu.hau.sporthub.data.repository.BookingNotCancellableException;
+import vn.edu.hau.sporthub.data.repository.CourtUnavailableException;
 import vn.edu.hau.sporthub.data.repository.NetworkTimeoutException;
+import vn.edu.hau.sporthub.data.repository.SlotTakenException;
 
 public class AuthErrorsTest {
     @Test
@@ -34,5 +37,12 @@ public class AuthErrorsTest {
     @Test
     public void writeTimeoutMapsToNoConnection() {
         assertEquals(R.string.err_no_network, AuthErrors.messageFor(new NetworkTimeoutException()));
+    }
+
+    @Test
+    public void bookingErrorsFoundThroughCauses() {
+        assertEquals(R.string.err_slot_taken, AuthErrors.messageFor(new RuntimeException(new SlotTakenException())));
+        assertEquals(R.string.err_court_unavailable, AuthErrors.messageFor(new CourtUnavailableException()));
+        assertEquals(R.string.err_cannot_cancel, AuthErrors.messageFor(new BookingNotCancellableException()));
     }
 }

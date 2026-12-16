@@ -129,4 +129,28 @@
     <string name="court_open_hours">Mở cửa %1$s – %2$s</string>
     <string name="court_booking_title">Đặt sân</string>
     <string name="court_booking_coming">Chọn giờ đặt sân sẽ có ở giai đoạn 3</string>
+
+    <!-- Đặt sân (giai đoạn 3) -->
+    <string name="err_slot_taken">Khung giờ vừa có người đặt. Chọn giờ khác nhé.</string>
+    <string name="err_court_unavailable">Sân không còn nhận đặt hoặc đã đổi giờ mở cửa.</string>
+    <string name="err_cannot_cancel">Lượt này không còn hủy được.</string>
+    <string name="err_address_too_long">Địa chỉ tối đa 200 ký tự</string>
+    <string-array name="weekdays_short">
+        <item>T2</item>
+        <item>T3</item>
+        <item>T4</item>
+        <item>T5</item>
+        <item>T6</item>
+        <item>T7</item>
+        <item>CN</item>
+    </string-array>
+    <string-array name="weekdays_long">
+        <item>Thứ Hai</item>
+        <item>Thứ Ba</item>
+        <item>Thứ Tư</item>
+        <item>Thứ Năm</item>
+        <item>Thứ Sáu</item>
+        <item>Thứ Bảy</item>
+        <item>Chủ nhật</item>
+    </string-array>
 </resources>
