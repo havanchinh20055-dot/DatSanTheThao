@@ -4,4 +4,8 @@
     <dimen name="card_elevation">3dp</dimen>
     <dimen name="card_stroke">0dp</dimen>
     <dimen name="bottom_nav_height">72dp</dimen>
+    <dimen name="sched_hour_col">52dp</dimen>
+    <dimen name="sched_row">56dp</dimen>
+    <dimen name="sched_gap">4dp</dimen>
+    <dimen name="sched_col_min">120dp</dimen>
 </resources>

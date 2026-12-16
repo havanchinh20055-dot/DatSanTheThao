@@ -36,7 +36,7 @@ public class OwnerMainActivity extends AppCompatActivity {
         if (itemId == R.id.nav_dashboard) {
             tabs.show("dashboard", () -> PlaceholderFragment.of(getString(R.string.nav_dashboard)));
         } else if (itemId == R.id.nav_schedule) {
-            tabs.show("schedule", () -> PlaceholderFragment.of(getString(R.string.nav_schedule)));
+            tabs.show("schedule", ScheduleFragment::new);
         } else if (itemId == R.id.nav_courts) {
             tabs.show("courts", MyCourtsFragment::new);
         } else if (itemId == R.id.nav_stats) {

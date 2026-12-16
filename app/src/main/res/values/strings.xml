@@ -336,4 +336,35 @@
         <item>Tây Hồ</item>
         <item>Thanh Xuân</item>
     </string-array>
+    <!-- Lịch đặt (chủ sân) -->
+    <string name="sched_waiting">Chờ</string>
+    <string name="sched_arrived">Đã đến</string>
+    <string name="sched_absent">Vắng mặt</string>
+    <string name="sched_subtitle">%1$s · %2$d lượt</string>
+    <string name="sched_subtitle_none">%1$s · chưa có lượt</string>
+    <string name="sched_court_deleted">%1$s (đã xóa)</string>
+    <string name="sched_empty_title">Chưa có sân để xếp lịch</string>
+    <string name="sched_empty_msg">Thêm sân ở mục Sân của tôi, lượt đặt của người chơi sẽ hiện ở đây.</string>
+    <string name="sched_cell_desc">%1$s, %2$s, %3$s, %4$s</string>
+    <string name="bd_status_waiting">Chờ check-in</string>
+    <string name="bd_status_arrived">Đã đến</string>
+    <string name="bd_status_absent">Vắng mặt</string>
+    <string name="bd_status_cancelled">Đã hủy</string>
+    <string name="bd_customer">Khách đặt</string>
+    <string name="bd_call">Gọi</string>
+    <string name="bd_call_desc">Gọi cho %1$s</string>
+    <string name="bd_money">Tiền sân</string>
+    <string name="bd_money_value">%1$s · trả tại sân</string>
+    <string name="bd_booked_at">Đặt lúc</string>
+    <string name="bd_checked_in_at">Check-in lúc</string>
+    <string name="bd_check_in">Check-in hộ</string>
+    <string name="bd_cancel">Hủy lượt đặt</string>
+    <string name="bd_cancel_title">Hủy lượt đặt này?</string>
+    <string name="bd_cancel_msg">%1$s sẽ không còn giữ sân lúc %2$s (%3$s). Khung giờ được mở lại cho người khác đặt.</string>
+    <string name="bd_cancel_confirm">Hủy lượt</string>
+    <string name="bd_checked_in_msg">Đã check-in cho %1$s</string>
+    <string name="bd_cancelled_msg">Đã hủy lượt của %1$s</string>
+    <string name="bd_action_failed">Không thực hiện được, lượt đặt vừa thay đổi. Hãy xem lại.</string>
+    <string name="bd_hint_too_early">Check-in mở từ %1$s</string>
+    <string name="bd_hint_ended">Đã qua giờ chơi</string>
 </resources>
