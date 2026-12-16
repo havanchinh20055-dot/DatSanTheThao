@@ -4,6 +4,7 @@ import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.FirebaseFirestore;
 
 import vn.edu.hau.sporthub.data.repository.AuthRepository;
+import vn.edu.hau.sporthub.data.repository.BookingRepository;
 import vn.edu.hau.sporthub.data.repository.CourtRepository;
 import vn.edu.hau.sporthub.data.repository.UserRepository;
 
@@ -15,6 +16,7 @@ public final class ServiceLocator {
     private static AuthRepository auth;
     private static UserRepository users;
     private static CourtRepository courts;
+    private static BookingRepository bookings;
 
     private ServiceLocator() {
     }
@@ -38,5 +40,12 @@ public final class ServiceLocator {
             courts = new CourtRepository(FirebaseFirestore.getInstance());
         }
         return courts;
+    }
+
+    public static BookingRepository bookings() {
+        if (bookings == null) {
+            bookings = new BookingRepository(FirebaseFirestore.getInstance());
+        }
+        return bookings;
     }
 }

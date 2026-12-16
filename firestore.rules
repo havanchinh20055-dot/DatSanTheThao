@@ -15,7 +15,9 @@ service cloud.firestore {
         && d.pricePerHour is int && d.pricePerHour > 0 && d.pricePerHour <= 10000000
         && d.openMinute is int && d.closeMinute is int
         && d.openMinute >= 0 && d.closeMinute <= 1440 && d.closeMinute - d.openMinute >= 60
-        && d.imageUrl is string && d.active is bool;
+        && d.openMinute % 30 == 0 && d.closeMinute % 30 == 0
+        && d.address.size() <= 200
+        && d.imageUrl is string && d.imageUrl.size() <= 1000 && d.active is bool;
     }
 
     // Hồ sơ người dùng: ai đăng nhập cũng đọc được (chủ sân cần tên/SĐT người đặt),
@@ -43,6 +45,64 @@ service cloud.firestore {
         && request.resource.data.ownerId == resource.data.ownerId && validCourt(request.resource.data);
       allow delete: if false;
     }
-    // bookings, slots chưa có luật nên bị chặn tới giai đoạn 3.
+
+    function courtDoc(id) { return get(/databases/$(database)/documents/courts/$(id)).data; }
+    function bookingAfter(id) { return getAfter(/databases/$(database)/documents/bookings/$(id)).data; }
+    function slotPath(courtId, date, minute) {
+      return /databases/$(database)/documents/slots/$(courtId + '_' + date + '_' + string(minute));
+    }
+    // Lượt đặt hợp lệ: đúng các trường Kế hoạch, ô 30 phút, tối thiểu 60 phút, trong ngày.
+    function validBooking(d) {
+      return d.keys().hasOnly(['courtId', 'courtName', 'ownerId', 'userId', 'userName', 'date', 'startMinute',
+                               'endMinute', 'totalPrice', 'status', 'createdAt', 'checkedInAt'])
+        && d.courtId is string && d.courtName is string && d.userName is string
+        && d.date is string && d.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && d.startMinute is int && d.endMinute is int && d.startMinute % 30 == 0 && d.endMinute % 30 == 0
+        && d.startMinute >= 0 && d.endMinute <= 1440 && d.endMinute - d.startMinute >= 60
+        && d.totalPrice is int && d.totalPrice >= 0;
+    }
+    // Lượt đặt: người đặt và chủ sân đọc được; người khác không.
+    match /bookings/{bookingId} {
+      // resource == null: transaction đặt sân đọc thử id chưa tồn tại để biết lượt đã ghi chưa.
+      allow read: if signedIn() && (resource == null || resource.data.userId == request.auth.uid
+                                    || resource.data.ownerId == request.auth.uid);
+      // Tạo: đứng tên mình, BOOKED, đúng chủ của sân đang hoạt động, và ô đầu, ô cuối đã được giữ
+      // cho chính lượt này trong cùng transaction (chặn lượt đặt không giữ ô).
+      allow create: if signedIn() && validBooking(request.resource.data)
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.status == 'BOOKED' && request.resource.data.checkedInAt == null
+        && request.resource.data.createdAt == request.time
+        && courtDoc(request.resource.data.courtId).active == true
+        && courtDoc(request.resource.data.courtId).ownerId == request.resource.data.ownerId
+        && getAfter(slotPath(request.resource.data.courtId, request.resource.data.date,
+                             request.resource.data.startMinute)).data.bookingId == bookingId
+        && getAfter(slotPath(request.resource.data.courtId, request.resource.data.date,
+                             request.resource.data.endMinute - 30)).data.bookingId == bookingId;
+      // Sửa: chỉ người đặt, chỉ từ BOOKED sang CANCELLED hoặc CHECKED_IN (kèm giờ check-in).
+      allow update: if signedIn() && resource.data.userId == request.auth.uid && resource.data.status == 'BOOKED'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'checkedInAt'])
+        && ((request.resource.data.status == 'CANCELLED' && request.resource.data.checkedInAt == null)
+            || (request.resource.data.status == 'CHECKED_IN' && request.resource.data.checkedInAt == request.time));
+      allow delete: if false;
+    }
+    // Ô 30 phút: "khóa" để không ai đặt trùng. Chỉ tạo khi chưa tồn tại (ghi đè = update, bị chặn),
+    // id phải khớp nội dung, và trỏ tới lượt BOOKED của chính người tạo bao trùm ô này.
+    match /slots/{slotId} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['courtId', 'date', 'minute', 'bookingId'])
+        && request.resource.data.minute is int
+        && slotId == request.resource.data.courtId + '_' + request.resource.data.date + '_'
+                     + string(request.resource.data.minute)
+        && bookingAfter(request.resource.data.bookingId).userId == request.auth.uid
+        && bookingAfter(request.resource.data.bookingId).status == 'BOOKED'
+        && bookingAfter(request.resource.data.bookingId).courtId == request.resource.data.courtId
+        && bookingAfter(request.resource.data.bookingId).date == request.resource.data.date
+        && request.resource.data.minute >= bookingAfter(request.resource.data.bookingId).startMinute
+        && request.resource.data.minute < bookingAfter(request.resource.data.bookingId).endMinute;
+      allow delete: if signedIn()
+        && get(/databases/$(database)/documents/bookings/$(resource.data.bookingId)).data.userId == request.auth.uid;
+      allow update: if false;
+    }
   }
 }
