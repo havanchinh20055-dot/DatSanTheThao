@@ -398,4 +398,21 @@
     <string name="stats_absence_desc">Tỉ lệ vắng mặt %1$s</string>
     <string name="stats_chart_desc">Biểu đồ doanh thu %1$s, cao nhất %2$s: %3$s. Chạm vào cột để xem số tiền.</string>
     <string name="stats_chart_empty_desc">Biểu đồ doanh thu %1$s, chưa có doanh thu.</string>
+    <!-- Tài khoản: sửa hồ sơ, đổi mật khẩu -->
+    <string name="acc_edit_profile">Sửa hồ sơ</string>
+    <string name="acc_change_password">Đổi mật khẩu</string>
+    <string name="acc_hint_name">Họ và tên</string>
+    <string name="acc_hint_phone">Số điện thoại</string>
+    <string name="acc_hint_email">Email</string>
+    <string name="acc_email_locked">Email dùng để khôi phục mật khẩu, không đổi ở đây</string>
+    <string name="acc_save">Lưu thay đổi</string>
+    <string name="acc_hint_current">Mật khẩu hiện tại</string>
+    <string name="acc_hint_new">Mật khẩu mới</string>
+    <string name="acc_hint_confirm">Nhập lại mật khẩu mới</string>
+    <string name="acc_err_name_long">Họ tên tối đa %1$d ký tự</string>
+    <string name="acc_err_current_empty">Nhập mật khẩu hiện tại</string>
+    <string name="acc_err_same_password">Mật khẩu mới phải khác mật khẩu cũ</string>
+    <string name="acc_err_confirm_empty">Nhập lại mật khẩu mới</string>
+    <string name="acc_profile_saved">Đã lưu hồ sơ</string>
+    <string name="acc_password_changed">Đã đổi mật khẩu</string>
 </resources>

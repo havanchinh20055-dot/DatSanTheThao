@@ -263,9 +263,9 @@ public class HomeFragment extends Fragment implements CourtAdapter.Listener {
     // --- CourtAdapter.Listener ---
 
     @Override
-    public void onOpen(Court court) {
+    public void onOpen(Court court, View card) {
         hideKeyboard();
-        CourtDetailActivity.start(requireContext(), court.id);
+        CourtDetailActivity.start(requireActivity(), court.id, card);
     }
 
     @Override

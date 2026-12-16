@@ -1,11 +1,14 @@
 package vn.edu.hau.datsan.ui.player;
 
+import android.app.Activity;
+import android.app.ActivityOptions;
 import android.content.Context;
 import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.view.HapticFeedbackConstants;
 import android.view.View;
+import android.view.Window;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -24,6 +27,8 @@ import com.google.android.material.button.MaterialButton;
 import com.google.android.material.chip.Chip;
 import com.google.android.material.chip.ChipGroup;
 import com.google.android.material.snackbar.Snackbar;
+import com.google.android.material.transition.platform.MaterialContainerTransform;
+import com.google.android.material.transition.platform.MaterialContainerTransformSharedElementCallback;
 
 import java.time.LocalDateTime;
 
@@ -40,6 +45,7 @@ import vn.edu.hau.datsan.util.TimeRules;
 /** Chi tiết sân: bìa lớn, thông tin, tiện ích, giá, tình trạng hôm nay, nút Đặt sân. */
 public class CourtDetailActivity extends AppCompatActivity {
     public static final String EXTRA_COURT_ID = "court_id";
+    private static final String EXTRA_SHARED = "shared";
 
     private long courtId;
     private long userId;
@@ -52,12 +58,41 @@ public class CourtDetailActivity extends AppCompatActivity {
         ctx.startActivity(new Intent(ctx, CourtDetailActivity.class).putExtra(EXTRA_COURT_ID, courtId));
     }
 
+    /** Mở chi tiết với hiệu ứng thẻ sân nở thành màn chi tiết (Material container transform). */
+    public static void start(Activity from, long courtId, View card) {
+        Intent i = new Intent(from, CourtDetailActivity.class).putExtra(EXTRA_COURT_ID, courtId)
+                .putExtra(EXTRA_SHARED, true);
+        ActivityOptions o = ActivityOptions.makeSceneTransitionAnimation(from, card, transitionName(courtId));
+        from.startActivity(i, o.toBundle());
+    }
+
+    public static String transitionName(long courtId) {
+        return "court_" + courtId;
+    }
+
+    private MaterialContainerTransform containerTransform(long ms) {
+        MaterialContainerTransform t = new MaterialContainerTransform();
+        t.addTarget(android.R.id.content);
+        t.setDuration(ms);
+        t.setAllContainerColors(ContextCompat.getColor(this, R.color.ds_bg));
+        t.setFadeMode(MaterialContainerTransform.FADE_MODE_THROUGH);
+        return t;
+    }
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        courtId = getIntent().getLongExtra(EXTRA_COURT_ID, -1);
+        boolean shared = getIntent().getBooleanExtra(EXTRA_SHARED, false);
+        if (shared) {
+            getWindow().requestFeature(Window.FEATURE_ACTIVITY_TRANSITIONS);
+            setEnterSharedElementCallback(new MaterialContainerTransformSharedElementCallback());
+            getWindow().setSharedElementEnterTransition(containerTransform(420));
+            getWindow().setSharedElementReturnTransition(containerTransform(300));
+        }
         EdgeToEdge.enable(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_court_detail);
-        courtId = getIntent().getLongExtra(EXTRA_COURT_ID, -1);
+        if (shared) findViewById(android.R.id.content).setTransitionName(transitionName(courtId));
         userId = new SessionManager(this).userId();
         lightBars = getResources().getBoolean(R.bool.ds_light_bars);
 

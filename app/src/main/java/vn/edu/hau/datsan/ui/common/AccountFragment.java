@@ -4,13 +4,17 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.fragment.app.DialogFragment;
 import androidx.fragment.app.Fragment;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.tabs.TabLayout;
 
 import vn.edu.hau.datsan.R;
@@ -55,6 +59,20 @@ public class AccountFragment extends Fragment {
             public void onTabReselected(TabLayout.Tab tab) {
             }
         });
+        LinearLayout actions = view.findViewById(R.id.actions);
+        addAction(actions, R.drawable.ic_edit, R.string.acc_edit_profile, () -> showSheet(new EditProfileSheet(),
+                EditProfileSheet.TAG));
+        addAction(actions, R.drawable.ic_key, R.string.acc_change_password, () -> showSheet(new ChangePasswordSheet(),
+                ChangePasswordSheet.TAG));
+        getChildFragmentManager().setFragmentResultListener(AccountSheet.REQUEST, getViewLifecycleOwner(),
+                (key, result) -> {
+                    bind(requireView());
+                    String msg = result.getString(AccountSheet.KEY_MESSAGE);
+                    if (msg != null) {
+                        Snackbar.make(requireView(), msg, Snackbar.LENGTH_SHORT)
+                                .setAnchorView(requireActivity().findViewById(R.id.bottomNav)).show();
+                    }
+                });
         view.findViewById(R.id.logoutButton).setOnClickListener(v -> new MaterialAlertDialogBuilder(requireContext())
                 .setMessage(R.string.logout_confirm)
                 .setNegativeButton(R.string.cancel, null)
@@ -64,6 +82,18 @@ public class AccountFragment extends Fragment {
                 })
                 .show());
         bind(view);
+    }
+
+    private void addAction(LinearLayout box, int icon, int title, Runnable onClick) {
+        View row = LayoutInflater.from(requireContext()).inflate(R.layout.item_account_action, box, false);
+        ((ImageView) row.findViewById(R.id.icon)).setImageResource(icon);
+        ((TextView) row.findViewById(R.id.title)).setText(title);
+        row.setOnClickListener(x -> onClick.run());
+        box.addView(row);
+    }
+
+    private void showSheet(DialogFragment sheet, String tag) {
+        if (getChildFragmentManager().findFragmentByTag(tag) == null) sheet.show(getChildFragmentManager(), tag);
     }
 
     @Override

@@ -60,7 +60,8 @@ public class CourtAdapter extends ListAdapter<CourtAdapter.Item, CourtAdapter.Ho
     }
 
     public interface Listener {
-        void onOpen(Court court);
+        /** {@code card} là thẻ được bấm, dùng làm phần tử chung cho hiệu ứng mở chi tiết. */
+        void onOpen(Court court, View card);
 
         void onToggleFavorite(Item item);
     }
@@ -126,7 +127,7 @@ public class CourtAdapter extends ListAdapter<CourtAdapter.Item, CourtAdapter.Ho
             price = v.findViewById(R.id.price);
             slots = v.findViewById(R.id.slots);
             v.setOnClickListener(x -> {
-                if (item != null) listener.onOpen(item.court);
+                if (item != null) listener.onOpen(item.court, v);
             });
             fav.setOnClickListener(x -> {
                 if (item == null) return;
@@ -138,6 +139,7 @@ public class CourtAdapter extends ListAdapter<CourtAdapter.Item, CourtAdapter.Ho
         void bind(Item it) {
             item = it;
             Court c = it.court;
+            itemView.setTransitionName(CourtDetailActivity.transitionName(c.id));
             Context ctx = itemView.getContext();
             cover.setCourt(c);
             rating.setText(ctx.getString(R.string.rating_short, c.rating));

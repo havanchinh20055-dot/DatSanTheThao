@@ -12,6 +12,7 @@ import vn.edu.hau.datsan.R;
 import vn.edu.hau.datsan.data.model.Role;
 import vn.edu.hau.datsan.data.model.User;
 import vn.edu.hau.datsan.data.repo.UserRepository;
+import vn.edu.hau.datsan.ui.common.AccountForms;
 import vn.edu.hau.datsan.ui.common.EdgeInsets;
 import vn.edu.hau.datsan.ui.common.Forms;
 import vn.edu.hau.datsan.ui.common.Navigator;
@@ -20,7 +21,7 @@ import vn.edu.hau.datsan.util.SessionManager;
 import vn.edu.hau.datsan.util.TextNormalizer;
 
 public class RegisterActivity extends AppCompatActivity {
-    public static final int MIN_PASSWORD = 6;
+    public static final int MIN_PASSWORD = AccountForms.PASSWORD_MIN;
 
     private TabLayout roleTabs;
     private TextInputLayout name, phone, email, password, confirm;

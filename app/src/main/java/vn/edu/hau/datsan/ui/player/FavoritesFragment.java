@@ -83,8 +83,8 @@ public class FavoritesFragment extends Fragment implements CourtAdapter.Listener
     }
 
     @Override
-    public void onOpen(Court court) {
-        CourtDetailActivity.start(requireContext(), court.id);
+    public void onOpen(Court court, View card) {
+        CourtDetailActivity.start(requireActivity(), court.id, card);
     }
 
     @Override

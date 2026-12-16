@@ -55,6 +55,7 @@ public class ScheduleFragment extends Fragment {
     private static final int PAST_DAYS = 30;
     private static final int FUTURE_DAYS = 6;
     private static final long REFRESH_MS = 60_000;
+    private static final String STATE_DAY = "day";
 
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable tick = new Runnable() {
@@ -95,7 +96,9 @@ public class ScheduleFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View v, @Nullable Bundle state) {
         ownerId = new SessionManager(requireContext()).userId();
-        EdgeInsets.padSystemBars(v.findViewById(R.id.header), true, false);
+        if (state != null && state.getString(STATE_DAY) != null) selected = LocalDate.parse(state.getString(STATE_DAY));
+        // Đệm ở gốc: khi phần đầu thu lại, lưới dừng ngay dưới thanh trạng thái.
+        EdgeInsets.padSystemBars(v, true, false);
         subtitle = v.findViewById(R.id.subtitle);
         todayButton = v.findViewById(R.id.todayButton);
         legend = v.findViewById(R.id.legend);
@@ -162,6 +165,12 @@ public class ScheduleFragment extends Fragment {
             LinearLayoutManager lm = (LinearLayoutManager) days.getLayoutManager();
             if (lm != null) lm.scrollToPositionWithOffset(pos, days.getWidth() / 2 - dp(28));
         });
+    }
+
+    @Override
+    public void onSaveInstanceState(@NonNull Bundle out) {
+        super.onSaveInstanceState(out);
+        if (selected != null) out.putString(STATE_DAY, selected.toString());
     }
 
     @Override

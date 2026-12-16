@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/root"
@@ -7,10 +7,20 @@
     android:layout_height="match_parent"
     android:background="?android:colorBackground">
 
-    <LinearLayout
+    <!-- Phần đầu thu lại khi cuộn lưới (cần ở màn ngang); hàng tên sân luôn ghim ở trên lưới. -->
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/appBar"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical">
+        android:layout_height="wrap_content"
+        android:background="?android:colorBackground"
+        app:elevation="0dp"
+        app:liftOnScroll="false">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_scrollFlags="scroll|enterAlways|snap">
 
         <LinearLayout
             android:id="@+id/header"
@@ -95,6 +105,8 @@
                 android:textColor="@color/ds_bad_fg" />
         </LinearLayout>
 
+        </LinearLayout>
+
         <!-- Hàng tên sân: cuộn ngang cùng lưới, đứng yên khi cuộn dọc -->
         <LinearLayout
             android:id="@+id/courtHeader"
@@ -123,11 +135,13 @@
             </HorizontalScrollView>
         </LinearLayout>
 
+    </com.google.android.material.appbar.AppBarLayout>
+
         <androidx.core.widget.NestedScrollView
             android:id="@+id/vScroll"
             android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
+            android:layout_height="match_parent"
+            app:layout_behavior="@string/appbar_scrolling_view_behavior"
             android:clipToPadding="false"
             android:paddingBottom="24dp">
 
@@ -159,7 +173,6 @@
                 </HorizontalScrollView>
             </LinearLayout>
         </androidx.core.widget.NestedScrollView>
-    </LinearLayout>
 
     <vn.edu.hau.datsan.ui.common.EmptyStateView
         android:id="@+id/empty"
@@ -168,4 +181,4 @@
         android:layout_marginTop="200dp"
         android:paddingHorizontal="32dp"
         android:visibility="gone" />
-</FrameLayout>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
