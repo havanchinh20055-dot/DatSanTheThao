@@ -17,4 +17,21 @@
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
     <string name="debug_open_owner">Open owner screens (temporary)</string>
+
+    <!-- Errors -->
+    <string name="err_email_invalid">Invalid email address</string>
+    <string name="err_wrong_credentials">Wrong email or password</string>
+    <string name="err_email_in_use">This email already has an account</string>
+    <string name="err_password_short">Password must be at least 6 characters</string>
+    <string name="err_too_many_requests">Too many attempts, please wait a moment</string>
+    <string name="err_user_disabled">This account has been disabled</string>
+    <string name="err_no_network">No internet connection</string>
+    <string name="err_generic">Something went wrong, please try again</string>
+    <string name="err_name_required">Enter your full name</string>
+    <string name="err_name_too_long">Name can be at most 50 characters</string>
+    <string name="err_email_required">Enter your email</string>
+    <string name="err_phone_invalid">Phone number must be 10 digits starting with 0</string>
+    <string name="err_password_required">Enter your password</string>
+    <string name="err_confirm_mismatch">Passwords do not match</string>
+    <string name="err_role_required">Choose player or court owner</string>
 </resources>

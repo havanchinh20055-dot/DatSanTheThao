@@ -42,6 +42,11 @@ android {
         isCoreLibraryDesugaringEnabled = true
     }
 
+    testOptions {
+        // Lớp lỗi của Firebase gọi vài hàm Android (TextUtils, SparseArray) khi khởi tạo.
+        // Trong unit test, các hàm Android giả trả giá trị mặc định thay vì ném lỗi.
+        unitTests.isReturnDefaultValues = true
+    }
     lint {
         // Chuỗi viết cứng, chuỗi thiếu bản tiếng Anh và API quá mới đều là lỗi, không chỉ cảnh báo
         error += setOf("HardcodedText", "MissingTranslation", "NewApi")
