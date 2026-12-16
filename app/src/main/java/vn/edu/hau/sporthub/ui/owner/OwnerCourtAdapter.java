@@ -22,10 +22,12 @@ import vn.edu.hau.sporthub.util.TimeUtils;
 /** Danh sách sân của chủ sân. ListAdapter + DiffUtil chỉ vẽ lại thẻ nào thật sự đổi. */
 public class OwnerCourtAdapter extends ListAdapter<Court, OwnerCourtAdapter.Holder> {
     private final Consumer<Court> onClick;
+    private final Consumer<Court> onQr;
 
-    public OwnerCourtAdapter(Consumer<Court> onClick) {
+    public OwnerCourtAdapter(Consumer<Court> onClick, Consumer<Court> onQr) {
         super(DIFF);
         this.onClick = onClick;
+        this.onQr = onQr;
     }
 
     @NonNull
@@ -48,6 +50,7 @@ public class OwnerCourtAdapter extends ListAdapter<Court, OwnerCourtAdapter.Hold
         h.b.hours.setText(ctx.getString(R.string.court_hours_range,
                 TimeUtils.formatMinute(c.openMinute), TimeUtils.formatMinute(c.closeMinute)));
         h.b.card.setOnClickListener(v -> onClick.accept(c));
+        h.b.qrButton.setOnClickListener(v -> onQr.accept(c));
     }
 
     static class Holder extends RecyclerView.ViewHolder {

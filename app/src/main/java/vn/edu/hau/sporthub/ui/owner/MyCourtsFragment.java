@@ -35,7 +35,7 @@ public class MyCourtsFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         viewModel = new ViewModelProvider(this).get(MyCourtsViewModel.class);
-        OwnerCourtAdapter adapter = new OwnerCourtAdapter(c -> openEditor(c.id));
+        OwnerCourtAdapter adapter = new OwnerCourtAdapter(c -> openEditor(c.id), c -> openQr(c.id));
         binding.list.setLayoutManager(new LinearLayoutManager(requireContext()));
         binding.list.setAdapter(adapter);
         binding.addButton.setOnClickListener(v -> openEditor(""));
@@ -66,6 +66,12 @@ public class MyCourtsFragment extends Fragment {
         Bundle args = new Bundle();
         args.putString(CourtEditFragment.ARG_COURT_ID, courtId);
         SafeNav.navigate(this, R.id.myCourtsFragment, R.id.toCourtEdit, args);
+    }
+
+    private void openQr(String courtId) {
+        Bundle args = new Bundle();
+        args.putString(CourtQrFragment.ARG_COURT_ID, courtId);
+        SafeNav.navigate(this, R.id.myCourtsFragment, R.id.toCourtQr, args);
     }
 
     @Override

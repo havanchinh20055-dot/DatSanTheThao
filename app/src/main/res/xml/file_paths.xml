@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Thư mục FileProvider được phép chia sẻ: chỉ ảnh mã QR trong cache/qr/. -->
+<paths>
+    <cache-path
+        name="qr"
+        path="qr/" />
+</paths>

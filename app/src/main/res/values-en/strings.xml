@@ -207,4 +207,19 @@
     </plurals>
     <string name="seed_bookings_none">Sample booking history already exists</string>
     <string name="seed_bookings_no_courts">No courts yet. Sign in as the owner and create sample data first.</string>
+
+    <!-- Giai đoạn 4: mã QR của sân, lịch hôm nay -->
+    <string name="court_qr_title">Court QR code</string>
+    <string name="court_qr_hint">Print this code and put it up at the court. Players scan it to check in.</string>
+    <string name="court_qr_share">Share</string>
+    <string name="court_qr_share_title">Share QR code</string>
+    <string name="cd_court_qr">Court QR code</string>
+    <string name="court_qr_gone">This court no longer takes bookings</string>
+    <string name="court_qr_gone_body">This court was removed from your list, so its QR code no longer works.</string>
+    <string name="today_title">Today\'s schedule</string>
+    <string name="today_total">Bookings</string>
+    <string name="today_checked_in">Checked in</string>
+    <string name="today_empty_title">No bookings today</string>
+    <string name="today_empty_body">Players\' bookings will show up here as soon as they\'re made.</string>
+    <string name="err_share_failed">Couldn\'t share the image.</string>
 </resources>

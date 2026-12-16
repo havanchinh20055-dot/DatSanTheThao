@@ -210,4 +210,19 @@
     <string name="seed_bookings_none">Đã có đủ lịch sử đặt mẫu</string>
     <string name="seed_bookings_no_courts">Chưa có sân nào. Đăng nhập chủ sân và tạo dữ liệu mẫu trước.</string>
     <string name="booking_when" translatable="false">%1$s · %2$s</string>
+
+    <!-- Giai đoạn 4: mã QR của sân, lịch hôm nay -->
+    <string name="court_qr_title">Mã QR của sân</string>
+    <string name="court_qr_hint">In mã này và dán tại sân. Người chơi quét để check-in.</string>
+    <string name="court_qr_share">Chia sẻ</string>
+    <string name="court_qr_share_title">Chia sẻ mã QR</string>
+    <string name="cd_court_qr">Mã QR của sân</string>
+    <string name="court_qr_gone">Sân không còn nhận đặt</string>
+    <string name="court_qr_gone_body">Sân này đã bị xóa khỏi danh sách nên mã QR không còn dùng được.</string>
+    <string name="today_title">Lịch hôm nay</string>
+    <string name="today_total">Lượt đặt</string>
+    <string name="today_checked_in">Đã check-in</string>
+    <string name="today_empty_title">Hôm nay chưa có lượt đặt nào</string>
+    <string name="today_empty_body">Lượt đặt của người chơi sẽ hiện ở đây ngay khi có.</string>
+    <string name="err_share_failed">Không chia sẻ được ảnh.</string>
 </resources>

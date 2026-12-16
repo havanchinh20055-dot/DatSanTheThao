@@ -73,5 +73,18 @@
                 app:drawableTint="@color/sh_text_tertiary"
                 tools:text="06:00 – 23:00" />
         </LinearLayout>
+
+        <!-- Mở màn mã QR của sân (in ra dán tại sân để người chơi check-in). -->
+        <ImageButton
+            android:id="@+id/qrButton"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_gravity="top"
+            android:layout_marginTop="6dp"
+            android:layout_marginEnd="4dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/cd_court_qr"
+            android:src="@drawable/ic_qr_scan"
+            app:tint="@color/sh_accent_strong" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

@@ -161,6 +161,21 @@ public class BookingRepository {
     }
 
     /**
+     * Lượt đặt của mọi sân của một chủ sân trong một ngày, realtime (Lịch hôm nay). Hai điều kiện "bằng"
+     * nên không cần composite index; luật chỉ cho đọc lượt có ownerId là chính mình.
+     */
+    public ListenerRegistration listenOwnerDay(String ownerId, String date, ResultCallback<List<Booking>> cb) {
+        return bookings.whereEqualTo("ownerId", ownerId).whereEqualTo("date", date)
+                .addSnapshotListener((snap, e) -> {
+                    if (e != null) {
+                        cb.onError(e);
+                    } else {
+                        cb.onSuccess(snap.toObjects(Booking.class));
+                    }
+                });
+    }
+
+    /**
      * Tạo lịch sử đặt mẫu cho chính người chơi (nút debug). Chạy lần lượt từng lượt, đi qua đúng transaction
      * giữ ô như đặt thật. Id mỗi lượt cố định nên bấm lại thì lượt đã có được bỏ qua. Trả số lượt mới tạo.
      */

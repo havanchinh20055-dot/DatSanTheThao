@@ -1,15 +1,11 @@
 package vn.edu.hau.sporthub.ui.player;
 
 import android.content.Context;
-import android.content.res.ColorStateList;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
-import androidx.annotation.ColorRes;
 import androidx.annotation.NonNull;
-import androidx.annotation.StringRes;
-import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.DiffUtil;
 import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
@@ -21,6 +17,7 @@ import java.util.function.Consumer;
 import vn.edu.hau.sporthub.R;
 import vn.edu.hau.sporthub.data.model.Booking;
 import vn.edu.hau.sporthub.databinding.ItemBookingBinding;
+import vn.edu.hau.sporthub.ui.common.StatusPill;
 import vn.edu.hau.sporthub.util.DateText;
 import vn.edu.hau.sporthub.util.MoneyFormat;
 import vn.edu.hau.sporthub.util.TimeUtils;
@@ -65,7 +62,7 @@ public class BookingAdapter extends ListAdapter<BookingAdapter.Row, BookingAdapt
                 TimeUtils.formatMinute(b.startMinute), TimeUtils.formatMinute(b.endMinute));
         h.b.when.setText(ctx.getString(R.string.booking_when, dayLabel(ctx, b.localDate(), r.today), time));
         h.b.total.setText(MoneyFormat.full(b.totalPrice));
-        bindStatus(h, r.display);
+        StatusPill.bind(h.b.status, r.display);
         boolean upcoming = r.display == Booking.Display.UPCOMING;
         h.b.cancelButton.setVisibility(upcoming && r.canCancel ? View.VISIBLE : View.GONE);
         h.b.cancelHint.setVisibility(upcoming && !r.canCancel ? View.VISIBLE : View.GONE);
@@ -85,38 +82,6 @@ public class BookingAdapter extends ListAdapter<BookingAdapter.Row, BookingAdapt
                 String[] names = ctx.getResources().getStringArray(R.array.weekdays_short);
                 return ctx.getString(R.string.date_full, names[d.getDayOfWeek().getValue() - 1], DateText.dayMonth(d));
         }
-    }
-
-    private static void bindStatus(Holder h, Booking.Display d) {
-        @StringRes int label;
-        @ColorRes int fg;
-        @ColorRes int bg;
-        switch (d) {
-            case CHECKED_IN:
-                label = R.string.status_checked_in;
-                fg = R.color.sh_ok_fg;
-                bg = R.color.sh_ok_bg;
-                break;
-            case CANCELLED:
-                label = R.string.status_cancelled;
-                fg = R.color.sh_bad_fg;
-                bg = R.color.sh_bad_bg;
-                break;
-            case NO_SHOW:
-                label = R.string.status_no_show;
-                fg = R.color.sh_text_secondary;
-                bg = R.color.sh_chip_bg;
-                break;
-            default:
-                label = R.string.status_booked;
-                fg = R.color.sh_wait_fg;
-                bg = R.color.sh_wait_bg;
-                break;
-        }
-        Context ctx = h.b.getRoot().getContext();
-        h.b.status.setText(label);
-        h.b.status.setTextColor(ContextCompat.getColor(ctx, fg));
-        h.b.status.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(ctx, bg)));
     }
 
     static class Holder extends RecyclerView.ViewHolder {
