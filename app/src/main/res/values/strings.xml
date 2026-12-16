@@ -1,0 +1,421 @@
+<resources>
+    <string name="app_name">Đặt Sân</string>
+
+    <!-- Môn thể thao -->
+    <string name="sport_all">Tất cả</string>
+    <string name="sport_football">Bóng đá</string>
+    <string name="sport_badminton">Cầu lông</string>
+    <string name="sport_tennis">Tennis</string>
+    <string name="sport_pickleball">Pickleball</string>
+
+    <!-- Tiện ích -->
+    <string name="amenity_parking">Gửi xe</string>
+    <string name="amenity_lights">Đèn đêm</string>
+    <string name="amenity_shower">Phòng tắm</string>
+    <string name="amenity_drinks">Nước uống</string>
+    <string name="amenity_rental">Cho thuê dụng cụ</string>
+    <string name="amenity_wifi">Wi-Fi</string>
+
+    <!-- Vai trò -->
+    <string name="role_player">Người chơi</string>
+    <string name="role_owner">Chủ sân</string>
+
+    <!-- Đăng nhập / đăng ký -->
+    <string name="login_title">Chào mừng trở lại</string>
+    <string name="login_subtitle">Đăng nhập để đặt sân nhanh hơn</string>
+    <string name="hint_login">Số điện thoại hoặc email</string>
+    <string name="hint_password">Mật khẩu</string>
+    <string name="hint_password_confirm">Nhập lại mật khẩu</string>
+    <string name="hint_full_name">Họ và tên</string>
+    <string name="hint_phone">Số điện thoại</string>
+    <string name="hint_email">Email</string>
+    <string name="forgot_password">Quên mật khẩu?</string>
+    <string name="action_login">Đăng nhập</string>
+    <string name="no_account">Chưa có tài khoản?</string>
+    <string name="action_register">Đăng ký</string>
+    <string name="register_title">Tạo tài khoản</string>
+    <string name="register_subtitle">Chọn vai trò phù hợp, mỗi tài khoản chỉ có một vai trò</string>
+    <string name="have_account">Đã có tài khoản?</string>
+    <string name="back">Quay lại</string>
+
+    <string name="err_login_empty">Nhập số điện thoại hoặc email</string>
+    <string name="err_password_empty">Nhập mật khẩu</string>
+    <string name="err_account_not_found">Không tìm thấy tài khoản này</string>
+    <string name="err_wrong_password">Mật khẩu không đúng</string>
+    <string name="err_wrong_role">Tài khoản này là tài khoản %1$s</string>
+    <string name="err_name_empty">Nhập họ và tên</string>
+    <string name="err_phone_invalid">Số điện thoại gồm 10 số, bắt đầu bằng 0</string>
+    <string name="err_email_invalid">Email chưa đúng định dạng</string>
+    <string name="err_password_short">Mật khẩu tối thiểu 6 ký tự</string>
+    <string name="err_password_mismatch">Mật khẩu nhập lại không khớp</string>
+    <string name="err_phone_taken">Số điện thoại này đã được đăng ký</string>
+    <string name="err_email_taken">Email này đã được đăng ký</string>
+
+    <!-- Quên mật khẩu -->
+    <string name="forgot_title">Quên mật khẩu</string>
+    <string name="forgot_step">Bước %1$d/3</string>
+    <string name="forgot_step1_desc">Nhập số điện thoại hoặc email của tài khoản. Chúng tôi sẽ gửi mã xác thực 6 số.</string>
+    <string name="forgot_send_code">Gửi mã</string>
+    <string name="forgot_step2_desc">Mã 6 số đã được gửi tới thông báo trên điện thoại. Mã có hiệu lực trong 5 phút.</string>
+    <string name="hint_code">Mã xác thực</string>
+    <string name="forgot_verify">Xác nhận mã</string>
+    <string name="forgot_resend">Gửi lại mã</string>
+    <string name="forgot_step3_desc">Đặt mật khẩu mới cho tài khoản %1$s.</string>
+    <string name="hint_new_password">Mật khẩu mới</string>
+    <string name="forgot_save">Lưu mật khẩu mới</string>
+    <string name="err_code_wrong">Mã không đúng</string>
+    <string name="err_code_expired">Mã đã hết hạn, hãy gửi lại mã</string>
+    <string name="err_code_too_many">Bạn đã nhập sai 5 lần, hãy gửi lại mã mới</string>
+    <string name="err_code_format">Mã gồm 6 chữ số</string>
+    <string name="otp_dialog_title">Mã xác thực của bạn</string>
+    <string name="otp_dialog_message">Ứng dụng chưa được phép gửi thông báo nên mã được hiển thị ở đây:\n\n%1$s\n\nMã có hiệu lực trong 5 phút.</string>
+    <string name="otp_channel_name">Mã xác thực</string>
+    <string name="otp_notification_title">Mã đặt lại mật khẩu: %1$s</string>
+    <string name="otp_notification_text">Mã có hiệu lực trong 5 phút. Không chia sẻ mã này cho ai.</string>
+    <string name="password_reset_done">Đã đặt lại mật khẩu, hãy đăng nhập lại</string>
+    <string name="code_resent">Đã gửi mã mới</string>
+    <string name="ok">Đã hiểu</string>
+    <string name="cancel">Hủy</string>
+
+    <!-- Điều hướng -->
+    <string name="nav_home">Trang chủ</string>
+    <string name="nav_bookings">Lịch đặt</string>
+    <string name="nav_scan">Quét QR</string>
+    <string name="nav_favorites">Yêu thích</string>
+    <string name="nav_account">Tài khoản</string>
+    <string name="nav_dashboard">Tổng quan</string>
+    <string name="nav_schedule">Lịch đặt</string>
+    <string name="nav_my_courts">Sân của tôi</string>
+    <string name="nav_stats">Thống kê</string>
+    <string name="court_not_found">Không tìm thấy sân này</string>
+    <string name="coming_soon">Đang xây dựng</string>
+
+    <!-- Tài khoản -->
+    <string name="theme_title">Giao diện</string>
+    <string name="theme_system">Theo hệ thống</string>
+    <string name="theme_light">Sáng</string>
+    <string name="theme_dark">Tối</string>
+    <string name="logout">Đăng xuất</string>
+    <string name="logout_confirm">Bạn muốn đăng xuất khỏi tài khoản này?</string>
+
+    <!-- Task 5: Trang chủ, chi tiết sân, yêu thích -->
+    <string name="greet_morning">Chào buổi sáng 👋</string>
+    <string name="greet_noon">Chào buổi trưa 👋</string>
+    <string name="greet_afternoon">Chào buổi chiều 👋</string>
+    <string name="greet_evening">Chào buổi tối 👋</string>
+    <string name="home_question">Hôm nay chơi gì, %1$s?</string>
+    <string name="search_hint">Tìm sân, địa chỉ, quận…</string>
+    <string name="filter_open">Mở bộ lọc</string>
+    <string name="home_section">Sân cho bạn</string>
+    <plurals name="court_count">
+        <item quantity="other">%1$d sân</item>
+    </plurals>
+    <string name="per_hour">/giờ</string>
+    <string name="slots_free">Còn %1$d khung trống</string>
+    <string name="slots_full">Hôm nay đã kín</string>
+    <string name="court_closed">Tạm đóng</string>
+    <string name="rating_short">%1$.1f</string>
+    <string name="fav_add">Thêm vào yêu thích</string>
+    <string name="fav_remove">Bỏ yêu thích</string>
+    <string name="fav_added">Đã thêm vào Yêu thích</string>
+    <string name="fav_removed">Đã bỏ khỏi Yêu thích</string>
+    <string name="undo">Hoàn tác</string>
+    <string name="empty_search_title">Không tìm thấy sân phù hợp</string>
+    <string name="empty_search_msg">Thử từ khoá khác hoặc bỏ bớt bộ lọc nhé.</string>
+    <string name="empty_search_action">Xoá bộ lọc</string>
+    <string name="empty_courts_title">Chưa có sân nào</string>
+    <string name="empty_courts_msg">Các chủ sân chưa mở sân nào để đặt.</string>
+
+    <string name="filter_title">Bộ lọc</string>
+    <string name="filter_price">Giá giờ thường</string>
+    <string name="filter_price_range">%1$s – %2$s</string>
+    <string name="filter_free_today">Chỉ sân còn trống hôm nay</string>
+    <string name="filter_free_today_desc">Ẩn các sân đã kín lịch trong ngày</string>
+    <string name="filter_sort">Sắp xếp</string>
+    <string name="sort_default">Phù hợp</string>
+    <string name="sort_price_asc">Giá thấp trước</string>
+    <string name="sort_price_desc">Giá cao trước</string>
+    <string name="sort_rating">Điểm cao nhất</string>
+    <string name="filter_reset">Đặt lại</string>
+    <string name="filter_apply">Áp dụng</string>
+
+    <string name="rating_full">%1$.1f (%2$d đánh giá)</string>
+    <string name="price_normal">Giờ thường</string>
+    <string name="price_peak">Giờ vàng %1$02d:00–%2$02d:00</string>
+    <string name="price_per_hour">%1$s/giờ</string>
+    <string name="open_hours">Mở cửa %1$02d:00 – %2$02d:00 hằng ngày</string>
+    <string name="amenities">Tiện ích</string>
+    <string name="today_free">Hôm nay còn %1$d khung trống</string>
+    <string name="today_next">Gần nhất lúc %1$02d:00</string>
+    <string name="today_full">Hôm nay đã kín lịch</string>
+    <string name="today_full_desc">Bạn có thể đặt cho những ngày tới</string>
+    <string name="closed_title">Sân đang tạm đóng</string>
+    <string name="closed_desc">Chủ sân tạm ngưng nhận đặt sân này</string>
+    <string name="price_from">Từ</string>
+    <string name="book_now">Đặt sân</string>
+
+    <string name="fav_title">Yêu thích</string>
+    <string name="fav_subtitle">Những sân bạn đã lưu</string>
+    <plurals name="fav_count">
+        <item quantity="other">%1$d sân bạn đã lưu</item>
+    </plurals>
+    <string name="empty_fav_title">Chưa có sân yêu thích</string>
+    <string name="empty_fav_msg">Nhấn biểu tượng trái tim trên thẻ sân để lưu lại sân bạn hay chơi.</string>
+    <string name="empty_fav_action">Khám phá sân</string>
+
+    <!-- Task 6: Đặt sân, Lịch đặt của tôi -->
+    <string name="booking_title">Chọn giờ chơi</string>
+    <string name="legend_free">Trống</string>
+    <string name="legend_taken">Đã đặt</string>
+    <string name="legend_mine">Của bạn</string>
+    <string name="legend_selected">Bạn chọn</string>
+    <string name="legend_past">Đã qua</string>
+    <string name="slot_taken">Đã đặt</string>
+    <string name="slot_mine">Của bạn</string>
+    <string name="slot_desc">%1$s, %2$s</string>
+    <string name="slot_free_desc">trống, %1$s</string>
+    <string name="slot_selected_desc">đang chọn</string>
+    <string name="slot_past_desc">đã qua</string>
+    <string name="booking_pick_hint">Chọn khung giờ để đặt</string>
+    <string name="booking_summary">%1$d giờ · %2$s</string>
+    <string name="booking_continue">Tiếp tục</string>
+    <string name="booking_peak_note">Khung %1$s–%2$s tính giá giờ vàng</string>
+    <string name="not_contiguous">Chỉ chọn được các khung giờ liền nhau</string>
+    <string name="selection_dropped">Khung giờ bạn chọn vừa có người đặt hoặc đã qua, hãy chọn lại</string>
+    <string name="day_today">Hôm nay</string>
+
+    <string name="confirm_title">Xác nhận đặt sân</string>
+    <string name="confirm_peak">Giờ vàng</string>
+    <string name="confirm_total">Tổng cộng</string>
+    <string name="confirm_pay_at_court">Thanh toán tại sân khi đến chơi. Có thể hủy miễn phí trước giờ chơi 2 tiếng.</string>
+    <string name="confirm_button">Xác nhận đặt</string>
+    <string name="book_ok">Đặt sân thành công! Hẹn gặp bạn ở sân</string>
+    <string name="book_conflict">Rất tiếc, khung giờ vừa có người đặt. Lưới giờ đã được cập nhật.</string>
+    <string name="book_closed">Sân vừa tạm đóng, chưa thể đặt</string>
+
+    <string name="my_bookings_title">Lịch đặt của tôi</string>
+    <string name="tab_upcoming">Sắp tới</string>
+    <string name="tab_past">Đã qua</string>
+    <string name="tab_cancelled">Đã hủy</string>
+    <string name="ticket_not_checked_in">Chưa check-in</string>
+    <string name="ticket_free_cancel">Hủy miễn phí trước 2 giờ</string>
+    <string name="ticket_checkin_from">Check-in từ %1$s</string>
+    <string name="ticket_checked_in">Đã check-in</string>
+    <string name="ticket_absent">Vắng mặt</string>
+    <string name="ticket_cancelled">Đã hủy</string>
+    <string name="ticket_cancelled_owner">Chủ sân đã hủy</string>
+    <string name="ticket_cancel">Hủy</string>
+    <string name="ticket_scan">Quét QR</string>
+    <string name="cancel_title">Hủy lượt đặt này?</string>
+    <string name="cancel_msg">%1$s\n%2$s · %3$s</string>
+    <string name="cancel_confirm">Hủy lượt đặt</string>
+    <string name="keep">Giữ lại</string>
+    <string name="cancel_done">Đã hủy lượt đặt</string>
+    <string name="cancel_too_late">Đã quá hạn hủy (phải hủy trước giờ chơi 2 tiếng)</string>
+    <string name="empty_upcoming_title">Chưa có lịch sắp tới</string>
+    <string name="empty_upcoming_msg">Đặt sân ngay để giữ chỗ cho trận đấu tiếp theo.</string>
+    <string name="empty_upcoming_action">Tìm sân</string>
+    <string name="empty_past_title">Chưa có lượt chơi nào</string>
+    <string name="empty_past_msg">Các lượt đã chơi hoặc vắng mặt sẽ hiện ở đây.</string>
+    <string name="empty_cancelled_title">Không có lượt đã hủy</string>
+    <string name="empty_cancelled_msg">Các lượt bạn hoặc chủ sân hủy sẽ hiện ở đây.</string>
+
+    <!-- Quét QR check-in -->
+    <string name="close">Đóng</string>
+    <string name="scan_title">Quét mã QR tại sân</string>
+    <string name="scan_hint">Hướng camera vào mã QR dán ở sân</string>
+    <string name="scan_pick_image">Chọn ảnh QR từ thư viện</string>
+    <string name="scan_camera_desc">Khung camera để quét mã QR</string>
+    <string name="scan_no_camera">Chưa có quyền dùng camera. Bạn vẫn có thể chọn ảnh mã QR từ thư viện.</string>
+    <string name="scan_no_camera_settings">Quyền camera đang bị tắt. Mở Cài đặt để bật lại, hoặc chọn ảnh mã QR từ thư viện.</string>
+    <string name="scan_allow_camera">Cho phép camera</string>
+    <string name="scan_open_settings">Mở Cài đặt</string>
+    <string name="scan_image_no_qr">Không tìm thấy mã QR trong ảnh này</string>
+    <string name="scan_ok_title">Check-in thành công!</string>
+    <string name="scan_ok_msg">Chúc bạn chơi vui</string>
+    <string name="scan_already_title">Bạn đã check-in rồi</string>
+    <string name="scan_already_msg">Đã check-in lúc %1$s</string>
+    <string name="scan_early_title">Còn sớm một chút</string>
+    <string name="scan_early_msg">Bạn có thể check-in từ %1$s</string>
+    <string name="scan_none_title">Chưa có lượt đặt</string>
+    <string name="scan_none_msg">Bạn không có lượt đặt nào ở sân này lúc này</string>
+    <string name="scan_none_closed_msg">Bạn không có lượt đặt nào ở sân này lúc này. Sân đang tạm đóng nên chưa thể đặt.</string>
+    <string name="scan_invalid_title">Mã QR không hợp lệ</string>
+    <string name="scan_invalid_msg">Đây không phải mã QR của sân trên DatSan. Hãy quét mã dán tại sân.</string>
+    <string name="scan_done">Xong</string>
+    <string name="scan_again">Quét lại</string>
+    <string name="scan_book_court">Đặt sân này</string>
+    <string name="scan_time_line">%1$s · %2$s</string>
+
+    <!-- Chủ sân: Sân của tôi -->
+    <string name="my_courts_subtitle">%1$d sân · %2$d đang nhận đặt</string>
+    <string name="my_courts_subtitle_empty">Thêm sân để người chơi tìm và đặt</string>
+    <string name="owner_empty_title">Bạn chưa có sân nào</string>
+    <string name="owner_empty_msg">Thêm sân đầu tiên, app sẽ tự tạo mã QR check-in cho sân.</string>
+    <string name="owner_court_meta">%1$s · %2$s · %3$s</string>
+    <string name="owner_court_price">%1$s thường · %2$s giờ vàng</string>
+    <string name="court_closed_pill">Tạm đóng · không nhận đặt</string>
+    <string name="court_open_switch_desc">Nhận đặt sân %1$s</string>
+    <string name="court_add">Thêm sân</string>
+    <string name="court_qr">Mã QR</string>
+    <string name="court_edit">Sửa</string>
+    <string name="court_opened">Sân đã mở lại, người chơi có thể đặt</string>
+    <string name="court_closed_msg">Đã tạm đóng sân. Người chơi sẽ không thấy sân này</string>
+    <string name="later">Để sau</string>
+
+    <!-- Chủ sân: Thêm / sửa sân -->
+    <string name="court_add_title">Thêm sân</string>
+    <string name="court_edit_title">Sửa sân</string>
+    <string name="court_photo_pick">Chọn ảnh</string>
+    <string name="court_photo_change">Đổi ảnh</string>
+    <string name="court_photo_remove">Bỏ ảnh, dùng bìa minh họa</string>
+    <string name="court_photo_hint">Không bắt buộc. Chưa có ảnh thì app dùng bìa minh họa theo môn.</string>
+    <string name="court_photo_failed">Không đọc được ảnh này, hãy thử ảnh khác</string>
+    <string name="court_name_hint">Tên sân</string>
+    <string name="court_sport_label">Môn</string>
+    <string name="court_type_label">Loại sân</string>
+    <string name="court_address_hint">Địa chỉ</string>
+    <string name="court_district_hint">Quận</string>
+    <string name="court_price_label">Giá mỗi giờ</string>
+    <string name="court_price_normal_hint">Giờ thường</string>
+    <string name="court_price_peak_hint">Giờ vàng</string>
+    <string name="court_price_note">Giờ vàng: 17:00–22:00 hằng ngày. Giá giờ vàng không thấp hơn giờ thường.</string>
+    <string name="court_amenities_label">Tiện ích</string>
+    <string name="court_save">Lưu sân</string>
+    <string name="court_added">Đã thêm %1$s</string>
+    <string name="court_saved">Đã lưu thay đổi của %1$s</string>
+    <string name="err_court_name">Nhập tên sân</string>
+    <string name="err_court_name_long">Tên sân tối đa %1$d ký tự</string>
+    <string name="err_pick_sport">Chọn môn của sân</string>
+    <string name="err_pick_type">Chọn loại sân</string>
+    <string name="err_court_address">Nhập địa chỉ sân</string>
+    <string name="err_court_district">Chọn quận</string>
+    <string name="err_price_required">Nhập giá</string>
+    <string name="err_price_invalid">Giá không hợp lệ</string>
+    <string name="err_price_too_high">Tối đa 10.000.000đ</string>
+    <string name="err_peak_below_normal">Không thấp hơn giờ thường</string>
+    <string name="discard_title">Bỏ thay đổi?</string>
+    <string name="discard_msg">Những gì bạn vừa nhập sẽ không được lưu.</string>
+    <string name="discard_keep">Tiếp tục sửa</string>
+    <string name="discard_confirm">Bỏ thay đổi</string>
+    <string name="court_delete">Xóa sân</string>
+    <string name="court_delete_title">Xóa sân này?</string>
+    <string name="court_delete_msg">Sân sẽ biến mất khỏi danh sách và không thể đặt hay quét mã nữa. Lịch sử đặt và doanh thu cũ vẫn được giữ.</string>
+    <string name="court_deleted">Đã xóa %1$s</string>
+    <string name="court_delete_blocked_title">Chưa thể xóa sân</string>
+    <string name="court_delete_blocked_msg">Sân còn lượt đặt sắp tới. Bạn có thể tạm đóng sân để ngừng nhận lượt mới; các lượt đã đặt vẫn giữ nguyên.</string>
+    <string name="court_delete_blocked_closed_msg">Sân còn lượt đặt sắp tới nên chưa xóa được. Hãy xóa sau khi các lượt này kết thúc.</string>
+    <string name="court_close_instead">Tạm đóng sân</string>
+
+    <!-- Chủ sân: Mã QR -->
+    <string name="court_qr_title">Mã QR check-in</string>
+    <string name="court_qr_print_hint">In và dán mã này tại sân</string>
+    <string name="court_qr_closed_note">Sân đang tạm đóng</string>
+    <string name="court_qr_explain">Người chơi quét mã khi tới sân để check-in lượt đặt của mình.</string>
+    <string name="court_qr_desc">Mã QR check-in của %1$s</string>
+    <string name="court_qr_save">Lưu ảnh vào máy</string>
+    <string name="court_qr_share">Chia sẻ / In</string>
+    <string name="court_qr_saved">Đã lưu vào thư mục Ảnh › DatSan</string>
+    <string name="court_qr_save_failed">Không lưu được ảnh, hãy thử lại</string>
+    <string name="court_qr_save_denied">Cần quyền bộ nhớ để lưu ảnh</string>
+    <string name="court_qr_share_failed">Không tạo được ảnh để chia sẻ</string>
+    <string name="court_qr_share_text">Mã QR check-in của %1$s</string>
+    <string name="court_qr_poster_note">Quét mã khi tới sân để check-in lượt đặt</string>
+
+    <string-array name="districts_hanoi">
+        <item>Ba Đình</item>
+        <item>Bắc Từ Liêm</item>
+        <item>Cầu Giấy</item>
+        <item>Đống Đa</item>
+        <item>Hà Đông</item>
+        <item>Hai Bà Trưng</item>
+        <item>Hoàn Kiếm</item>
+        <item>Hoàng Mai</item>
+        <item>Long Biên</item>
+        <item>Nam Từ Liêm</item>
+        <item>Tây Hồ</item>
+        <item>Thanh Xuân</item>
+    </string-array>
+    <!-- Lịch đặt (chủ sân) -->
+    <string name="sched_waiting">Chờ</string>
+    <string name="sched_arrived">Đã đến</string>
+    <string name="sched_absent">Vắng mặt</string>
+    <string name="sched_subtitle">%1$s · %2$d lượt</string>
+    <string name="sched_subtitle_none">%1$s · chưa có lượt</string>
+    <string name="sched_court_deleted">%1$s (đã xóa)</string>
+    <string name="sched_empty_title">Chưa có sân để xếp lịch</string>
+    <string name="sched_empty_msg">Thêm sân ở mục Sân của tôi, lượt đặt của người chơi sẽ hiện ở đây.</string>
+    <string name="sched_cell_desc">%1$s, %2$s, %3$s, %4$s</string>
+    <string name="bd_status_waiting">Chờ check-in</string>
+    <string name="bd_status_arrived">Đã đến</string>
+    <string name="bd_status_absent">Vắng mặt</string>
+    <string name="bd_status_cancelled">Đã hủy</string>
+    <string name="bd_customer">Khách đặt</string>
+    <string name="bd_call">Gọi</string>
+    <string name="bd_call_desc">Gọi cho %1$s</string>
+    <string name="bd_money">Tiền sân</string>
+    <string name="bd_money_value">%1$s · trả tại sân</string>
+    <string name="bd_booked_at">Đặt lúc</string>
+    <string name="bd_checked_in_at">Check-in lúc</string>
+    <string name="bd_check_in">Check-in hộ</string>
+    <string name="bd_cancel">Hủy lượt đặt</string>
+    <string name="bd_cancel_title">Hủy lượt đặt này?</string>
+    <string name="bd_cancel_msg">%1$s sẽ không còn giữ sân lúc %2$s (%3$s). Khung giờ được mở lại cho người khác đặt.</string>
+    <string name="bd_cancel_confirm">Hủy lượt</string>
+    <string name="bd_checked_in_msg">Đã check-in cho %1$s</string>
+    <string name="bd_cancelled_msg">Đã hủy lượt của %1$s</string>
+    <string name="bd_action_failed">Không thực hiện được, lượt đặt vừa thay đổi. Hãy xem lại.</string>
+    <string name="bd_hint_too_early">Check-in mở từ %1$s</string>
+    <string name="bd_hint_ended">Đã qua giờ chơi</string>
+    <!-- Tổng quan (chủ sân) -->
+    <string name="dash_greet_morning">Chào buổi sáng, %1$s 👋</string>
+    <string name="dash_greet_noon">Chào buổi trưa, %1$s 👋</string>
+    <string name="dash_greet_afternoon">Chào buổi chiều, %1$s 👋</string>
+    <string name="dash_greet_evening">Chào buổi tối, %1$s 👋</string>
+    <string name="dash_revenue_today">Doanh thu hôm nay</string>
+    <string name="dash_bookings">Lượt đặt</string>
+    <string name="dash_checked_in">Đã check-in</string>
+    <string name="dash_upcoming">Sắp diễn ra</string>
+    <string name="dash_see_schedule">Xem lịch</string>
+    <string name="dash_no_upcoming">Hôm nay không còn lượt nào sắp diễn ra.</string>
+    <string name="dash_hours">%1$d giờ</string>
+    <string name="dash_revenue_desc">Doanh thu hôm nay %1$s, %2$s %3$s</string>
+    <string name="dash_count_desc">%1$d lượt đặt hôm nay</string>
+    <string name="dash_arrived_desc">Đã check-in %1$d trên %2$d lượt đã tới giờ</string>
+    <!-- Thống kê -->
+    <string name="stats_title">Thống kê doanh thu</string>
+    <string name="stats_week">7 ngày</string>
+    <string name="stats_month">Tháng</string>
+    <string name="stats_year">Năm</string>
+    <string name="stats_ranking">Sân đắt khách</string>
+    <string name="stats_no_revenue">Chưa có doanh thu trong kỳ này.</string>
+    <string name="stats_occupancy">Tỉ lệ lấp đầy</string>
+    <string name="stats_absence">Vắng mặt</string>
+    <string name="stats_note">Doanh thu chỉ tính lượt đã check-in, theo ngày chơi. Lấp đầy tính trên khung 06:00–23:00 của các sân đang có.</string>
+    <string name="stats_total_desc">%1$s: %2$s, %3$s %4$s</string>
+    <string name="stats_rank_desc">Hạng %1$d: %2$s, %3$s</string>
+    <string name="stats_occupancy_desc">Tỉ lệ lấp đầy %1$s</string>
+    <string name="stats_absence_desc">Tỉ lệ vắng mặt %1$s</string>
+    <string name="stats_chart_desc">Biểu đồ doanh thu %1$s, cao nhất %2$s: %3$s. Chạm vào cột để xem số tiền.</string>
+    <string name="stats_chart_empty_desc">Biểu đồ doanh thu %1$s, chưa có doanh thu.</string>
+    <!-- Tài khoản: sửa hồ sơ, đổi mật khẩu -->
+    <string name="acc_edit_profile">Sửa hồ sơ</string>
+    <string name="acc_change_password">Đổi mật khẩu</string>
+    <string name="acc_hint_name">Họ và tên</string>
+    <string name="acc_hint_phone">Số điện thoại</string>
+    <string name="acc_hint_email">Email</string>
+    <string name="acc_email_locked">Email dùng để khôi phục mật khẩu, không đổi ở đây</string>
+    <string name="acc_save">Lưu thay đổi</string>
+    <string name="acc_hint_current">Mật khẩu hiện tại</string>
+    <string name="acc_hint_new">Mật khẩu mới</string>
+    <string name="acc_hint_confirm">Nhập lại mật khẩu mới</string>
+    <string name="acc_err_name_long">Họ tên tối đa %1$d ký tự</string>
+    <string name="acc_err_current_empty">Nhập mật khẩu hiện tại</string>
+    <string name="acc_err_same_password">Mật khẩu mới phải khác mật khẩu cũ</string>
+    <string name="acc_err_confirm_empty">Nhập lại mật khẩu mới</string>
+    <string name="acc_profile_saved">Đã lưu hồ sơ</string>
+    <string name="acc_password_changed">Đã đổi mật khẩu</string>
+    <string name="book_past">Khung giờ này đã qua, hãy chọn khung khác</string>
+    <string name="rating_new">Mới</string>
+    <string name="rating_none">Sân mới · chưa có đánh giá</string>
+</resources>

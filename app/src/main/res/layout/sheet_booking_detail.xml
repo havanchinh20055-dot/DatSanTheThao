@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/screen_padding"
+        android:paddingBottom="16dp">
+
+        <com.google.android.material.bottomsheet.BottomSheetDragHandleView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/court"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:accessibilityHeading="true"
+                android:textAppearance="@style/TextAppearance.DatSan.TitleLarge"
+                android:textColor="@color/ds_text"
+                tools:text="Sân bóng Hoàng Mai · Sân 1" />
+
+            <TextView
+                android:id="@+id/status"
+                style="@style/Widget.DatSan.StatusPill"
+                android:layout_marginStart="12dp"
+                tools:backgroundTint="@color/ds_wait_bg"
+                tools:text="Chờ check-in"
+                tools:textColor="@color/ds_wait_fg" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/when"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:drawablePadding="6dp"
+            android:gravity="center_vertical"
+            android:textAppearance="@style/TextAppearance.DatSan.BodyMedium"
+            android:textColor="@color/ds_text_secondary"
+            app:drawableStartCompat="@drawable/ic_schedule_small"
+            app:drawableTint="@color/ds_text_secondary"
+            tools:text="Thứ Tư, 16/12/2026 · 17:00–19:00" />
+
+        <!-- Khách đặt -->
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.DatSan.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="14dp">
+
+                <TextView
+                    android:id="@+id/avatar"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:background="@drawable/bg_avatar"
+                    android:gravity="center"
+                    android:importantForAccessibility="no"
+                    android:textAppearance="@style/TextAppearance.DatSan.TitleMedium"
+                    android:textColor="@color/ds_accent_strong"
+                    tools:text="C" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/bd_customer"
+                        android:textAppearance="@style/TextAppearance.DatSan.LabelSmall"
+                        android:textColor="@color/ds_text_tertiary" />
+
+                    <TextView
+                        android:id="@+id/name"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="@style/TextAppearance.DatSan.TitleMedium"
+                        android:textColor="@color/ds_text"
+                        tools:text="Hà Văn Chính" />
+
+                    <TextView
+                        android:id="@+id/phone"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="@style/TextAppearance.DatSan.BodyMedium"
+                        android:textColor="@color/ds_text_secondary"
+                        tools:text="0911 111 111" />
+                </LinearLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/call"
+                    style="@style/Widget.DatSan.Button.Small"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/bd_call"
+                    app:icon="@drawable/ic_phone" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Chi tiết -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingVertical="8dp">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/bd_money"
+                    android:textAppearance="@style/TextAppearance.DatSan.BodyMedium"
+                    android:textColor="@color/ds_text_secondary" />
+
+                <TextView
+                    android:id="@+id/money"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.DatSan.TitleSmall"
+                    android:textColor="@color/ds_text"
+                    tools:text="600.000đ · trả tại sân" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingVertical="8dp">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/bd_booked_at"
+                    android:textAppearance="@style/TextAppearance.DatSan.BodyMedium"
+                    android:textColor="@color/ds_text_secondary" />
+
+                <TextView
+                    android:id="@+id/bookedAt"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.DatSan.BodyMedium"
+                    android:textColor="@color/ds_text"
+                    tools:text="14:32, 15/12/2026" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/checkedInRow"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingVertical="8dp">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/bd_checked_in_at"
+                    android:textAppearance="@style/TextAppearance.DatSan.BodyMedium"
+                    android:textColor="@color/ds_text_secondary" />
+
+                <TextView
+                    android:id="@+id/checkedInAt"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.DatSan.BodyMedium"
+                    android:textColor="@color/ds_text"
+                    tools:text="16:52" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/hint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:textAppearance="@style/TextAppearance.DatSan.BodySmall"
+            android:textColor="@color/ds_text_tertiary"
+            android:visibility="gone"
+            tools:text="Check-in mở từ 16:45"
+            tools:visibility="visible" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/checkIn"
+            style="@style/Widget.DatSan.Button"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="12dp"
+            android:text="@string/bd_check_in"
+            app:icon="@drawable/ic_check" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/cancel"
+            style="@style/Widget.DatSan.Button.DangerOutlined"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="8dp"
+            android:text="@string/bd_cancel" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>
