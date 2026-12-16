@@ -1,4 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name" translatable="false">SportHub</string>
+
+    <!-- Điều hướng -->
+    <string name="nav_home">Trang chủ</string>
+    <string name="nav_my_bookings">Lịch của tôi</string>
+    <string name="nav_account">Tài khoản</string>
+    <string name="nav_my_courts">Sân của tôi</string>
+    <string name="nav_today">Hôm nay</string>
+    <string name="nav_stats">Thống kê</string>
+    <string name="coming_soon_body">Đang xây dựng, sẽ có ở các giai đoạn sau.</string>
 </resources>

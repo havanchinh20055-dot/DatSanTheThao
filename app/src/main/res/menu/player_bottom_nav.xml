@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- id của mỗi mục trùng id đích trong player_nav_graph.xml để NavigationUI tự chuyển tab -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/playerHomeFragment" android:icon="@drawable/ic_home" android:title="@string/nav_home" />
+    <item android:id="@+id/myBookingsFragment" android:icon="@drawable/ic_calendar" android:title="@string/nav_my_bookings" />
+    <item android:id="@+id/playerAccountFragment" android:icon="@drawable/ic_person" android:title="@string/nav_account" />
+</menu>

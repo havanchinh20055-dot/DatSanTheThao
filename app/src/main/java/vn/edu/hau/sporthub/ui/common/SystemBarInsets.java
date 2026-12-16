@@ -1,0 +1,35 @@
+package vn.edu.hau.sporthub.ui.common;
+
+import android.view.View;
+
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+/**
+ * Hỗ trợ hiển thị tràn viền (edge-to-edge): app vẽ cả dưới thanh trạng thái và thanh điều hướng,
+ * nên phải tự chừa khoảng trống để nội dung không bị che.
+ */
+public final class SystemBarInsets {
+    private SystemBarInsets() {
+    }
+
+    /**
+     * Đệm phía trên (thanh trạng thái, tai thỏ) và hai bên cho màn hình gốc.
+     * Không đệm phía dưới: BottomNavigationView của Material tự chừa chỗ cho thanh điều hướng,
+     * nếu đệm thêm ở đây thì khoảng trống bị nhân đôi.
+     */
+    public static void padTopAndSides(View root) {
+        final int left = root.getPaddingLeft();
+        final int top = root.getPaddingTop();
+        final int right = root.getPaddingRight();
+        final int bottom = root.getPaddingBottom();
+        ViewCompat.setOnApplyWindowInsetsListener(root, (v, insets) -> {
+            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars()
+                    | WindowInsetsCompat.Type.displayCutout());
+            v.setPadding(left + bars.left, top + bars.top, right + bars.right, bottom);
+            // Không "tiêu thụ" insets: các view con (BottomNavigationView) vẫn nhận được để tự xử lý
+            return insets;
+        });
+    }
+}

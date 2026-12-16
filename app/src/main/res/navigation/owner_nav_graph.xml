@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Các tab của chủ sân. Đích nào còn trỏ tới ComingSoonFragment là chưa làm. -->
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/owner_nav_graph"
+    app:startDestination="@id/myCourtsFragment">
+
+    <fragment
+        android:id="@+id/myCourtsFragment"
+        android:name="vn.edu.hau.sporthub.ui.common.ComingSoonFragment"
+        android:label="@string/nav_my_courts">
+        <argument
+            android:name="title"
+            android:defaultValue="@string/nav_my_courts"
+            app:argType="reference" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/todayScheduleFragment"
+        android:name="vn.edu.hau.sporthub.ui.common.ComingSoonFragment"
+        android:label="@string/nav_today">
+        <argument
+            android:name="title"
+            android:defaultValue="@string/nav_today"
+            app:argType="reference" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/statsFragment"
+        android:name="vn.edu.hau.sporthub.ui.common.ComingSoonFragment"
+        android:label="@string/nav_stats">
+        <argument
+            android:name="title"
+            android:defaultValue="@string/nav_stats"
+            app:argType="reference" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/ownerAccountFragment"
+        android:name="vn.edu.hau.sporthub.ui.common.ComingSoonFragment"
+        android:label="@string/nav_account">
+        <argument
+            android:name="title"
+            android:defaultValue="@string/nav_account"
+            app:argType="reference" />
+    </fragment>
+</navigation>
