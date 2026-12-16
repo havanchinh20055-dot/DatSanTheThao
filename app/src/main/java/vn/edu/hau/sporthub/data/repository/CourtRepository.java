@@ -1,7 +1,6 @@
 package vn.edu.hau.sporthub.data.repository;
 
 import com.google.firebase.firestore.CollectionReference;
-import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.ListenerRegistration;
@@ -61,12 +60,19 @@ public class CourtRepository {
                 .addOnFailureListener(cb::onError);
     }
 
-    /** Tạo sân mới, trả id. Id được tạo trước (document()) nên không cần chờ máy chủ. */
-    public void create(Court court, ResultCallback<String> cb) {
-        DocumentReference ref = courts.document();
+    /** Id mới cho một sân, tạo ngay trên máy (không cần mạng). */
+    public String newId() {
+        return courts.document().getId();
+    }
+
+    /**
+     * Tạo sân với id cho trước (lấy từ newId()). Gọi lại với cùng id khi thử lại sau lỗi hết giờ
+     * chỉ ghi đè cùng tài liệu, không sinh sân trùng.
+     */
+    public void create(String id, Court court, ResultCallback<String> cb) {
         TimeoutCallback<String> once = TimeoutCallback.schedule(cb);
-        ref.set(court)
-                .addOnSuccessListener(v -> once.onSuccess(ref.getId()))
+        courts.document(id).set(court)
+                .addOnSuccessListener(v -> once.onSuccess(id))
                 .addOnFailureListener(once::onError);
     }
 

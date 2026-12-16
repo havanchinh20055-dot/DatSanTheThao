@@ -9,7 +9,6 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
-import androidx.navigation.fragment.NavHostFragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
 import java.util.List;
@@ -17,6 +16,7 @@ import java.util.List;
 import vn.edu.hau.sporthub.R;
 import vn.edu.hau.sporthub.data.model.Court;
 import vn.edu.hau.sporthub.databinding.FragmentMyCourtsBinding;
+import vn.edu.hau.sporthub.ui.common.SafeNav;
 import vn.edu.hau.sporthub.ui.common.UiState;
 
 /** Tab "Sân của tôi". */
@@ -65,7 +65,7 @@ public class MyCourtsFragment extends Fragment {
     private void openEditor(String courtId) {
         Bundle args = new Bundle();
         args.putString(CourtEditFragment.ARG_COURT_ID, courtId);
-        NavHostFragment.findNavController(this).navigate(R.id.toCourtEdit, args);
+        SafeNav.navigate(this, R.id.myCourtsFragment, R.id.toCourtEdit, args);
     }
 
     @Override

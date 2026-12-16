@@ -33,6 +33,8 @@ public class CourtEditViewModel extends ViewModel {
     private final CourtRepository repo = ServiceLocator.courts();
     @Nullable
     private String courtId;
+    /** Id của sân đang thêm, giữ nguyên qua các lần bấm Lưu. */
+    private final PendingId pendingId = new PendingId();
     private boolean started;
     /** Màn hình đã đổ dữ liệu sân cũ vào các ô chưa (chỉ làm một lần). */
     public boolean formFilled;
@@ -116,7 +118,7 @@ public class CourtEditViewModel extends ViewModel {
         c.active = true;
         saveState.setValue(UiState.loading());
         if (courtId == null) {
-            repo.create(c, ResultCallback.of(id -> saveState.setValue(UiState.success(R.string.court_saved)),
+            repo.create(pendingId.get(repo::newId), c, ResultCallback.of(id -> saveState.setValue(UiState.success(R.string.court_saved)),
                     this::onError));
         } else {
             repo.update(c, ResultCallback.of(v -> saveState.setValue(UiState.success(R.string.court_saved)),

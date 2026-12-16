@@ -14,9 +14,6 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
-import androidx.navigation.NavController;
-import androidx.navigation.NavDestination;
-import androidx.navigation.fragment.NavHostFragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.google.android.material.chip.Chip;
@@ -27,6 +24,7 @@ import vn.edu.hau.sporthub.R;
 import vn.edu.hau.sporthub.data.model.Court;
 import vn.edu.hau.sporthub.data.model.Sport;
 import vn.edu.hau.sporthub.databinding.FragmentHomeBinding;
+import vn.edu.hau.sporthub.ui.common.SafeNav;
 import vn.edu.hau.sporthub.ui.common.UiState;
 
 /** Tab Trang chủ của người chơi. */
@@ -145,14 +143,9 @@ public class HomeFragment extends Fragment {
     }
 
     private void openDetail(String courtId) {
-        NavController nav = NavHostFragment.findNavController(this);
-        NavDestination current = nav.getCurrentDestination();
-        if (current == null || current.getId() != R.id.playerHomeFragment) {
-            return; // bấm hai lần liên tiếp: lần thứ hai bỏ qua vì đã rời Trang chủ
-        }
         Bundle args = new Bundle();
         args.putString(CourtDetailFragment.ARG_COURT_ID, courtId);
-        nav.navigate(R.id.toCourtDetail, args);
+        SafeNav.navigate(this, R.id.playerHomeFragment, R.id.toCourtDetail, args); // bỏ qua lần bấm đúp
     }
 
     private void hideKeyboard() {
