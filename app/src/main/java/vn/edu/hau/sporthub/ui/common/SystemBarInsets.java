@@ -34,4 +34,24 @@ public final class SystemBarInsets {
             return insets.inset(bars.left, 0, bars.right, 0);
         });
     }
+
+    /**
+     * Đệm cả bốn phía, dùng cho các màn form không có thanh tab dưới.
+     * Phía dưới lấy max(thanh điều hướng, bàn phím): khi bàn phím mở, form được đẩy lên và
+     * vẫn cuộn tới được nút cuối cùng.
+     */
+    public static void padAll(View root) {
+        final int left = root.getPaddingLeft();
+        final int top = root.getPaddingTop();
+        final int right = root.getPaddingRight();
+        final int bottom = root.getPaddingBottom();
+        ViewCompat.setOnApplyWindowInsetsListener(root, (v, insets) -> {
+            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars()
+                    | WindowInsetsCompat.Type.displayCutout());
+            Insets ime = insets.getInsets(WindowInsetsCompat.Type.ime());
+            v.setPadding(left + bars.left, top + bars.top, right + bars.right,
+                    bottom + Math.max(bars.bottom, ime.bottom));
+            return WindowInsetsCompat.CONSUMED;
+        });
+    }
 }

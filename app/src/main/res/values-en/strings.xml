@@ -15,6 +15,56 @@
     <string name="account_appearance">Appearance</string>
     <string name="theme_system">System</string>
     <string name="theme_light">Light</string>
+    <string name="account_sign_out_confirm">Sign out of SportHub?</string>
     <string name="theme_dark">Dark</string>
-    <string name="debug_open_owner">Open owner screens (temporary)</string>
+
+    <!-- Errors -->
+    <string name="err_email_invalid">Invalid email address</string>
+    <string name="err_wrong_credentials">Wrong email or password</string>
+    <string name="err_email_in_use">This email already has an account</string>
+    <string name="err_password_short">Password must be at least 6 characters</string>
+    <string name="err_too_many_requests">Too many attempts, please wait a moment</string>
+    <string name="err_user_disabled">This account has been disabled</string>
+    <string name="err_no_network">No internet connection</string>
+    <string name="err_generic">Something went wrong, please try again</string>
+    <string name="err_name_required">Enter your full name</string>
+    <string name="err_name_too_long">Name can be at most 50 characters</string>
+    <string name="err_email_required">Enter your email</string>
+    <string name="err_phone_invalid">Phone number must be 10 digits starting with 0</string>
+    <string name="err_password_required">Enter your password</string>
+    <string name="err_confirm_mismatch">Passwords do not match</string>
+    <string name="err_role_required">Choose player or court owner</string>
+
+    <!-- Sign in / sign up -->
+    <string name="auth_login_title">Sign in</string>
+    <string name="auth_login_subtitle">Book courts fast, check in with a QR code</string>
+    <string name="auth_email">Email</string>
+    <string name="auth_password">Password</string>
+    <string name="auth_forgot">Forgot password?</string>
+    <string name="auth_login_button">Sign in</string>
+    <string name="auth_no_account">No account yet?</string>
+    <string name="auth_go_register">Sign up</string>
+    <string name="auth_register_title">Create account</string>
+    <string name="auth_complete_title">Complete your profile</string>
+    <string name="auth_complete_body">Your account has no profile yet. Fill in your details to continue.</string>
+    <string name="auth_role_label">I am a</string>
+    <string name="auth_role_player">Player</string>
+    <string name="auth_role_owner">Court owner</string>
+    <string name="auth_full_name">Full name</string>
+    <string name="auth_phone">Phone number</string>
+    <string name="auth_confirm_password">Confirm password</string>
+    <string name="auth_register_button">Sign up</string>
+    <string name="auth_complete_button">Save profile</string>
+    <string name="auth_have_account">Already have an account?</string>
+    <string name="auth_forgot_title">Reset password</string>
+    <string name="auth_forgot_body">Enter your account email and we will send you a reset link.</string>
+    <string name="auth_forgot_send">Send link</string>
+    <string name="auth_forgot_sent">If this email has an account, a reset email has been sent. Check your inbox (and Spam).</string>
+    <string name="auth_back_to_login">Back to sign in</string>
+    <string name="splash_error_title">Couldn\'t load your account</string>
+    <string name="action_retry">Try again</string>
+    <string name="action_sign_out">Sign out</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="cd_back">Back</string>
+    <string name="cd_show_password">Show password</string>
 </resources>

@@ -12,3 +12,7 @@ keystore.properties
 *.jks
 *.keystore
 /app/release/
+
+# File log khi JVM bị sập (thiếu RAM)
+hs_err_pid*.log
+replay_pid*.log

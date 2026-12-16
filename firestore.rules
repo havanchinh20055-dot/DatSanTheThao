@@ -1,0 +1,23 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+
+    // Hồ sơ người dùng: ai đăng nhập cũng đọc được (chủ sân cần tên/SĐT người đặt),
+    // nhưng chỉ chính chủ được tạo/sửa, và không được đổi vai trò, email, ngày tạo.
+    match /users/{uid} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['fullName', 'email', 'phone', 'role', 'createdAt'])
+        && request.resource.data.role in ['player', 'owner']
+        && request.resource.data.fullName is string && request.resource.data.fullName.size() > 0
+        && request.resource.data.createdAt == request.time;
+      allow update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.role == resource.data.role
+        && request.resource.data.email == resource.data.email
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if false;
+    }
+    // Các collection khác (courts, bookings, slots) chưa có luật nên bị chặn tới giai đoạn sau.
+  }
+}

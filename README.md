@@ -3,7 +3,7 @@
 Ứng dụng Android đặt sân thể thao (bóng đá mini, cầu lông, pickleball, tennis) và check-in bằng mã QR tại sân, cập nhật theo thời gian thực. Dùng Google Firebase (Authentication, Cloud Firestore) và ML Kit.
 Đồ án môn *Lập trình cho thiết bị di động*, Trường Đại học Kiến trúc Hà Nội, nhóm 8.
 
-> **Đang làm lại theo kế hoạch mới: xong giai đoạn 0/6 (khởi tạo project).** Các tab hiện hiển thị "Đang xây dựng". README đầy đủ (ảnh màn hình, tài khoản demo) sẽ có ở giai đoạn 6.
+> **Đang làm lại theo kế hoạch mới: xong giai đoạn 1/6 (tài khoản).** Đã có đăng ký theo vai trò, đăng nhập, quên mật khẩu, tab Tài khoản và đăng xuất. Các tab khác vẫn hiển thị "Đang xây dựng". README đầy đủ (ảnh màn hình) sẽ có ở giai đoạn 6.
 
 ## Tài liệu
 
@@ -27,6 +27,22 @@ gradlew.bat assembleDebug          :: tạo APK ở app\build\outputs\apk\debug\
 gradlew.bat testDebugUnitTest      :: chạy unit test
 gradlew.bat lintDebug              :: kiểm tra chuỗi viết cứng, chuỗi thiếu bản tiếng Anh
 ```
+
+## Tài khoản demo
+
+| Vai trò | Email | Mật khẩu |
+|---|---|---|
+| Người chơi | `player@sporthub.test` | `123456` |
+| Chủ sân | `owner@sporthub.test` | `123456` |
+
+Email đuôi `.test` không nhận được thư. Muốn thử **Quên mật khẩu** thật thì đăng ký thêm một tài khoản bằng email thật của bạn.
+
+## Thiết lập Firebase
+
+App dùng project Firebase `sporthub-97e05` (file `app/google-services.json` đã có trong repo). Khi sửa luật bảo mật trong [firestore.rules](firestore.rules), phải đăng lại lên Firebase thì mới có hiệu lực:
+
+1. [Firebase Console](https://console.firebase.google.com) → project **sporthub-97e05** → **Firestore Database** → tab **Rules**.
+2. Xóa nội dung cũ, dán toàn bộ nội dung `firestore.rules`, bấm **Publish**.
 
 ## Công nghệ
 
