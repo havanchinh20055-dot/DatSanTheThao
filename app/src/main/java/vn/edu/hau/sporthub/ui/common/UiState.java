@@ -2,6 +2,7 @@ package vn.edu.hau.sporthub.ui.common;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.annotation.StringRes;
 
 /**
  * Trạng thái của một thao tác mà màn hình đang chờ (MVVM).
@@ -20,24 +21,28 @@ public final class UiState<T> {
     @NonNull public final Status status;
     /** Chỉ có khi {@link Status#SUCCESS}. */
     @Nullable public final T data;
-    /** Chỉ có khi {@link Status#ERROR}: câu thông báo hiển thị cho người dùng. */
-    @Nullable public final String message;
+    /**
+     * Chỉ có khi {@link Status#ERROR}: id chuỗi thông báo trong strings.xml, 0 nếu không phải lỗi.
+     * Dùng id thay cho chữ viết thẳng trong code để thông báo luôn có bản tiếng Anh
+     * (lint chỉ kiểm tra được chuỗi nằm trong strings.xml).
+     */
+    @StringRes public final int messageRes;
 
-    private UiState(@NonNull Status status, @Nullable T data, @Nullable String message) {
+    private UiState(@NonNull Status status, @Nullable T data, @StringRes int messageRes) {
         this.status = status;
         this.data = data;
-        this.message = message;
+        this.messageRes = messageRes;
     }
 
     public static <T> UiState<T> loading() {
-        return new UiState<>(Status.LOADING, null, null);
+        return new UiState<>(Status.LOADING, null, 0);
     }
 
     public static <T> UiState<T> success(@Nullable T data) {
-        return new UiState<>(Status.SUCCESS, data, null);
+        return new UiState<>(Status.SUCCESS, data, 0);
     }
 
-    public static <T> UiState<T> error(@NonNull String message) {
-        return new UiState<>(Status.ERROR, null, message);
+    public static <T> UiState<T> error(@StringRes int messageRes) {
+        return new UiState<>(Status.ERROR, null, messageRes);
     }
 }

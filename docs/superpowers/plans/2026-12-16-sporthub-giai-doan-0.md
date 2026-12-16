@@ -44,7 +44,7 @@
 - Test: `app/src/test/java/vn/edu/hau/sporthub/ui/common/UiStateTest.java`
 
 **Interfaces:**
-- Produces: `UiState<T>` với `enum Status { LOADING, SUCCESS, ERROR }`; factory tĩnh `UiState.loading()`, `UiState.success(T data)`, `UiState.error(String message)`; trường `public final Status status; public final T data; public final String message`. Các giai đoạn sau dùng `MutableLiveData<UiState<T>>` trong ViewModel.
+- Produces: `UiState<T>` với `enum Status { LOADING, SUCCESS, ERROR }`; factory tĩnh `UiState.loading()`, `UiState.success(T data)`, `UiState.error(@StringRes int messageRes)`; trường `public final Status status; public final T data; public final int messageRes` (0 khi không lỗi). *(Sửa sau review: thông báo lỗi là id chuỗi để luôn có bản tiếng Anh.)* Các giai đoạn sau dùng `MutableLiveData<UiState<T>>` trong ViewModel.
 - Produces: `SportHubApp extends Application` (khai báo trong manifest). Task 4 thêm việc áp chế độ sáng/tối vào `onCreate`.
 
 - [ ] **Step 1: Gắn tag app cũ**

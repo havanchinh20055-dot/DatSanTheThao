@@ -12,7 +12,6 @@ public class UiStateTest {
         UiState<String> s = UiState.loading();
         assertEquals(UiState.Status.LOADING, s.status);
         assertNull(s.data);
-        assertNull(s.message);
     }
 
     @Test
@@ -23,10 +22,18 @@ public class UiStateTest {
     }
 
     @Test
-    public void errorCarriesMessage() {
-        UiState<Integer> s = UiState.error("Mất kết nối");
+    public void errorCarriesStringResourceNotText() {
+        // Thông báo lỗi là id chuỗi trong strings.xml để luôn có bản tiếng Anh (lint kiểm tra được)
+        int someStringRes = 0x7f120001;
+        UiState<Integer> s = UiState.error(someStringRes);
         assertEquals(UiState.Status.ERROR, s.status);
-        assertEquals("Mất kết nối", s.message);
+        assertEquals(someStringRes, s.messageRes);
         assertNull(s.data);
+    }
+
+    @Test
+    public void nonErrorStatesHaveNoMessage() {
+        assertEquals(0, UiState.<String>loading().messageRes);
+        assertEquals(0, UiState.success("x").messageRes);
     }
 }
