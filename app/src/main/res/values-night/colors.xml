@@ -1,33 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Bảng màu chế độ TỐI ("Đêm thi đấu") -->
-    <color name="ds_bg">#0E1113</color>
-    <color name="ds_card">#171B1E</color>
-    <color name="ds_card_stroke">#23292D</color>
-    <color name="ds_text">#F2F5F3</color>
-    <color name="ds_text_secondary">#A3AEAA</color>
-    <color name="ds_text_tertiary">#6E7976</color>
-    <color name="ds_accent">#C6F432</color>
-    <color name="ds_on_accent">#0E1113</color>
-    <color name="ds_accent_strong">#B5E61D</color>
-    <color name="ds_accent_soft">#2A3312</color>
-    <color name="ds_chip_bg">#1A1F22</color>
-    <color name="ds_field_bg">#1A1F22</color>
-    <color name="ds_divider">#23292D</color>
-    <color name="ds_slot_border">#2E363A</color>
-    <color name="ds_slot_taken">#1F2427</color>
-    <color name="ds_slot_taken_text">#5C6662</color>
-    <color name="ds_nav_bg">#141819</color>
-    <color name="ds_segment_bg">#1A1F22</color>
-    <color name="ds_segment_on">#2A3135</color>
-    <color name="ds_chart_bar">#2A3135</color>
+    <color name="sh_bg">#0E1113</color>
+    <color name="sh_card">#171B1E</color>
+    <color name="sh_card_stroke">#23292D</color>
+    <color name="sh_text">#F2F5F3</color>
+    <color name="sh_text_secondary">#A3AEAA</color>
+    <color name="sh_text_tertiary">#6E7976</color>
+    <color name="sh_accent">#C6F432</color>
+    <color name="sh_on_accent">#0E1113</color>
+    <color name="sh_accent_strong">#B5E61D</color>
+    <color name="sh_accent_soft">#2A3312</color>
+    <color name="sh_chip_bg">#1A1F22</color>
+    <color name="sh_field_bg">#1A1F22</color>
+    <color name="sh_divider">#23292D</color>
+    <color name="sh_slot_border">#2E363A</color>
+    <color name="sh_slot_taken">#1F2427</color>
+    <color name="sh_slot_taken_text">#5C6662</color>
+    <color name="sh_nav_bg">#141819</color>
+    <color name="sh_segment_bg">#1A1F22</color>
+    <color name="sh_segment_on">#2A3135</color>
+    <color name="sh_chart_bar">#2A3135</color>
 
-    <color name="ds_wait_fg">#FBBF24</color>
-    <color name="ds_wait_bg">#2B2414</color>
-    <color name="ds_ok_fg">#C6F432</color>
-    <color name="ds_ok_bg">#2A3312</color>
-    <color name="ds_bad_fg">#F87171</color>
-    <color name="ds_bad_bg">#3B1717</color>
+    <color name="sh_wait_fg">#FBBF24</color>
+    <color name="sh_wait_bg">#2B2414</color>
+    <color name="sh_ok_fg">#C6F432</color>
+    <color name="sh_ok_bg">#2A3312</color>
+    <color name="sh_bad_fg">#F87171</color>
+    <color name="sh_bad_bg">#3B1717</color>
 
     <color name="cover_football_start">#1F3B2A</color>
     <color name="cover_football_end">#0F1F16</color>
@@ -38,12 +38,11 @@
     <color name="cover_pickleball_start">#1B2A45</color>
     <color name="cover_pickleball_end">#0E1626</color>
 
-    <color name="ds_rating_bg">#C6F432</color>
-    <color name="ds_rating_fg">#0E1113</color>
-    <color name="ds_overlay_btn">#80000000</color>
-    <color name="ds_overlay_icon">#FFFFFF</color>
-    <color name="ds_heart">#FB7185</color>
-    <color name="ds_cover_icon">#C6F432</color>
-    <color name="ds_star">#FBBF24</color>
-    <color name="ds_scan_line">#C6F432</color>
+    <color name="sh_rating_bg">#C6F432</color>
+    <color name="sh_rating_fg">#0E1113</color>
+    <color name="sh_overlay_btn">#80000000</color>
+    <color name="sh_overlay_icon">#FFFFFF</color>
+    <color name="sh_cover_icon">#C6F432</color>
+    <color name="sh_star">#FBBF24</color>
+    <color name="sh_scan_line">#C6F432</color>
 </resources>

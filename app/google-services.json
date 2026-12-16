@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "238924995889",
+    "project_id": "sporthub-97e05",
+    "storage_bucket": "sporthub-97e05.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:238924995889:android:e8c04aff54d2e9725b6410",
+        "android_client_info": {
+          "package_name": "vn.edu.hau.sporthub"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDWtzh4evmSU3zuhd2JclXLWJ75PcHElyU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

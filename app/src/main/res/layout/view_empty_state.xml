@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     tools:parentTag="android.widget.LinearLayout"
     tools:orientation="vertical">
@@ -11,8 +12,7 @@
         android:background="@drawable/bg_soft_circle"
         android:importantForAccessibility="no"
         android:padding="24dp"
-        app:tint="@color/ds_accent_strong"
-        xmlns:app="http://schemas.android.com/apk/res-auto" />
+        app:tint="@color/sh_accent_strong" />
 
     <TextView
         android:id="@+id/emptyTitle"
@@ -20,8 +20,8 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="18dp"
         android:gravity="center"
-        android:textAppearance="@style/TextAppearance.DatSan.TitleMedium"
-        android:textColor="@color/ds_text" />
+        android:textAppearance="@style/TextAppearance.SportHub.TitleMedium"
+        android:textColor="@color/sh_text" />
 
     <TextView
         android:id="@+id/emptyMessage"
@@ -30,12 +30,12 @@
         android:layout_marginTop="6dp"
         android:gravity="center"
         android:maxWidth="280dp"
-        android:textAppearance="@style/TextAppearance.DatSan.BodyMedium"
-        android:textColor="@color/ds_text_secondary" />
+        android:textAppearance="@style/TextAppearance.SportHub.BodyMedium"
+        android:textColor="@color/sh_text_secondary" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/emptyAction"
-        style="@style/Widget.DatSan.Button.Outlined"
+        style="@style/Widget.SportHub.Button.Outlined"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="18dp"

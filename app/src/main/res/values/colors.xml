@@ -1,34 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Bảng màu chế độ SÁNG ("Sân cỏ") -->
-    <color name="ds_bg">#F4F8F3</color>
-    <color name="ds_card">#FFFFFF</color>
-    <color name="ds_card_stroke">#00000000</color>
-    <color name="ds_text">#14231A</color>
-    <color name="ds_text_secondary">#5B6B61</color>
-    <color name="ds_text_tertiary">#8A978E</color>
-    <color name="ds_accent">#16A34A</color>
-    <color name="ds_on_accent">#FFFFFF</color>
-    <color name="ds_accent_strong">#15803D</color>
-    <color name="ds_accent_soft">#DCFCE7</color>
-    <color name="ds_chip_bg">#FFFFFF</color>
-    <color name="ds_field_bg">#FFFFFF</color>
-    <color name="ds_divider">#E4ECE6</color>
-    <color name="ds_slot_border">#D5E3D9</color>
-    <color name="ds_slot_taken">#E9EEEA</color>
-    <color name="ds_slot_taken_text">#9AA79E</color>
-    <color name="ds_nav_bg">#FFFFFF</color>
-    <color name="ds_segment_bg">#E4EDE6</color>
-    <color name="ds_segment_on">#FFFFFF</color>
-    <color name="ds_chart_bar">#CFE3D5</color>
+    <color name="sh_bg">#F4F8F3</color>
+    <color name="sh_card">#FFFFFF</color>
+    <color name="sh_card_stroke">#00000000</color>
+    <color name="sh_text">#14231A</color>
+    <color name="sh_text_secondary">#5B6B61</color>
+    <color name="sh_text_tertiary">#8A978E</color>
+    <color name="sh_accent">#16A34A</color>
+    <color name="sh_on_accent">#FFFFFF</color>
+    <color name="sh_accent_strong">#15803D</color>
+    <color name="sh_accent_soft">#DCFCE7</color>
+    <color name="sh_chip_bg">#FFFFFF</color>
+    <color name="sh_field_bg">#FFFFFF</color>
+    <color name="sh_divider">#E4ECE6</color>
+    <color name="sh_slot_border">#D5E3D9</color>
+    <color name="sh_slot_taken">#E9EEEA</color>
+    <color name="sh_slot_taken_text">#9AA79E</color>
+    <color name="sh_nav_bg">#FFFFFF</color>
+    <color name="sh_segment_bg">#E4EDE6</color>
+    <color name="sh_segment_on">#FFFFFF</color>
+    <color name="sh_chart_bar">#CFE3D5</color>
 
     <!-- Trạng thái -->
-    <color name="ds_wait_fg">#B45309</color>
-    <color name="ds_wait_bg">#FEF3C7</color>
-    <color name="ds_ok_fg">#15803D</color>
-    <color name="ds_ok_bg">#DCFCE7</color>
-    <color name="ds_bad_fg">#B91C1C</color>
-    <color name="ds_bad_bg">#FEE2E2</color>
+    <color name="sh_wait_fg">#B45309</color>
+    <color name="sh_wait_bg">#FEF3C7</color>
+    <color name="sh_ok_fg">#15803D</color>
+    <color name="sh_ok_bg">#DCFCE7</color>
+    <color name="sh_bad_fg">#B91C1C</color>
+    <color name="sh_bad_bg">#FEE2E2</color>
 
     <!-- Màu bìa minh họa theo môn -->
     <color name="cover_football_start">#22C55E</color>
@@ -45,12 +45,11 @@
     <color name="ic_launcher_background">#16A34A</color>
 
     <!-- Task 5: thẻ sân, bìa, nút nổi trên ảnh -->
-    <color name="ds_rating_bg">#FFFFFF</color>
-    <color name="ds_rating_fg">#15803D</color>
-    <color name="ds_overlay_btn">#EBFFFFFF</color>
-    <color name="ds_overlay_icon">#14231A</color>
-    <color name="ds_heart">#E11D48</color>
-    <color name="ds_cover_icon">#FFFFFF</color>
-    <color name="ds_star">#F59E0B</color>
-    <color name="ds_scan_line">#4ADE80</color>
+    <color name="sh_rating_bg">#FFFFFF</color>
+    <color name="sh_rating_fg">#15803D</color>
+    <color name="sh_overlay_btn">#EBFFFFFF</color>
+    <color name="sh_overlay_icon">#14231A</color>
+    <color name="sh_cover_icon">#FFFFFF</color>
+    <color name="sh_star">#F59E0B</color>
+    <color name="sh_scan_line">#4ADE80</color>
 </resources>
