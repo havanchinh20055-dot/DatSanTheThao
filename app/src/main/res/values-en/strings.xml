@@ -67,4 +67,18 @@
     <string name="action_cancel">Cancel</string>
     <string name="cd_back">Back</string>
     <string name="cd_show_password">Show password</string>
+
+    <!-- Courts -->
+    <string name="sport_all">All</string>
+    <string name="sport_football">Football</string>
+    <string name="sport_badminton">Badminton</string>
+    <string name="sport_pickleball">Pickleball</string>
+    <string name="sport_tennis">Tennis</string>
+    <string name="err_court_name_required">Enter the court name</string>
+    <string name="err_court_name_too_long">Court name can be at most 60 characters</string>
+    <string name="err_sport_required">Choose a sport</string>
+    <string name="err_address_required">Enter the address</string>
+    <string name="err_price_invalid">Price must be 1 to 10,000,000 VND</string>
+    <string name="err_hours_invalid">Closing time must be at least 1 hour after opening</string>
+    <string name="err_image_url_invalid">Image link must start with http:// or https://</string>
 </resources>

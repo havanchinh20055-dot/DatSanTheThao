@@ -16,4 +16,10 @@ public class TextNormalizerTest {
         assertFalse(TextNormalizer.isValidPhone("091234567"));   // 9 số
         assertFalse(TextNormalizer.isValidPhone("1912345678"));  // không bắt đầu bằng 0
     }
+
+    @Test
+    public void normalizeStripsVietnameseMarks() {
+        assertEquals("san cau long duc giang", TextNormalizer.normalize("  Sân  Cầu LÔNG Đức Giang "));
+        assertEquals("", TextNormalizer.normalize(null));
+    }
 }
