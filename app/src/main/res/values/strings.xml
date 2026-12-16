@@ -127,8 +127,6 @@
     <string name="home_no_results_body">Thử từ khóa khác hoặc chọn môn khác.</string>
     <string name="home_clear_filter">Xóa bộ lọc</string>
     <string name="court_open_hours">Mở cửa %1$s – %2$s</string>
-    <string name="court_booking_title">Đặt sân</string>
-    <string name="court_booking_coming">Chọn giờ đặt sân sẽ có ở giai đoạn 3</string>
 
     <!-- Đặt sân (giai đoạn 3) -->
     <string name="err_slot_taken">Khung giờ vừa có người đặt. Chọn giờ khác nhé.</string>
@@ -153,4 +151,35 @@
         <item>Thứ Bảy</item>
         <item>Chủ nhật</item>
     </string-array>
+
+    <!-- Lưới giờ và xác nhận đặt sân (giai đoạn 3) -->
+    <string name="day_today">Hôm nay</string>
+    <string name="slots_title">Chọn giờ</string>
+    <string name="slot_legend_free">Trống</string>
+    <string name="slot_legend_taken">Đã đặt</string>
+    <string name="slot_legend_past">Đã qua</string>
+    <string name="slot_legend_selected">Đang chọn</string>
+    <string name="slot_min_hint">Chọn ít nhất 1 tiếng (2 ô liền nhau)</string>
+    <string name="slot_not_contiguous">Chỉ chọn được các ô liền nhau</string>
+    <string name="slot_selection_lost">Khung giờ bạn chọn vừa có người đặt</string>
+    <string name="slot_none_today">Hôm nay sân đã hết giờ mở cửa</string>
+    <string name="slot_error">Không tải được lịch giờ</string>
+    <string name="action_continue">Tiếp tục</string>
+    <string name="duration_hours">%1$d giờ</string>
+    <string name="duration_hours_minutes">%1$d giờ %2$d phút</string>
+    <string name="duration_minutes">%1$d phút</string>
+    <string name="confirm_title">Xác nhận đặt sân</string>
+    <string name="confirm_date">Ngày</string>
+    <string name="confirm_time">Giờ chơi</string>
+    <string name="confirm_duration">Thời lượng</string>
+    <string name="confirm_price">Giá thuê</string>
+    <string name="confirm_total">Tổng tiền</string>
+    <string name="confirm_pay_note">Thanh toán tại sân khi đến chơi.</string>
+    <string name="confirm_button">Xác nhận đặt sân</string>
+    <string name="err_slot_past">Khung giờ này đã qua</string>
+    <string name="booked_done">Đã đặt sân</string>
+    <string name="action_view_bookings">Xem lịch</string>
+    <string name="action_ok">OK</string>
+    <string name="slot_selection_summary" translatable="false">%1$s · %2$s</string>
+    <string name="date_full" translatable="false">%1$s, %2$s</string>
 </resources>

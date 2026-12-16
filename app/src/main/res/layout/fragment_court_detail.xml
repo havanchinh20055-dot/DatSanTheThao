@@ -1,140 +1,278 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Chi tiết sân: bìa lớn, thông tin sân, chỗ dành cho lịch đặt (giai đoạn 3).
+<!-- Chi tiết sân: bìa lớn, thông tin sân, thanh 7 ngày, lưới ô 30 phút realtime và thanh "Tiếp tục".
      Nút quay lại nổi ở góc trên, luôn hiện ở mọi trạng thái (đang tải, lỗi, sân không còn). -->
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?android:colorBackground">
+    android:background="?android:colorBackground"
+    android:orientation="vertical">
 
-    <androidx.core.widget.NestedScrollView
-        android:id="@+id/content"
+    <FrameLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:visibility="gone">
+        android:layout_height="0dp"
+        android:layout_weight="1">
 
-        <LinearLayout
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/content"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:paddingBottom="24dp">
-
-            <vn.edu.hau.sporthub.ui.common.CourtCover
-                android:id="@+id/cover"
-                android:layout_width="match_parent"
-                android:layout_height="220dp" />
+            android:layout_height="match_parent"
+            android:visibility="gone">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:paddingHorizontal="@dimen/screen_padding"
-                android:paddingTop="16dp">
+                android:paddingBottom="24dp">
 
-                <TextView
-                    android:id="@+id/sport"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/bg_pill"
-                    android:backgroundTint="@color/sh_accent_soft"
-                    android:paddingHorizontal="10dp"
-                    android:paddingVertical="4dp"
-                    android:textAppearance="@style/TextAppearance.SportHub.LabelMedium"
-                    android:textColor="@color/sh_accent_strong"
-                    tools:text="Bóng đá" />
+                <vn.edu.hau.sporthub.ui.common.CourtCover
+                    android:id="@+id/cover"
+                    android:layout_width="match_parent"
+                    android:layout_height="200dp" />
 
-                <TextView
-                    android:id="@+id/name"
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:textAppearance="@style/TextAppearance.SportHub.HeadlineSmall"
-                    android:textColor="@color/sh_text"
-                    tools:text="Sân bóng Mỹ Đình" />
+                    android:orientation="vertical"
+                    android:paddingHorizontal="@dimen/screen_padding"
+                    android:paddingTop="16dp">
 
-                <com.google.android.material.card.MaterialCardView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp">
+                    <TextView
+                        android:id="@+id/sport"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_pill"
+                        android:backgroundTint="@color/sh_accent_soft"
+                        android:paddingHorizontal="10dp"
+                        android:paddingVertical="4dp"
+                        android:textAppearance="@style/TextAppearance.SportHub.LabelMedium"
+                        android:textColor="@color/sh_accent_strong"
+                        tools:text="Bóng đá" />
 
-                    <LinearLayout
+                    <TextView
+                        android:id="@+id/name"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:padding="16dp">
+                        android:layout_marginTop="10dp"
+                        android:textAppearance="@style/TextAppearance.SportHub.HeadlineSmall"
+                        android:textColor="@color/sh_text"
+                        tools:text="Sân bóng Mỹ Đình" />
 
-                        <TextView
-                            android:id="@+id/address"
-                            style="@style/Widget.SportHub.DetailRow"
-                            app:drawableStartCompat="@drawable/ic_place"
-                            tools:text="8 Lê Đức Thọ, Nam Từ Liêm" />
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp">
 
-                        <TextView
-                            android:id="@+id/price"
-                            style="@style/Widget.SportHub.DetailRow"
-                            android:layout_marginTop="14dp"
-                            app:drawableStartCompat="@drawable/ic_payments"
-                            tools:text="500.000đ/giờ" />
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="16dp">
 
-                        <TextView
-                            android:id="@+id/hours"
-                            style="@style/Widget.SportHub.DetailRow"
-                            android:layout_marginTop="14dp"
-                            app:drawableStartCompat="@drawable/ic_schedule"
-                            tools:text="Mở cửa 06:00 – 23:00" />
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
+                            <TextView
+                                android:id="@+id/address"
+                                style="@style/Widget.SportHub.DetailRow"
+                                app:drawableStartCompat="@drawable/ic_place"
+                                tools:text="8 Lê Đức Thọ, Nam Từ Liêm" />
 
-                <TextView
+                            <TextView
+                                android:id="@+id/price"
+                                style="@style/Widget.SportHub.DetailRow"
+                                android:layout_marginTop="14dp"
+                                app:drawableStartCompat="@drawable/ic_payments"
+                                tools:text="500.000đ/giờ" />
+
+                            <TextView
+                                android:id="@+id/hours"
+                                style="@style/Widget.SportHub.DetailRow"
+                                android:layout_marginTop="14dp"
+                                app:drawableStartCompat="@drawable/ic_schedule"
+                                tools:text="Mở cửa 06:00 – 23:00" />
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="24dp"
+                        android:text="@string/slots_title"
+                        android:textAppearance="@style/TextAppearance.SportHub.TitleMedium"
+                        android:textColor="@color/sh_text" />
+                </LinearLayout>
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/days"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="24dp"
-                    android:text="@string/court_booking_title"
-                    android:textAppearance="@style/TextAppearance.SportHub.TitleMedium"
-                    android:textColor="@color/sh_text" />
+                    android:layout_marginTop="12dp"
+                    android:clipToPadding="false"
+                    android:nestedScrollingEnabled="false"
+                    android:paddingHorizontal="@dimen/screen_padding" />
 
-                <!-- Chỗ dành cho chọn ngày và khung giờ; giai đoạn 3 thay bằng lịch đặt thật -->
-                <TextView
+                <!-- Chú thích màu ô -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="@dimen/screen_padding">
+
+                    <TextView
+                        style="@style/Widget.SportHub.SlotLegend"
+                        android:text="@string/slot_legend_free"
+                        app:drawableStartCompat="@drawable/bg_legend"
+                        app:drawableTint="@color/sh_ok_fg" />
+
+                    <TextView
+                        style="@style/Widget.SportHub.SlotLegend"
+                        android:text="@string/slot_legend_taken"
+                        app:drawableStartCompat="@drawable/bg_legend"
+                        app:drawableTint="@color/sh_bad_bg" />
+
+                    <TextView
+                        style="@style/Widget.SportHub.SlotLegend"
+                        android:text="@string/slot_legend_past"
+                        app:drawableStartCompat="@drawable/bg_legend"
+                        app:drawableTint="@color/sh_slot_taken" />
+
+                    <TextView
+                        style="@style/Widget.SportHub.SlotLegend"
+                        android:text="@string/slot_legend_selected"
+                        app:drawableStartCompat="@drawable/bg_legend"
+                        app:drawableTint="@color/sh_accent" />
+                </LinearLayout>
+
+                <FrameLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:background="@drawable/bg_square_soft"
-                    android:drawablePadding="10dp"
-                    android:gravity="center_vertical"
-                    android:padding="16dp"
-                    android:text="@string/court_booking_coming"
-                    android:textAppearance="@style/TextAppearance.SportHub.BodyMedium"
-                    android:textColor="@color/sh_text_secondary"
-                    app:drawableStartCompat="@drawable/ic_info"
-                    app:drawableTint="@color/sh_text_tertiary" />
+                    android:minHeight="120dp"
+                    android:paddingHorizontal="16dp">
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/slots"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:nestedScrollingEnabled="false" />
+
+                    <com.google.android.material.progressindicator.CircularProgressIndicator
+                        android:id="@+id/slotsLoading"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:indeterminate="true"
+                        android:visibility="gone" />
+
+                    <!-- Hết giờ mở cửa hôm nay, hoặc lỗi tải lịch (kèm nút thử lại) -->
+                    <LinearLayout
+                        android:id="@+id/slotsMessageBox"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical"
+                        android:paddingHorizontal="16dp"
+                        android:visibility="gone">
+
+                        <TextView
+                            android:id="@+id/slotsMessage"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:textAppearance="@style/TextAppearance.SportHub.BodyMedium"
+                            android:textColor="@color/sh_text_secondary"
+                            tools:text="@string/slot_none_today" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/slotsRetry"
+                            style="@style/Widget.SportHub.Button.Text"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/action_retry" />
+                    </LinearLayout>
+                </FrameLayout>
             </LinearLayout>
-        </LinearLayout>
-    </androidx.core.widget.NestedScrollView>
+        </androidx.core.widget.NestedScrollView>
 
-    <com.google.android.material.progressindicator.CircularProgressIndicator
-        android:id="@+id/loading"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:indeterminate="true"
-        android:visibility="gone" />
+        <com.google.android.material.progressindicator.CircularProgressIndicator
+            android:id="@+id/loading"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:indeterminate="true"
+            android:visibility="gone" />
 
-    <vn.edu.hau.sporthub.ui.common.EmptyStateView
-        android:id="@+id/empty"
+        <vn.edu.hau.sporthub.ui.common.EmptyStateView
+            android:id="@+id/empty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:paddingHorizontal="32dp"
+            android:visibility="gone" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/backButton"
+            style="@style/Widget.SportHub.IconButton.Overlay"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_margin="12dp"
+            android:contentDescription="@string/cd_back"
+            app:icon="@drawable/ic_arrow_back" />
+    </FrameLayout>
+
+    <!-- Thanh chọn giờ: chỉ hiện khi đã chọn ít nhất một ô -->
+    <LinearLayout
+        android:id="@+id/selectionBar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:paddingHorizontal="32dp"
-        android:visibility="gone" />
+        android:background="@color/sh_card"
+        android:elevation="8dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="@dimen/screen_padding"
+        android:paddingVertical="12dp"
+        android:visibility="gone">
 
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/backButton"
-        style="@style/Widget.SportHub.IconButton.Overlay"
-        android:layout_width="40dp"
-        android:layout_height="40dp"
-        android:layout_margin="12dp"
-        android:contentDescription="@string/cd_back"
-        app:icon="@drawable/ic_arrow_back" />
-</FrameLayout>
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/selectionText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAppearance="@style/TextAppearance.SportHub.BodySmall"
+                android:textColor="@color/sh_text_secondary"
+                tools:text="18:00 – 19:30 · 1 giờ 30 phút" />
+
+            <TextView
+                android:id="@+id/selectionTotal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:textAppearance="@style/TextAppearance.SportHub.TitleMedium"
+                android:textColor="@color/sh_accent_strong"
+                tools:text="750.000đ" />
+
+            <TextView
+                android:id="@+id/selectionHint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/slot_min_hint"
+                android:textAppearance="@style/TextAppearance.SportHub.BodySmall"
+                android:textColor="@color/sh_wait_fg" />
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/continueButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:text="@string/action_continue" />
+    </LinearLayout>
+</LinearLayout>

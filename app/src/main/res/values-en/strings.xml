@@ -126,8 +126,6 @@
     <string name="home_no_results_body">Try another keyword or another sport.</string>
     <string name="home_clear_filter">Clear filters</string>
     <string name="court_open_hours">Open %1$s – %2$s</string>
-    <string name="court_booking_title">Booking</string>
-    <string name="court_booking_coming">Picking a time slot arrives in phase 3</string>
 
     <!-- Booking (phase 3) -->
     <string name="err_slot_taken">Someone just booked this time. Please pick another.</string>
@@ -152,4 +150,33 @@
         <item>Saturday</item>
         <item>Sunday</item>
     </string-array>
+
+    <!-- Time grid and booking confirmation (phase 3) -->
+    <string name="day_today">Today</string>
+    <string name="slots_title">Pick a time</string>
+    <string name="slot_legend_free">Free</string>
+    <string name="slot_legend_taken">Booked</string>
+    <string name="slot_legend_past">Past</string>
+    <string name="slot_legend_selected">Selected</string>
+    <string name="slot_min_hint">Pick at least 1 hour (2 adjacent slots)</string>
+    <string name="slot_not_contiguous">You can only pick adjacent slots</string>
+    <string name="slot_selection_lost">Someone just booked the time you picked</string>
+    <string name="slot_none_today">This court is closed for the rest of today</string>
+    <string name="slot_error">Couldn\'t load the time slots</string>
+    <string name="action_continue">Continue</string>
+    <string name="duration_hours">%1$d h</string>
+    <string name="duration_hours_minutes">%1$d h %2$d min</string>
+    <string name="duration_minutes">%1$d min</string>
+    <string name="confirm_title">Confirm booking</string>
+    <string name="confirm_date">Date</string>
+    <string name="confirm_time">Time</string>
+    <string name="confirm_duration">Duration</string>
+    <string name="confirm_price">Rate</string>
+    <string name="confirm_total">Total</string>
+    <string name="confirm_pay_note">Pay at the court when you arrive.</string>
+    <string name="confirm_button">Confirm booking</string>
+    <string name="err_slot_past">This time has already passed</string>
+    <string name="booked_done">Booking confirmed</string>
+    <string name="action_view_bookings">View</string>
+    <string name="action_ok">OK</string>
 </resources>
