@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Bảng màu chế độ TỐI ("Đêm thi đấu") -->
+    <color name="sh_bg">#0E1113</color>
+    <color name="sh_card">#171B1E</color>
+    <color name="sh_card_stroke">#23292D</color>
+    <color name="sh_text">#F2F5F3</color>
+    <color name="sh_text_secondary">#A3AEAA</color>
+    <color name="sh_text_tertiary">#6E7976</color>
+    <color name="sh_accent">#C6F432</color>
+    <color name="sh_on_accent">#0E1113</color>
+    <color name="sh_accent_strong">#B5E61D</color>
+    <color name="sh_accent_soft">#2A3312</color>
+    <color name="sh_chip_bg">#1A1F22</color>
+    <color name="sh_field_bg">#1A1F22</color>
+    <color name="sh_divider">#23292D</color>
+    <color name="sh_slot_border">#2E363A</color>
+    <color name="sh_slot_taken">#1F2427</color>
+    <color name="sh_slot_taken_text">#5C6662</color>
+    <color name="sh_nav_bg">#141819</color>
+    <color name="sh_segment_bg">#1A1F22</color>
+    <color name="sh_segment_on">#2A3135</color>
+    <color name="sh_chart_bar">#2A3135</color>
+
+    <color name="sh_wait_fg">#FBBF24</color>
+    <color name="sh_wait_bg">#2B2414</color>
+    <color name="sh_ok_fg">#C6F432</color>
+    <color name="sh_ok_bg">#2A3312</color>
+    <color name="sh_bad_fg">#F87171</color>
+    <color name="sh_bad_bg">#3B1717</color>
+
+    <color name="cover_football_start">#1F3B2A</color>
+    <color name="cover_football_end">#0F1F16</color>
+    <color name="cover_badminton_start">#2C3A16</color>
+    <color name="cover_badminton_end">#141C0B</color>
+    <color name="cover_tennis_start">#3D2A12</color>
+    <color name="cover_tennis_end">#1F150A</color>
+    <color name="cover_pickleball_start">#1B2A45</color>
+    <color name="cover_pickleball_end">#0E1626</color>
+
+    <color name="sh_rating_bg">#C6F432</color>
+    <color name="sh_rating_fg">#0E1113</color>
+    <color name="sh_overlay_btn">#80000000</color>
+    <color name="sh_overlay_icon">#FFFFFF</color>
+    <color name="sh_cover_icon">#C6F432</color>
+    <color name="sh_star">#FBBF24</color>
+    <color name="sh_scan_line">#C6F432</color>
+</resources>

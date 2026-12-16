@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Nền nội dung trang chi tiết, bo hai góc trên đè lên ảnh bìa -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/sh_bg" />
+    <corners android:topLeftRadius="28dp" android:topRightRadius="28dp" />
+</shape>
