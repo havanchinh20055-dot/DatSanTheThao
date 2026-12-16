@@ -115,4 +115,18 @@
     </plurals>
     <string name="court_hours_range" translatable="false">%1$s – %2$s</string>
     <string name="court_meta" translatable="false">%1$s · %2$s</string>
+
+    <!-- Trang chủ người chơi và chi tiết sân (giai đoạn 2) -->
+    <string name="home_greeting">Xin chào, %1$s</string>
+    <string name="home_greeting_anonymous">Xin chào!</string>
+    <string name="home_question">Hôm nay bạn muốn chơi gì?</string>
+    <string name="home_search_hint">Tìm sân theo tên</string>
+    <string name="home_empty_title">Chưa có sân nào</string>
+    <string name="home_empty_body">Các sân sẽ hiện ở đây khi chủ sân đăng lên.</string>
+    <string name="home_no_results_title">Không tìm thấy sân phù hợp</string>
+    <string name="home_no_results_body">Thử từ khóa khác hoặc chọn môn khác.</string>
+    <string name="home_clear_filter">Xóa bộ lọc</string>
+    <string name="court_open_hours">Mở cửa %1$s – %2$s</string>
+    <string name="court_booking_title">Đặt sân</string>
+    <string name="court_booking_coming">Chọn giờ đặt sân sẽ có ở giai đoạn 3</string>
 </resources>

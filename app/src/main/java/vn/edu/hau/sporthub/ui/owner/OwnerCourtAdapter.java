@@ -59,7 +59,7 @@ public class OwnerCourtAdapter extends ListAdapter<Court, OwnerCourtAdapter.Hold
         }
     }
 
-    static final DiffUtil.ItemCallback<Court> DIFF = new DiffUtil.ItemCallback<Court>() {
+    public static final DiffUtil.ItemCallback<Court> DIFF = new DiffUtil.ItemCallback<Court>() {
         @Override
         public boolean areItemsTheSame(@NonNull Court a, @NonNull Court b) {
             return Objects.equals(a.id, b.id);

@@ -114,4 +114,18 @@
         <item quantity="one">Created %d sample court</item>
         <item quantity="other">Created %d sample courts</item>
     </plurals>
+
+    <!-- Player home and court detail (phase 2) -->
+    <string name="home_greeting">Hello, %1$s</string>
+    <string name="home_greeting_anonymous">Hello!</string>
+    <string name="home_question">What would you like to play today?</string>
+    <string name="home_search_hint">Search courts by name</string>
+    <string name="home_empty_title">No courts yet</string>
+    <string name="home_empty_body">Courts will appear here once owners add them.</string>
+    <string name="home_no_results_title">No matching courts</string>
+    <string name="home_no_results_body">Try another keyword or another sport.</string>
+    <string name="home_clear_filter">Clear filters</string>
+    <string name="court_open_hours">Open %1$s – %2$s</string>
+    <string name="court_booking_title">Booking</string>
+    <string name="court_booking_coming">Picking a time slot arrives in phase 3</string>
 </resources>
