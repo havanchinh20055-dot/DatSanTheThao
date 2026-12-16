@@ -127,6 +127,87 @@
     <string name="home_no_results_body">Thử từ khóa khác hoặc chọn môn khác.</string>
     <string name="home_clear_filter">Xóa bộ lọc</string>
     <string name="court_open_hours">Mở cửa %1$s – %2$s</string>
-    <string name="court_booking_title">Đặt sân</string>
-    <string name="court_booking_coming">Chọn giờ đặt sân sẽ có ở giai đoạn 3</string>
+
+    <!-- Đặt sân (giai đoạn 3) -->
+    <string name="err_slot_taken">Khung giờ vừa có người đặt. Chọn giờ khác nhé.</string>
+    <string name="err_court_unavailable">Sân không còn nhận đặt hoặc đã đổi giờ mở cửa.</string>
+    <string name="err_cannot_cancel">Lượt này không còn hủy được.</string>
+    <string name="err_address_too_long">Địa chỉ tối đa 200 ký tự</string>
+    <string-array name="weekdays_short">
+        <item>T2</item>
+        <item>T3</item>
+        <item>T4</item>
+        <item>T5</item>
+        <item>T6</item>
+        <item>T7</item>
+        <item>CN</item>
+    </string-array>
+    <string-array name="weekdays_long">
+        <item>Thứ Hai</item>
+        <item>Thứ Ba</item>
+        <item>Thứ Tư</item>
+        <item>Thứ Năm</item>
+        <item>Thứ Sáu</item>
+        <item>Thứ Bảy</item>
+        <item>Chủ nhật</item>
+    </string-array>
+
+    <!-- Lưới giờ và xác nhận đặt sân (giai đoạn 3) -->
+    <string name="day_today">Hôm nay</string>
+    <string name="slots_title">Chọn giờ</string>
+    <string name="slot_legend_free">Trống</string>
+    <string name="slot_legend_taken">Đã đặt</string>
+    <string name="slot_legend_past">Đã qua</string>
+    <string name="slot_legend_selected">Đang chọn</string>
+    <string name="slot_min_hint">Chọn ít nhất 1 tiếng (2 ô liền nhau)</string>
+    <string name="slot_not_contiguous">Chỉ chọn được các ô liền nhau</string>
+    <string name="slot_selection_lost">Khung giờ bạn chọn vừa có người đặt</string>
+    <string name="slot_selection_unavailable">Khung giờ bạn chọn không còn đặt được</string>
+    <string name="slot_none_today">Hôm nay sân đã hết giờ mở cửa</string>
+    <string name="slot_error">Không tải được lịch giờ</string>
+    <string name="action_continue">Tiếp tục</string>
+    <string name="duration_hours">%1$d giờ</string>
+    <string name="duration_hours_minutes">%1$d giờ %2$d phút</string>
+    <string name="duration_minutes">%1$d phút</string>
+    <string name="confirm_title">Xác nhận đặt sân</string>
+    <string name="confirm_date">Ngày</string>
+    <string name="confirm_time">Giờ chơi</string>
+    <string name="confirm_duration">Thời lượng</string>
+    <string name="confirm_price">Giá thuê</string>
+    <string name="confirm_total">Tổng tiền</string>
+    <string name="confirm_pay_note">Thanh toán tại sân khi đến chơi.</string>
+    <string name="confirm_button">Xác nhận đặt sân</string>
+    <string name="err_slot_past">Khung giờ này đã qua</string>
+    <string name="booked_done">Đã đặt sân</string>
+    <string name="action_view_bookings">Xem lịch</string>
+    <string name="action_ok">OK</string>
+    <string name="slot_selection_summary" translatable="false">%1$s · %2$s</string>
+    <string name="date_full" translatable="false">%1$s, %2$s</string>
+
+    <!-- Lịch của tôi (giai đoạn 3) -->
+    <string name="bookings_tab_upcoming">Sắp tới</string>
+    <string name="bookings_tab_past">Đã qua</string>
+    <string name="status_booked">Đã đặt</string>
+    <string name="status_checked_in">Đã check-in</string>
+    <string name="status_cancelled">Đã hủy</string>
+    <string name="status_no_show">Không đến</string>
+    <string name="day_tomorrow">Ngày mai</string>
+    <string name="day_yesterday">Hôm qua</string>
+    <string name="booking_cancel">Hủy</string>
+    <string name="booking_cancel_confirm">Hủy lượt đặt này? Khung giờ sẽ trống cho người khác đặt.</string>
+    <string name="booking_cancelled">Đã hủy lượt đặt</string>
+    <string name="booking_cancel_too_late">Chỉ hủy được trước giờ chơi hơn 1 tiếng</string>
+    <string name="action_keep">Giữ lại</string>
+    <string name="bookings_empty_upcoming_title">Chưa có lượt đặt sắp tới</string>
+    <string name="bookings_empty_upcoming_body">Tìm một sân và đặt giờ chơi nhé.</string>
+    <string name="bookings_find_court">Tìm sân</string>
+    <string name="bookings_empty_past_title">Chưa có lượt đặt đã qua</string>
+    <string name="bookings_empty_past_body">Các lượt đã chơi, đã hủy sẽ hiện ở đây.</string>
+    <string name="seed_bookings">Tạo lịch sử đặt mẫu (bản debug)</string>
+    <plurals name="seed_bookings_created">
+        <item quantity="other">Đã tạo %d lượt đặt mẫu</item>
+    </plurals>
+    <string name="seed_bookings_none">Đã có đủ lịch sử đặt mẫu</string>
+    <string name="seed_bookings_no_courts">Chưa có sân nào. Đăng nhập chủ sân và tạo dữ liệu mẫu trước.</string>
+    <string name="booking_when" translatable="false">%1$s · %2$s</string>
 </resources>

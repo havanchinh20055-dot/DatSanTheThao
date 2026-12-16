@@ -256,6 +256,42 @@
         <item name="drawableTint">@color/sh_accent_strong</item>
     </style>
 
+    <!-- Hàng "nhãn ... giá trị" ở màn xác nhận đặt sân -->
+    <style name="Widget.SportHub.ConfirmRow" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+    </style>
+
+    <style name="Widget.SportHub.ConfirmLabel" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textAppearance">@style/TextAppearance.SportHub.BodyMedium</item>
+        <item name="android:textColor">@color/sh_text_secondary</item>
+    </style>
+
+    <style name="Widget.SportHub.ConfirmValue" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_marginStart">16dp</item>
+        <item name="android:gravity">end</item>
+        <item name="android:textAppearance">@style/TextAppearance.SportHub.BodyLarge</item>
+        <item name="android:textColor">@color/sh_text</item>
+    </style>
+
+    <!-- Một mục chú thích màu ô giờ: chấm màu (tint) + nhãn nhỏ -->
+    <style name="Widget.SportHub.SlotLegend" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginEnd">14dp</item>
+        <item name="android:drawablePadding">6dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:textAppearance">@style/TextAppearance.SportHub.BodySmall</item>
+        <item name="android:textColor">@color/sh_text_secondary</item>
+    </style>
+
     <style name="Widget.SportHub.SegmentBox" parent="">
         <item name="android:background">@drawable/bg_segment</item>
         <item name="android:padding">4dp</item>

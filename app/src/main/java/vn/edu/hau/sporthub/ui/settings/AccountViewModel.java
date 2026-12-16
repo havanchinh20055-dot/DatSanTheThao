@@ -4,6 +4,8 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
+import java.time.LocalDate;
+
 import vn.edu.hau.sporthub.R;
 import vn.edu.hau.sporthub.data.model.User;
 import vn.edu.hau.sporthub.data.repository.AuthRepository;
@@ -18,6 +20,8 @@ public class AccountViewModel extends ViewModel {
     private final MutableLiveData<UiState<User>> profile = new MutableLiveData<>();
     /** Kết quả nút debug "Tạo dữ liệu mẫu": số sân đã tạo. */
     private final MutableLiveData<UiState<Integer>> seedState = new MutableLiveData<>();
+    /** Kết quả nút debug "Tạo lịch sử đặt mẫu": số lượt đã tạo. */
+    private final MutableLiveData<UiState<Integer>> seedBookingsState = new MutableLiveData<>();
 
     public AccountViewModel() {
         load();
@@ -58,6 +62,35 @@ public class AccountViewModel extends ViewModel {
 
     public void seedShown() {
         seedState.setValue(null);
+    }
+
+    public LiveData<UiState<Integer>> seedBookingsState() {
+        return seedBookingsState;
+    }
+
+    /** Chỉ gọi ở bản debug, từ tab Tài khoản của người chơi: lịch sử đặt của chính mình ở các sân đang mở. */
+    public void seedBookings() {
+        String uid = auth.currentUid();
+        UiState<Integer> s = seedBookingsState.getValue();
+        if (uid == null || (s != null && s.status == UiState.Status.LOADING)) {
+            return;
+        }
+        UiState<User> p = profile.getValue();
+        String name = p != null && p.data != null && p.data.fullName != null ? p.data.fullName : "";
+        seedBookingsState.setValue(UiState.loading());
+        ServiceLocator.courts().getActive(ResultCallback.of(courts -> {
+            if (courts.isEmpty()) {
+                seedBookingsState.setValue(UiState.error(R.string.seed_bookings_no_courts));
+                return;
+            }
+            ServiceLocator.bookings().seedHistory(courts, uid, name, LocalDate.now(), ResultCallback.of(
+                    n -> seedBookingsState.setValue(UiState.success(n)),
+                    e -> seedBookingsState.setValue(UiState.error(AuthErrors.messageFor(e)))));
+        }, e -> seedBookingsState.setValue(UiState.error(AuthErrors.messageFor(e)))));
+    }
+
+    public void seedBookingsShown() {
+        seedBookingsState.setValue(null);
     }
 
     public void signOut() {

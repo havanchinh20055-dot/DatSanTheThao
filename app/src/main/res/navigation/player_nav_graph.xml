@@ -21,17 +21,33 @@
         <argument
             android:name="courtId"
             app:argType="string" />
+        <action
+            android:id="@+id/toBookingConfirm"
+            app:destination="@id/bookingConfirmFragment" />
+    </fragment>
+
+    <!-- Xác nhận đặt sân; đặt xong quay về chi tiết sân -->
+    <fragment
+        android:id="@+id/bookingConfirmFragment"
+        android:name="vn.edu.hau.sporthub.ui.player.BookingConfirmFragment">
+        <argument
+            android:name="courtId"
+            app:argType="string" />
+        <argument
+            android:name="date"
+            app:argType="string" />
+        <argument
+            android:name="startMinute"
+            app:argType="integer" />
+        <argument
+            android:name="endMinute"
+            app:argType="integer" />
     </fragment>
 
     <fragment
         android:id="@+id/myBookingsFragment"
-        android:name="vn.edu.hau.sporthub.ui.common.ComingSoonFragment"
-        android:label="@string/nav_my_bookings">
-        <argument
-            android:name="title"
-            android:defaultValue="@string/nav_my_bookings"
-            app:argType="reference" />
-    </fragment>
+        android:name="vn.edu.hau.sporthub.ui.player.MyBookingsFragment"
+        android:label="@string/nav_my_bookings" />
 
     <fragment
         android:id="@+id/playerAccountFragment"

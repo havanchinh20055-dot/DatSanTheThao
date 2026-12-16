@@ -49,4 +49,21 @@ public class CourtFormTest {
         assertEquals(Integer.valueOf(R.string.err_price_invalid),
                 CourtForm.validate("A", Sport.TENNIS, "x", "10.000.001", 360, 1320, "").get(Field.PRICE));
     }
+
+    private static String repeat(String s, int n) {
+        StringBuilder b = new StringBuilder();
+        for (int i = 0; i < n; i++) {
+            b.append(s);
+        }
+        return b.toString();
+    }
+
+    @Test
+    public void addressAndUrlLengthLimited() {
+        assertEquals(Integer.valueOf(R.string.err_address_too_long),
+                CourtForm.validate("A", Sport.TENNIS, repeat("x", 201), "1", 360, 1320, "").get(Field.ADDRESS));
+        assertFalse(CourtForm.validate("A", Sport.TENNIS, repeat("x", 200), "1", 360, 1320, "").containsKey(Field.ADDRESS));
+        assertTrue(CourtForm.validate("A", Sport.TENNIS, "x", "1", 360, 1320, "https://" + repeat("a", 1000))
+                .containsKey(Field.IMAGE_URL));
+    }
 }

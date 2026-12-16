@@ -1,4 +1,4 @@
-package vn.edu.hau.sporthub.ui.owner;
+package vn.edu.hau.sporthub.ui.common;
 
 import static org.junit.Assert.assertEquals;
 

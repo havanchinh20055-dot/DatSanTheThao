@@ -32,6 +32,13 @@ public class CourtRepository {
         this.courts = db.collection("courts");
     }
 
+    /** Đọc một lần các sân đang hoạt động (nút tạo lịch sử đặt mẫu). */
+    public void getActive(ResultCallback<List<Court>> cb) {
+        courts.whereEqualTo("active", true).get()
+                .addOnSuccessListener(snap -> cb.onSuccess(snap.toObjects(Court.class)))
+                .addOnFailureListener(cb::onError);
+    }
+
     /** Sân đang hoạt động, cho người chơi. */
     public ListenerRegistration listenActive(ResultCallback<List<Court>> cb) {
         return listenList(courts.whereEqualTo("active", true), cb);

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Một ngày trên thanh 7 ngày ở chi tiết sân -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/day"
+    android:layout_width="64dp"
+    android:layout_height="68dp"
+    android:layout_marginEnd="8dp"
+    android:background="@drawable/bg_day"
+    android:backgroundTint="@color/sh_card"
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="?attr/selectableItemBackground"
+    android:gravity="center"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/weekday"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:maxLines="1"
+        android:textAppearance="@style/TextAppearance.SportHub.LabelSmall"
+        tools:text="T6" />
+
+    <TextView
+        android:id="@+id/date"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:textAppearance="@style/TextAppearance.SportHub.TitleSmall"
+        tools:text="18/12" />
+</LinearLayout>

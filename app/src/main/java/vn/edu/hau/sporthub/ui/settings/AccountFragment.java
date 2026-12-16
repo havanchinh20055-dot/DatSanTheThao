@@ -24,6 +24,7 @@ import vn.edu.hau.sporthub.databinding.FragmentAccountBinding;
 import vn.edu.hau.sporthub.ui.common.HomeRouter;
 import vn.edu.hau.sporthub.ui.common.LoadingButton;
 import vn.edu.hau.sporthub.ui.owner.OwnerActivity;
+import vn.edu.hau.sporthub.ui.player.PlayerActivity;
 import vn.edu.hau.sporthub.ui.common.UiState;
 import vn.edu.hau.sporthub.util.ThemeManager;
 
@@ -58,6 +59,11 @@ public class AccountFragment extends Fragment {
             binding.seedCourtsButton.setOnClickListener(v -> viewModel.seedCourts());
             viewModel.seedState().observe(getViewLifecycleOwner(), this::renderSeed);
         }
+        if (BuildConfig.DEBUG && requireActivity() instanceof PlayerActivity) {
+            binding.seedBookingsButton.setVisibility(View.VISIBLE);
+            binding.seedBookingsButton.setOnClickListener(v -> viewModel.seedBookings());
+            viewModel.seedBookingsState().observe(getViewLifecycleOwner(), this::renderSeedBookings);
+        }
     }
 
     private void renderSeed(@Nullable UiState<Integer> state) {
@@ -76,6 +82,24 @@ public class AccountFragment extends Fragment {
         }
         Snackbar.make(binding.getRoot(), message, Snackbar.LENGTH_LONG).setAnchorView(R.id.bottomNav).show();
         viewModel.seedShown();
+    }
+
+    private void renderSeedBookings(@Nullable UiState<Integer> state) {
+        boolean loading = state != null && state.status == UiState.Status.LOADING;
+        LoadingButton.setLoading(binding.seedBookingsButton, loading);
+        if (state == null || loading) {
+            return;
+        }
+        String message;
+        if (state.status == UiState.Status.ERROR) {
+            message = getString(state.messageRes);
+        } else if (state.data == null || state.data == 0) {
+            message = getString(R.string.seed_bookings_none);
+        } else {
+            message = getResources().getQuantityString(R.plurals.seed_bookings_created, state.data, state.data);
+        }
+        Snackbar.make(binding.getRoot(), message, Snackbar.LENGTH_LONG).setAnchorView(R.id.bottomNav).show();
+        viewModel.seedBookingsShown();
     }
 
     private void renderProfile(UiState<User> state) {
