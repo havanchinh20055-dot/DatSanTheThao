@@ -21,6 +21,7 @@ import java.util.List;
 import vn.edu.hau.sporthub.R;
 import vn.edu.hau.sporthub.data.model.Booking;
 import vn.edu.hau.sporthub.databinding.FragmentMyBookingsBinding;
+import vn.edu.hau.sporthub.ui.common.SafeNav;
 import vn.edu.hau.sporthub.ui.common.UiState;
 
 /** Tab "Lịch của tôi" của người chơi (Kế hoạch màn 6). */
@@ -40,7 +41,8 @@ public class MyBookingsFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         viewModel = new ViewModelProvider(this).get(MyBookingsViewModel.class);
-        adapter = new BookingAdapter(this::confirmCancel);
+        adapter = new BookingAdapter(this::confirmCancel,
+                () -> SafeNav.navigate(this, R.id.myBookingsFragment, R.id.toScan, null));
         binding.list.setLayoutManager(new LinearLayoutManager(requireContext()));
         binding.list.setAdapter(adapter);
 

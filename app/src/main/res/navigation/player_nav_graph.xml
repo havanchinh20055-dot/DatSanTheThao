@@ -12,7 +12,16 @@
         <action
             android:id="@+id/toCourtDetail"
             app:destination="@id/courtDetailFragment" />
+        <action
+            android:id="@+id/toScan"
+            app:destination="@id/scanFragment" />
     </fragment>
+
+    <!-- Quét mã QR tại sân để check-in; lượt được chọn theo mã nên không cần tham số. -->
+    <fragment
+        android:id="@+id/scanFragment"
+        android:name="vn.edu.hau.sporthub.ui.scan.ScanFragment"
+        android:label="@string/scan_title" />
 
     <!-- Không phải tab: BottomNavVisibility ẩn thanh tab khi ở đây -->
     <fragment
@@ -47,7 +56,11 @@
     <fragment
         android:id="@+id/myBookingsFragment"
         android:name="vn.edu.hau.sporthub.ui.player.MyBookingsFragment"
-        android:label="@string/nav_my_bookings" />
+        android:label="@string/nav_my_bookings">
+        <action
+            android:id="@+id/toScan"
+            app:destination="@id/scanFragment" />
+    </fragment>
 
     <fragment
         android:id="@+id/playerAccountFragment"

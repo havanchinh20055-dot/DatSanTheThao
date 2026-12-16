@@ -29,21 +29,27 @@ public class BookingAdapter extends ListAdapter<BookingAdapter.Row, BookingAdapt
         public final Booking booking;
         public final Booking.Display display;
         public final boolean canCancel;
+        /** Lượt hôm nay, chưa kết thúc: hiện nút Check-in. */
+        public final boolean checkInToday;
         final LocalDate today;
 
-        public Row(Booking booking, Booking.Display display, boolean canCancel, LocalDate today) {
+        public Row(Booking booking, Booking.Display display, boolean canCancel, boolean checkInToday,
+                   LocalDate today) {
             this.booking = booking;
             this.display = display;
             this.canCancel = canCancel;
+            this.checkInToday = checkInToday;
             this.today = today;
         }
     }
 
     private final Consumer<Booking> onCancel;
+    private final Runnable onCheckIn;
 
-    public BookingAdapter(Consumer<Booking> onCancel) {
+    public BookingAdapter(Consumer<Booking> onCancel, Runnable onCheckIn) {
         super(DIFF);
         this.onCancel = onCancel;
+        this.onCheckIn = onCheckIn;
     }
 
     @NonNull
@@ -67,6 +73,8 @@ public class BookingAdapter extends ListAdapter<BookingAdapter.Row, BookingAdapt
         h.b.cancelButton.setVisibility(upcoming && r.canCancel ? View.VISIBLE : View.GONE);
         h.b.cancelHint.setVisibility(upcoming && !r.canCancel ? View.VISIBLE : View.GONE);
         h.b.cancelButton.setOnClickListener(v -> onCancel.accept(b));
+        h.b.checkInButton.setVisibility(upcoming && r.checkInToday ? View.VISIBLE : View.GONE);
+        h.b.checkInButton.setOnClickListener(v -> onCheckIn.run());
     }
 
     /** "Hôm nay", "Ngày mai", "Hôm qua" hoặc "T6, 18/12". */
@@ -103,7 +111,7 @@ public class BookingAdapter extends ListAdapter<BookingAdapter.Row, BookingAdapt
         public boolean areContentsTheSame(@NonNull Row a, @NonNull Row b) {
             Booking x = a.booking;
             Booking y = b.booking;
-            return a.display.equals(b.display) && a.canCancel == b.canCancel && a.today.equals(b.today)
+            return a.display.equals(b.display) && a.canCancel == b.canCancel && a.checkInToday == b.checkInToday && a.today.equals(b.today)
                     && Objects.equals(x.courtName, y.courtName) && Objects.equals(x.date, y.date)
                     && x.startMinute == y.startMinute && x.endMinute == y.endMinute && x.totalPrice == y.totalPrice;
         }

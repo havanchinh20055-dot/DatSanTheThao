@@ -68,6 +68,10 @@ dependencies {
     implementation(libs.splashscreen)
     implementation(libs.glide)
     implementation(libs.zxing.core)
+    implementation(libs.camera.camera2)
+    implementation(libs.camera.lifecycle)
+    implementation(libs.camera.view)
+    implementation(libs.mlkit.barcode)
     // Firebase BoM giữ các thư viện Firebase luôn cùng một bộ phiên bản tương thích
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.auth)

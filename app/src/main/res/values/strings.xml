@@ -225,4 +225,25 @@
     <string name="today_empty_title">Hôm nay chưa có lượt đặt nào</string>
     <string name="today_empty_body">Lượt đặt của người chơi sẽ hiện ở đây ngay khi có.</string>
     <string name="err_share_failed">Không chia sẻ được ảnh.</string>
+
+    <!-- Giai đoạn 4: quét QR check-in -->
+    <string name="scan_title">Quét mã QR tại sân</string>
+    <string name="scan_hint">Đưa mã QR dán tại sân vào khung</string>
+    <string name="scan_pick_image">Chọn ảnh QR từ thư viện</string>
+    <string name="scan_no_permission">Cần quyền camera để quét mã</string>
+    <string name="scan_grant">Cấp quyền</string>
+    <string name="scan_open_settings">Mở Cài đặt</string>
+    <string name="scan_no_camera">Không mở được camera. Hãy chọn ảnh QR từ thư viện.</string>
+    <string name="scan_no_code_in_image">Không tìm thấy mã QR trong ảnh</string>
+    <string name="scan_checking">Đang kiểm tra…</string>
+    <string name="checkin_success">Check-in thành công</string>
+    <string name="checkin_invalid">Mã QR không phải của sân SportHub</string>
+    <string name="checkin_wrong_court">Bạn đang ở sai sân. Lượt đặt của bạn ở %1$s</string>
+    <string name="checkin_too_early">Chưa đến giờ check-in. Bạn check-in được từ %1$s</string>
+    <string name="checkin_already">Bạn đã check-in lượt này rồi</string>
+    <string name="checkin_none">Bạn không có lượt đặt nào ở sân này lúc này</string>
+    <string name="action_rescan">Quét lại</string>
+    <string name="action_done">Xong</string>
+    <string name="booking_check_in">Check-in</string>
+    <string name="cd_scan">Quét mã QR</string>
 </resources>

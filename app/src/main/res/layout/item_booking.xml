@@ -68,11 +68,23 @@
                 android:textColor="@color/sh_accent_strong"
                 tools:text="750.000đ" />
 
+            <!-- Lượt hôm nay chưa kết thúc: mở màn quét QR để check-in -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/checkInButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:text="@string/booking_check_in"
+                android:visibility="gone"
+                app:icon="@drawable/ic_qr_scan"
+                app:iconSize="18dp" />
+
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/cancelButton"
                 style="@style/Widget.SportHub.Button.DangerOutlined"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
                 android:text="@string/booking_cancel"
                 android:visibility="gone" />
         </LinearLayout>
