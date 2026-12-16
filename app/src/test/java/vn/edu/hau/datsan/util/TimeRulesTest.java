@@ -60,4 +60,20 @@ public class TimeRulesTest {
         assertFalse(TimeRules.hasEnded(d, 19, at(18, 59)));
         assertTrue(TimeRules.hasEnded(d, 19, at(19, 0)));
     }
+
+    @Test
+    public void isBookable_futureSlotTodayAndWithinSevenDays() {
+        LocalDateTime now = LocalDateTime.of(2026, 12, 16, 17, 58);
+        assertTrue(TimeRules.isBookable(LocalDate.of(2026, 12, 16), 18, now));
+        assertTrue(TimeRules.isBookable(LocalDate.of(2026, 12, 22), 6, now));
+    }
+
+    @Test
+    public void isBookable_rejectsStartedPastAndTooFarSlots() {
+        LocalDateTime now = LocalDateTime.of(2026, 12, 16, 21, 0);
+        assertFalse(TimeRules.isBookable(LocalDate.of(2026, 12, 16), 18, now));
+        assertFalse(TimeRules.isBookable(LocalDate.of(2026, 12, 16), 21, now));
+        assertFalse(TimeRules.isBookable(LocalDate.of(2026, 12, 15), 22, now));
+        assertFalse(TimeRules.isBookable(LocalDate.of(2026, 12, 23), 8, now));
+    }
 }

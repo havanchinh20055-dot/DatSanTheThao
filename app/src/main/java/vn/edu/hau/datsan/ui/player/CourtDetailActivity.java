@@ -142,8 +142,9 @@ public class CourtDetailActivity extends AppCompatActivity {
         ((CourtCover) findViewById(R.id.cover)).setCourt(court);
         findViewById(R.id.closedBadge).setVisibility(court.open ? View.GONE : View.VISIBLE);
         ((TextView) findViewById(R.id.name)).setText(court.name);
-        ((TextView) findViewById(R.id.rating)).setText(
-                getString(R.string.rating_full, court.rating, court.ratingCount));
+        ((TextView) findViewById(R.id.rating)).setText(court.hasRatings()
+                ? getString(R.string.rating_full, court.rating, court.ratingCount)
+                : getString(R.string.rating_none));
         ((TextView) findViewById(R.id.address)).setText(court.fullAddress());
         bindChips();
 

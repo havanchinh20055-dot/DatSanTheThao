@@ -28,6 +28,13 @@ public final class TimeRules {
         return !now.isBefore(at(d, hour));
     }
 
+    /** Còn đặt được: khung chưa bắt đầu và ngày nằm trong 7 ngày tính từ hôm nay. */
+    public static boolean isBookable(LocalDate d, int startHour, LocalDateTime now) {
+        LocalDate today = now.toLocalDate();
+        if (d.isBefore(today) || !d.isBefore(today.plusDays(BOOKING_DAYS))) return false;
+        return !isSlotPast(d, startHour, now);
+    }
+
     /** Chỉ được huỷ khi còn hơn 2 giờ trước giờ bắt đầu. */
     public static boolean canCancel(LocalDate d, int startHour, LocalDateTime now) {
         return now.isBefore(at(d, startHour).minusHours(CANCEL_MIN_HOURS));

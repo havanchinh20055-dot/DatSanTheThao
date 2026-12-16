@@ -24,6 +24,11 @@ public class Court {
     public String qrToken;
 
     /** Địa chỉ đầy đủ để hiển thị. */
+    /** Sân mới chưa có lượt đánh giá nào thì không hiện điểm 0,0. */
+    public boolean hasRatings() {
+        return ratingCount > 0;
+    }
+
     public String fullAddress() {
         if (district == null || district.isEmpty()) return address;
         return address + ", " + district;

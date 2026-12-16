@@ -15,6 +15,7 @@ import androidx.core.content.ContextCompat;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 import vn.edu.hau.datsan.R;
 import vn.edu.hau.datsan.data.model.Court;
@@ -80,7 +81,8 @@ public class BookingConfirmSheet extends BottomSheetDialogFragment {
             Court fresh = ServiceLocator.courts().findById(courtId);
             BookingRepository.BookStatus st = fresh == null || !fresh.open
                     ? BookingRepository.BookStatus.COURT_CLOSED
-                    : ServiceLocator.bookings().book(userId, fresh, date, start, end);
+                    : ServiceLocator.bookings().book(userId, fresh, date, start, end,
+                            LocalDateTime.now());
             Bundle result = new Bundle();
             result.putString(KEY_STATUS, st.name());
             getParentFragmentManager().setFragmentResult(REQUEST, result);

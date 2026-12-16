@@ -216,6 +216,11 @@ public class BookingActivity extends AppCompatActivity implements SlotAdapter.Li
                 reload();
                 snack(R.string.book_conflict);
                 break;
+            case PAST:
+                planner.clear();
+                reload();
+                snack(R.string.book_past);
+                break;
             case COURT_CLOSED:
                 court = ServiceLocator.courts().findById(courtId);
                 updateBottomBar();

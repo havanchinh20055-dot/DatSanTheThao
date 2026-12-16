@@ -12,13 +12,14 @@ import vn.edu.hau.datsan.data.model.Role;
 
 /** Lượt đặt sân. */
 public interface BookingRepository {
-    enum BookStatus { OK, CONFLICT, COURT_CLOSED }
+    /** PAST: khung đã bắt đầu/đã qua hoặc ngoài 7 ngày cho phép đặt. */
+    enum BookStatus { OK, CONFLICT, COURT_CLOSED, PAST }
 
     /** Các lượt không bị huỷ của một sân trong một ngày, theo giờ. */
     List<Booking> activeForCourtOnDate(long courtId, LocalDate d);
 
     /** Đặt [startHour, endHour) trong một transaction, kiểm tra trùng lại trước khi lưu. */
-    BookStatus book(long userId, Court c, LocalDate d, int startHour, int endHour);
+    BookStatus book(long userId, Court c, LocalDate d, int startHour, int endHour, LocalDateTime now);
 
     /** Mọi lượt đặt của người chơi, mới nhất trước. */
     List<BookingDetails> forUser(long userId);

@@ -142,7 +142,8 @@ public class CourtAdapter extends ListAdapter<CourtAdapter.Item, CourtAdapter.Ho
             itemView.setTransitionName(CourtDetailActivity.transitionName(c.id));
             Context ctx = itemView.getContext();
             cover.setCourt(c);
-            rating.setText(ctx.getString(R.string.rating_short, c.rating));
+            rating.setText(c.hasRatings() ? ctx.getString(R.string.rating_short, c.rating)
+                    : ctx.getString(R.string.rating_new));
             name.setText(c.name);
             address.setText(c.fullAddress());
             price.setText(priceText(ctx, c.priceNormal));

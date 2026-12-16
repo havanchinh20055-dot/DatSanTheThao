@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.view.inputmethod.EditorInfo;
 
 import androidx.activity.EdgeToEdge;
+import androidx.annotation.NonNull;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
@@ -27,6 +28,7 @@ public class LoginActivity extends AppCompatActivity {
     static final String EXTRA_ROLE = "role";
     static final String EXTRA_LOGIN = "login";
 
+    private static final String STATE_ROLE_TAB = "role_tab";
     private TabLayout roleTabs;
     private TextInputLayout loginLayout;
     private TextInputLayout passwordLayout;
@@ -49,6 +51,10 @@ public class LoginActivity extends AppCompatActivity {
         EdgeInsets.padSystemBars(findViewById(R.id.root), true, true);
 
         roleTabs = findViewById(R.id.roleTabs);
+        if (savedInstanceState != null) {
+            TabLayout.Tab t = roleTabs.getTabAt(savedInstanceState.getInt(STATE_ROLE_TAB, 0));
+            if (t != null) t.select();
+        }
         loginLayout = findViewById(R.id.loginLayout);
         passwordLayout = findViewById(R.id.passwordLayout);
         Forms.clearErrorsOnEdit(loginLayout, passwordLayout);
@@ -114,5 +120,12 @@ public class LoginActivity extends AppCompatActivity {
         }
         new SessionManager(this).login(user);
         Navigator.openHome(this, user.role);
+    }
+
+    /** TabLayout không tự lưu tab đang chọn: giữ vai trò khi xoay màn / đổi giao diện. */
+    @Override
+    protected void onSaveInstanceState(@NonNull Bundle out) {
+        super.onSaveInstanceState(out);
+        out.putInt(STATE_ROLE_TAB, roleTabs.getSelectedTabPosition());
     }
 }

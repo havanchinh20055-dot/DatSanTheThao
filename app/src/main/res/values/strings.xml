@@ -415,4 +415,7 @@
     <string name="acc_err_confirm_empty">Nhập lại mật khẩu mới</string>
     <string name="acc_profile_saved">Đã lưu hồ sơ</string>
     <string name="acc_password_changed">Đã đổi mật khẩu</string>
+    <string name="book_past">Khung giờ này đã qua, hãy chọn khung khác</string>
+    <string name="rating_new">Mới</string>
+    <string name="rating_none">Sân mới · chưa có đánh giá</string>
 </resources>

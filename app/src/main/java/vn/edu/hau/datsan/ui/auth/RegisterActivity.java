@@ -3,6 +3,7 @@ package vn.edu.hau.datsan.ui.auth;
 import android.os.Bundle;
 
 import androidx.activity.EdgeToEdge;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.android.material.tabs.TabLayout;
@@ -23,6 +24,7 @@ import vn.edu.hau.datsan.util.TextNormalizer;
 public class RegisterActivity extends AppCompatActivity {
     public static final int MIN_PASSWORD = AccountForms.PASSWORD_MIN;
 
+    private static final String STATE_ROLE_TAB = "role_tab";
     private TabLayout roleTabs;
     private TextInputLayout name, phone, email, password, confirm;
 
@@ -36,6 +38,10 @@ public class RegisterActivity extends AppCompatActivity {
         roleTabs = findViewById(R.id.roleTabs);
         if (Role.OWNER.name().equals(getIntent().getStringExtra(LoginActivity.EXTRA_ROLE))) {
             roleTabs.selectTab(roleTabs.getTabAt(1));
+        }
+        if (savedInstanceState != null) {
+            TabLayout.Tab t = roleTabs.getTabAt(savedInstanceState.getInt(STATE_ROLE_TAB, 0));
+            if (t != null) t.select();
         }
         name = findViewById(R.id.nameLayout);
         phone = findViewById(R.id.phoneLayout);
@@ -93,5 +99,12 @@ public class RegisterActivity extends AppCompatActivity {
                 new SessionManager(this).login(u);
                 Navigator.openHome(this, u.role);
         }
+    }
+
+    /** TabLayout không tự lưu tab đang chọn: giữ vai trò khi xoay màn / đổi giao diện. */
+    @Override
+    protected void onSaveInstanceState(@NonNull Bundle out) {
+        super.onSaveInstanceState(out);
+        out.putInt(STATE_ROLE_TAB, roleTabs.getSelectedTabPosition());
     }
 }

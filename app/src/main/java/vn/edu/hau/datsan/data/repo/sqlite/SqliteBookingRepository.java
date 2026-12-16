@@ -81,10 +81,12 @@ public class SqliteBookingRepository implements BookingRepository {
     }
 
     @Override
-    public BookStatus book(long userId, Court court, LocalDate d, int startHour, int endHour) {
+    public BookStatus book(long userId, Court court, LocalDate d, int startHour, int endHour, LocalDateTime now) {
         if (startHour < TimeRules.OPEN_HOUR || endHour > TimeRules.CLOSE_HOUR || startHour >= endHour) {
             return BookStatus.CONFLICT;
         }
+        // Repository là chốt cuối: thẻ xác nhận có thể mở từ lúc khung còn trống rồi để lâu mới bấm.
+        if (!TimeRules.isBookable(d, startHour, now)) return BookStatus.PAST;
         SQLiteDatabase db = db();
         db.beginTransaction();
         try {
