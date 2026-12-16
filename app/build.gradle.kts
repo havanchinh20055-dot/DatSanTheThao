@@ -66,6 +66,7 @@ dependencies {
     implementation(libs.lifecycle.viewmodel)
     implementation(libs.lifecycle.livedata)
     implementation(libs.splashscreen)
+    implementation(libs.glide)
     // Firebase BoM giữ các thư viện Firebase luôn cùng một bộ phiên bản tương thích
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.auth)

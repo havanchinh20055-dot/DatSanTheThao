@@ -54,4 +54,19 @@ public final class SystemBarInsets {
             return WindowInsetsCompat.CONSUMED;
         });
     }
+
+    /**
+     * Chỉ đệm phía dưới = max(thanh điều hướng, bàn phím). Dùng cho màn con trong Player/OwnerActivity
+     * (thanh tab đã ẩn), vì Activity chỉ đệm phía trên và hai bên.
+     */
+    public static void padBottom(View root) {
+        final int bottom = root.getPaddingBottom();
+        ViewCompat.setOnApplyWindowInsetsListener(root, (v, insets) -> {
+            Insets nav = insets.getInsets(WindowInsetsCompat.Type.navigationBars());
+            Insets ime = insets.getInsets(WindowInsetsCompat.Type.ime());
+            v.setPadding(v.getPaddingLeft(), v.getPaddingTop(), v.getPaddingRight(),
+                    bottom + Math.max(nav.bottom, ime.bottom));
+            return insets;
+        });
+    }
 }

@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Chi tiết sân: bìa lớn, thông tin sân, chỗ dành cho lịch đặt (giai đoạn 3).
+     Nút quay lại nổi ở góc trên, luôn hiện ở mọi trạng thái (đang tải, lỗi, sân không còn). -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?android:colorBackground">
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/content"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="24dp">
+
+            <vn.edu.hau.sporthub.ui.common.CourtCover
+                android:id="@+id/cover"
+                android:layout_width="match_parent"
+                android:layout_height="220dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="@dimen/screen_padding"
+                android:paddingTop="16dp">
+
+                <TextView
+                    android:id="@+id/sport"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_pill"
+                    android:backgroundTint="@color/sh_accent_soft"
+                    android:paddingHorizontal="10dp"
+                    android:paddingVertical="4dp"
+                    android:textAppearance="@style/TextAppearance.SportHub.LabelMedium"
+                    android:textColor="@color/sh_accent_strong"
+                    tools:text="Bóng đá" />
+
+                <TextView
+                    android:id="@+id/name"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:textAppearance="@style/TextAppearance.SportHub.HeadlineSmall"
+                    android:textColor="@color/sh_text"
+                    tools:text="Sân bóng Mỹ Đình" />
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <TextView
+                            android:id="@+id/address"
+                            style="@style/Widget.SportHub.DetailRow"
+                            app:drawableStartCompat="@drawable/ic_place"
+                            tools:text="8 Lê Đức Thọ, Nam Từ Liêm" />
+
+                        <TextView
+                            android:id="@+id/price"
+                            style="@style/Widget.SportHub.DetailRow"
+                            android:layout_marginTop="14dp"
+                            app:drawableStartCompat="@drawable/ic_payments"
+                            tools:text="500.000đ/giờ" />
+
+                        <TextView
+                            android:id="@+id/hours"
+                            style="@style/Widget.SportHub.DetailRow"
+                            android:layout_marginTop="14dp"
+                            app:drawableStartCompat="@drawable/ic_schedule"
+                            tools:text="Mở cửa 06:00 – 23:00" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    android:text="@string/court_booking_title"
+                    android:textAppearance="@style/TextAppearance.SportHub.TitleMedium"
+                    android:textColor="@color/sh_text" />
+
+                <!-- Chỗ dành cho chọn ngày và khung giờ; giai đoạn 3 thay bằng lịch đặt thật -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_square_soft"
+                    android:drawablePadding="10dp"
+                    android:gravity="center_vertical"
+                    android:padding="16dp"
+                    android:text="@string/court_booking_coming"
+                    android:textAppearance="@style/TextAppearance.SportHub.BodyMedium"
+                    android:textColor="@color/sh_text_secondary"
+                    app:drawableStartCompat="@drawable/ic_info"
+                    app:drawableTint="@color/sh_text_tertiary" />
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <com.google.android.material.progressindicator.CircularProgressIndicator
+        android:id="@+id/loading"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:indeterminate="true"
+        android:visibility="gone" />
+
+    <vn.edu.hau.sporthub.ui.common.EmptyStateView
+        android:id="@+id/empty"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:paddingHorizontal="32dp"
+        android:visibility="gone" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/backButton"
+        style="@style/Widget.SportHub.IconButton.Overlay"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_margin="12dp"
+        android:contentDescription="@string/cd_back"
+        app:icon="@drawable/ic_arrow_back" />
+</FrameLayout>

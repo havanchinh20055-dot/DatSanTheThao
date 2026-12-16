@@ -11,15 +11,19 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.tabs.TabLayout;
 
 import java.util.Locale;
 
+import vn.edu.hau.sporthub.BuildConfig;
 import vn.edu.hau.sporthub.R;
 import vn.edu.hau.sporthub.data.model.Role;
 import vn.edu.hau.sporthub.data.model.User;
 import vn.edu.hau.sporthub.databinding.FragmentAccountBinding;
 import vn.edu.hau.sporthub.ui.common.HomeRouter;
+import vn.edu.hau.sporthub.ui.common.LoadingButton;
+import vn.edu.hau.sporthub.ui.owner.OwnerActivity;
 import vn.edu.hau.sporthub.ui.common.UiState;
 import vn.edu.hau.sporthub.util.ThemeManager;
 
@@ -47,6 +51,31 @@ public class AccountFragment extends Fragment {
         binding.profileError.setAction(R.string.action_retry, v -> viewModel.load());
         viewModel.profile().observe(getViewLifecycleOwner(), this::renderProfile);
         binding.signOutButton.setOnClickListener(v -> confirmSignOut());
+
+        // Nút tạo 8 sân mẫu: chỉ bản debug, chỉ chủ sân (Kế hoạch mục 6.2)
+        if (BuildConfig.DEBUG && requireActivity() instanceof OwnerActivity) {
+            binding.seedCourtsButton.setVisibility(View.VISIBLE);
+            binding.seedCourtsButton.setOnClickListener(v -> viewModel.seedCourts());
+            viewModel.seedState().observe(getViewLifecycleOwner(), this::renderSeed);
+        }
+    }
+
+    private void renderSeed(@Nullable UiState<Integer> state) {
+        boolean loading = state != null && state.status == UiState.Status.LOADING;
+        LoadingButton.setLoading(binding.seedCourtsButton, loading);
+        if (state == null || loading) {
+            return;
+        }
+        String message;
+        if (state.status == UiState.Status.ERROR) {
+            message = getString(state.messageRes);
+        } else if (state.data == null || state.data == 0) {
+            message = getString(R.string.seed_courts_none);
+        } else {
+            message = getResources().getQuantityString(R.plurals.seed_courts_created, state.data, state.data);
+        }
+        Snackbar.make(binding.getRoot(), message, Snackbar.LENGTH_LONG).setAnchorView(R.id.bottomNav).show();
+        viewModel.seedShown();
     }
 
     private void renderProfile(UiState<User> state) {

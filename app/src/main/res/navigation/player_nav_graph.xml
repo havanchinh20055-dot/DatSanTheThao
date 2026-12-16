@@ -7,12 +7,20 @@
 
     <fragment
         android:id="@+id/playerHomeFragment"
-        android:name="vn.edu.hau.sporthub.ui.common.ComingSoonFragment"
+        android:name="vn.edu.hau.sporthub.ui.player.HomeFragment"
         android:label="@string/nav_home">
+        <action
+            android:id="@+id/toCourtDetail"
+            app:destination="@id/courtDetailFragment" />
+    </fragment>
+
+    <!-- Không phải tab: BottomNavVisibility ẩn thanh tab khi ở đây -->
+    <fragment
+        android:id="@+id/courtDetailFragment"
+        android:name="vn.edu.hau.sporthub.ui.player.CourtDetailFragment">
         <argument
-            android:name="title"
-            android:defaultValue="@string/nav_home"
-            app:argType="reference" />
+            android:name="courtId"
+            app:argType="string" />
     </fragment>
 
     <fragment

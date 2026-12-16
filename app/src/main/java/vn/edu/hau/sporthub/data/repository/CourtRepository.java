@@ -1,0 +1,132 @@
+package vn.edu.hau.sporthub.data.repository;
+
+import com.google.firebase.firestore.CollectionReference;
+import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.ListenerRegistration;
+import com.google.firebase.firestore.Query;
+import com.google.firebase.firestore.QuerySnapshot;
+import com.google.firebase.firestore.WriteBatch;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import vn.edu.hau.sporthub.data.SeedCourts;
+import vn.edu.hau.sporthub.data.model.Court;
+
+/**
+ * Đọc/ghi sân ở collection courts.
+ *
+ * Danh sách dùng addSnapshotListener: Firestore gọi lại ngay với dữ liệu hiện có, rồi gọi lại
+ * mỗi khi dữ liệu đổi (kể cả do máy khác sửa) – đó là "thời gian thực". Listener chạy mãi cho tới
+ * khi gọi ListenerRegistration.remove(), nên ViewModel phải gỡ trong onCleared() để khỏi rò rỉ.
+ *
+ * Không xóa hẳn sân: xóa = đặt active = false, để các lượt đặt cũ vẫn còn tên sân.
+ */
+public class CourtRepository {
+    private final FirebaseFirestore db;
+    private final CollectionReference courts;
+
+    public CourtRepository(FirebaseFirestore db) {
+        this.db = db;
+        this.courts = db.collection("courts");
+    }
+
+    /** Sân đang hoạt động, cho người chơi. */
+    public ListenerRegistration listenActive(ResultCallback<List<Court>> cb) {
+        return listenList(courts.whereEqualTo("active", true), cb);
+    }
+
+    /** Sân đang hoạt động của một chủ sân. Hai điều kiện "bằng" không cần composite index. */
+    public ListenerRegistration listenByOwner(String ownerId, ResultCallback<List<Court>> cb) {
+        return listenList(courts.whereEqualTo("ownerId", ownerId).whereEqualTo("active", true), cb);
+    }
+
+    /** Một sân; tài liệu không tồn tại thì trả null. */
+    public ListenerRegistration listen(String courtId, ResultCallback<Court> cb) {
+        return courts.document(courtId).addSnapshotListener((doc, e) -> {
+            if (e != null) {
+                cb.onError(e);
+            } else {
+                cb.onSuccess(doc != null && doc.exists() ? doc.toObject(Court.class) : null);
+            }
+        });
+    }
+
+    /** Đọc một sân một lần (form sửa sân); không tồn tại thì trả null. */
+    public void get(String courtId, ResultCallback<Court> cb) {
+        courts.document(courtId).get()
+                .addOnSuccessListener(doc -> cb.onSuccess(doc.exists() ? doc.toObject(Court.class) : null))
+                .addOnFailureListener(cb::onError);
+    }
+
+    /** Id mới cho một sân, tạo ngay trên máy (không cần mạng). */
+    public String newId() {
+        return courts.document().getId();
+    }
+
+    /**
+     * Tạo sân với id cho trước (lấy từ newId()). Gọi lại với cùng id khi thử lại sau lỗi hết giờ
+     * chỉ ghi đè cùng tài liệu, không sinh sân trùng.
+     */
+    public void create(String id, Court court, ResultCallback<String> cb) {
+        TimeoutCallback<String> once = TimeoutCallback.schedule(cb);
+        courts.document(id).set(court)
+                .addOnSuccessListener(v -> once.onSuccess(id))
+                .addOnFailureListener(once::onError);
+    }
+
+    /** Ghi đè toàn bộ sân (court.id phải có). @DocumentId không được ghi thành trường. */
+    public void update(Court court, ResultCallback<Void> cb) {
+        TimeoutCallback<Void> once = TimeoutCallback.schedule(cb);
+        courts.document(court.id).set(court)
+                .addOnSuccessListener(once::onSuccess)
+                .addOnFailureListener(once::onError);
+    }
+
+    /** Xóa mềm. */
+    public void deactivate(String courtId, ResultCallback<Void> cb) {
+        TimeoutCallback<Void> once = TimeoutCallback.schedule(cb);
+        courts.document(courtId).update("active", false)
+                .addOnSuccessListener(once::onSuccess)
+                .addOnFailureListener(once::onError);
+    }
+
+    /**
+     * Tạo các sân mẫu còn thiếu cho chủ sân (so theo tên, kể cả sân đã xóa mềm), trả số sân đã tạo.
+     * Ghi tất cả trong một WriteBatch: hoặc đủ cả, hoặc không sân nào.
+     */
+    public void seed(String ownerId, ResultCallback<Integer> cb) {
+        TimeoutCallback<Integer> once = TimeoutCallback.schedule(cb);
+        courts.whereEqualTo("ownerId", ownerId).get()
+                .addOnSuccessListener(snap -> {
+                    List<String> names = new ArrayList<>();
+                    for (DocumentSnapshot d : snap.getDocuments()) {
+                        names.add(d.getString("name"));
+                    }
+                    List<Court> todo = SeedCourts.missing(SeedCourts.all(ownerId), names);
+                    if (todo.isEmpty()) {
+                        once.onSuccess(0);
+                        return;
+                    }
+                    WriteBatch batch = db.batch();
+                    for (Court c : todo) {
+                        batch.set(courts.document(), c);
+                    }
+                    batch.commit()
+                            .addOnSuccessListener(v -> once.onSuccess(todo.size()))
+                            .addOnFailureListener(once::onError);
+                })
+                .addOnFailureListener(once::onError);
+    }
+
+    private static ListenerRegistration listenList(Query query, ResultCallback<List<Court>> cb) {
+        return query.addSnapshotListener((QuerySnapshot snap, com.google.firebase.firestore.FirebaseFirestoreException e) -> {
+            if (e != null) {
+                cb.onError(e);
+            } else {
+                cb.onSuccess(snap.toObjects(Court.class));
+            }
+        });
+    }
+}

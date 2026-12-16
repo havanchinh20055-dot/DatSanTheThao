@@ -67,4 +67,65 @@
     <string name="action_cancel">Cancel</string>
     <string name="cd_back">Back</string>
     <string name="cd_show_password">Show password</string>
+
+    <!-- Courts -->
+    <string name="sport_all">All</string>
+    <string name="sport_football">Football</string>
+    <string name="sport_badminton">Badminton</string>
+    <string name="sport_pickleball">Pickleball</string>
+    <string name="sport_tennis">Tennis</string>
+    <string name="err_court_name_required">Enter the court name</string>
+    <string name="err_court_name_too_long">Court name can be at most 60 characters</string>
+    <string name="err_sport_required">Choose a sport</string>
+    <string name="err_address_required">Enter the address</string>
+    <string name="err_price_invalid">Price must be 1 to 10,000,000 VND</string>
+    <string name="err_hours_invalid">Closing time must be at least 1 hour after opening</string>
+    <string name="err_image_url_invalid">Image link must start with http:// or https://</string>
+
+    <!-- Court management -->
+    <string name="court_add">Add court</string>
+    <string name="court_add_title">Add court</string>
+    <string name="court_edit_title">Edit court</string>
+    <string name="court_name">Court name</string>
+    <string name="court_sport">Sport</string>
+    <string name="court_address">Address</string>
+    <string name="court_price">Price per hour</string>
+    <string name="court_hours">Opening hours</string>
+    <string name="court_open_at">Opens</string>
+    <string name="court_close_at">Closes</string>
+    <string name="court_image_url">Image link (optional)</string>
+    <string name="court_image_help">Leave empty to use the sport illustration.</string>
+    <string name="court_save">Save court</string>
+    <string name="court_delete">Delete court</string>
+    <string name="court_delete_confirm">Delete this court? Players will no longer see or book it. Past bookings are kept.</string>
+    <string name="court_saved">Court saved</string>
+    <string name="court_deleted">Court deleted</string>
+    <string name="court_price_per_hour">%1$s/hour</string>
+    <string name="my_courts_empty_title">No courts yet</string>
+    <string name="my_courts_empty_body">Add your first court so players can book it.</string>
+    <string name="list_error_title">Couldn\'t load data</string>
+    <string name="seed_courts">Create sample data (debug build)</string>
+    <string name="seed_courts_none">All 8 sample courts already exist</string>
+    <string name="court_gone_title">This court is no longer available</string>
+    <string name="court_gone_body">The owner has removed this court.</string>
+    <string name="action_back">Back</string>
+    <string name="action_delete">Delete</string>
+    <plurals name="seed_courts_created">
+        <item quantity="one">Created %d sample court</item>
+        <item quantity="other">Created %d sample courts</item>
+    </plurals>
+
+    <!-- Player home and court detail (phase 2) -->
+    <string name="home_greeting">Hello, %1$s</string>
+    <string name="home_greeting_anonymous">Hello!</string>
+    <string name="home_question">What would you like to play today?</string>
+    <string name="home_search_hint">Search courts by name</string>
+    <string name="home_empty_title">No courts yet</string>
+    <string name="home_empty_body">Courts will appear here once owners add them.</string>
+    <string name="home_no_results_title">No matching courts</string>
+    <string name="home_no_results_body">Try another keyword or another sport.</string>
+    <string name="home_clear_filter">Clear filters</string>
+    <string name="court_open_hours">Open %1$s – %2$s</string>
+    <string name="court_booking_title">Booking</string>
+    <string name="court_booking_coming">Picking a time slot arrives in phase 3</string>
 </resources>

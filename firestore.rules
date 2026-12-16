@@ -2,6 +2,21 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
+    function isOwnerRole() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'owner';
+    }
+    // Sân hợp lệ: đúng các trường của Kế hoạch, giá và giờ mở cửa hợp lý (khớp CourtForm trong app).
+    function validCourt(d) {
+      return d.keys().hasOnly(['name', 'sport', 'address', 'pricePerHour', 'openMinute', 'closeMinute',
+                               'imageUrl', 'ownerId', 'active'])
+        && d.name is string && d.name.size() > 0 && d.name.size() <= 60
+        && d.sport in ['football', 'badminton', 'pickleball', 'tennis']
+        && d.address is string && d.address.size() > 0
+        && d.pricePerHour is int && d.pricePerHour > 0 && d.pricePerHour <= 10000000
+        && d.openMinute is int && d.closeMinute is int
+        && d.openMinute >= 0 && d.closeMinute <= 1440 && d.closeMinute - d.openMinute >= 60
+        && d.imageUrl is string && d.active is bool;
+    }
 
     // Hồ sơ người dùng: ai đăng nhập cũng đọc được (chủ sân cần tên/SĐT người đặt),
     // nhưng chỉ chính chủ được tạo/sửa, và không được đổi vai trò, email, ngày tạo.
@@ -18,6 +33,16 @@ service cloud.firestore {
         && request.resource.data.createdAt == resource.data.createdAt;
       allow delete: if false;
     }
-    // Các collection khác (courts, bookings, slots) chưa có luật nên bị chặn tới giai đoạn sau.
+    // Sân: ai đăng nhập cũng xem được; chỉ tài khoản chủ sân tạo sân đứng tên mình;
+    // chỉ chủ của sân được sửa, không đổi được chủ. Không xóa hẳn: xóa = đặt active = false.
+    match /courts/{courtId} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.resource.data.ownerId == request.auth.uid
+        && isOwnerRole() && validCourt(request.resource.data);
+      allow update: if signedIn() && resource.data.ownerId == request.auth.uid
+        && request.resource.data.ownerId == resource.data.ownerId && validCourt(request.resource.data);
+      allow delete: if false;
+    }
+    // bookings, slots chưa có luật nên bị chặn tới giai đoạn 3.
   }
 }
