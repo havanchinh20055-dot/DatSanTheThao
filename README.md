@@ -110,6 +110,8 @@ Bản này do một người dựng trước để cả nhóm có nền chung. M
 | 3 | Check-in và thống kê | Xuất báo cáo doanh thu (CSV/PDF), thống kê theo khung giờ đông khách |
 | 4 | Kiểm thử, tài liệu, bản online | Viết thêm test, báo cáo đồ án, thử chuyển dữ liệu lên Firebase |
 
+Cả nhóm làm việc theo [Hướng dẫn Git](docs/HUONG_DAN_GIT.md): mỗi việc một nhánh, vào `main` qua Pull Request.
+
 ## Ghi chú về bản offline
 
 - Mỗi máy có một cơ sở dữ liệu riêng: người chơi và chủ sân chỉ "thấy nhau" khi dùng **cùng một máy**, ví dụ đăng xuất rồi đăng nhập tài khoản kia.
