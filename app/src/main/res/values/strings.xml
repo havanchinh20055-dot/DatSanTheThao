@@ -34,4 +34,36 @@
     <string name="err_password_required">Nhập mật khẩu</string>
     <string name="err_confirm_mismatch">Mật khẩu nhập lại không khớp</string>
     <string name="err_role_required">Chọn bạn là người chơi hay chủ sân</string>
+
+    <!-- Đăng nhập / đăng ký -->
+    <string name="auth_login_title">Đăng nhập</string>
+    <string name="auth_login_subtitle">Đặt sân nhanh, check-in bằng mã QR</string>
+    <string name="auth_email">Email</string>
+    <string name="auth_password">Mật khẩu</string>
+    <string name="auth_forgot">Quên mật khẩu?</string>
+    <string name="auth_login_button">Đăng nhập</string>
+    <string name="auth_no_account">Chưa có tài khoản?</string>
+    <string name="auth_go_register">Đăng ký</string>
+    <string name="auth_register_title">Tạo tài khoản</string>
+    <string name="auth_complete_title">Hoàn tất hồ sơ</string>
+    <string name="auth_complete_body">Tài khoản của bạn chưa có hồ sơ. Điền thông tin để tiếp tục.</string>
+    <string name="auth_role_label">Bạn là</string>
+    <string name="auth_role_player">Người chơi</string>
+    <string name="auth_role_owner">Chủ sân</string>
+    <string name="auth_full_name">Họ và tên</string>
+    <string name="auth_phone">Số điện thoại</string>
+    <string name="auth_confirm_password">Nhập lại mật khẩu</string>
+    <string name="auth_register_button">Đăng ký</string>
+    <string name="auth_complete_button">Lưu hồ sơ</string>
+    <string name="auth_have_account">Đã có tài khoản?</string>
+    <string name="auth_forgot_title">Quên mật khẩu</string>
+    <string name="auth_forgot_body">Nhập email đã đăng ký, chúng tôi sẽ gửi đường dẫn đặt lại mật khẩu.</string>
+    <string name="auth_forgot_send">Gửi đường dẫn</string>
+    <string name="auth_forgot_sent">Nếu email có tài khoản, thư đặt lại mật khẩu đã được gửi. Hãy kiểm tra hộp thư (cả mục Spam).</string>
+    <string name="auth_back_to_login">Quay lại đăng nhập</string>
+    <string name="splash_error_title">Không tải được tài khoản</string>
+    <string name="action_retry">Thử lại</string>
+    <string name="action_sign_out">Đăng xuất</string>
+    <string name="cd_back">Quay lại</string>
+    <string name="cd_show_password">Hiện mật khẩu</string>
 </resources>

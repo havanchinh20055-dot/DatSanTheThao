@@ -34,4 +34,36 @@
     <string name="err_password_required">Enter your password</string>
     <string name="err_confirm_mismatch">Passwords do not match</string>
     <string name="err_role_required">Choose player or court owner</string>
+
+    <!-- Sign in / sign up -->
+    <string name="auth_login_title">Sign in</string>
+    <string name="auth_login_subtitle">Book courts fast, check in with a QR code</string>
+    <string name="auth_email">Email</string>
+    <string name="auth_password">Password</string>
+    <string name="auth_forgot">Forgot password?</string>
+    <string name="auth_login_button">Sign in</string>
+    <string name="auth_no_account">No account yet?</string>
+    <string name="auth_go_register">Sign up</string>
+    <string name="auth_register_title">Create account</string>
+    <string name="auth_complete_title">Complete your profile</string>
+    <string name="auth_complete_body">Your account has no profile yet. Fill in your details to continue.</string>
+    <string name="auth_role_label">I am a</string>
+    <string name="auth_role_player">Player</string>
+    <string name="auth_role_owner">Court owner</string>
+    <string name="auth_full_name">Full name</string>
+    <string name="auth_phone">Phone number</string>
+    <string name="auth_confirm_password">Confirm password</string>
+    <string name="auth_register_button">Sign up</string>
+    <string name="auth_complete_button">Save profile</string>
+    <string name="auth_have_account">Already have an account?</string>
+    <string name="auth_forgot_title">Reset password</string>
+    <string name="auth_forgot_body">Enter your account email and we will send you a reset link.</string>
+    <string name="auth_forgot_send">Send link</string>
+    <string name="auth_forgot_sent">If this email has an account, a reset email has been sent. Check your inbox (and Spam).</string>
+    <string name="auth_back_to_login">Back to sign in</string>
+    <string name="splash_error_title">Couldn\'t load your account</string>
+    <string name="action_retry">Try again</string>
+    <string name="action_sign_out">Sign out</string>
+    <string name="cd_back">Back</string>
+    <string name="cd_show_password">Show password</string>
 </resources>

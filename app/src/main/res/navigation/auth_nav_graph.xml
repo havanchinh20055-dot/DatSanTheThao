@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/auth_nav_graph"
+    app:startDestination="@id/loginFragment">
+
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="vn.edu.hau.sporthub.ui.auth.LoginFragment"
+        android:label="@string/auth_login_title">
+        <action
+            android:id="@+id/toRegister"
+            app:destination="@id/registerFragment" />
+        <action
+            android:id="@+id/toForgot"
+            app:destination="@id/forgotPasswordFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/registerFragment"
+        android:name="vn.edu.hau.sporthub.ui.auth.RegisterFragment"
+        android:label="@string/auth_register_title">
+        <!-- true: tài khoản đã có nhưng thiếu hồ sơ, chỉ hỏi tên, SĐT, vai trò -->
+        <argument
+            android:name="completeProfile"
+            android:defaultValue="false"
+            app:argType="boolean" />
+        <!-- Email đã gõ ở màn đăng nhập, điền sẵn cho tiện -->
+        <argument
+            android:name="email"
+            android:defaultValue=""
+            app:argType="string" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/forgotPasswordFragment"
+        android:name="vn.edu.hau.sporthub.ui.auth.ForgotPasswordFragment"
+        android:label="@string/auth_forgot_title">
+        <argument
+            android:name="email"
+            android:defaultValue=""
+            app:argType="string" />
+    </fragment>
+</navigation>
