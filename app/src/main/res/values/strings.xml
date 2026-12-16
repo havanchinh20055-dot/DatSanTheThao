@@ -182,4 +182,31 @@
     <string name="action_ok">OK</string>
     <string name="slot_selection_summary" translatable="false">%1$s · %2$s</string>
     <string name="date_full" translatable="false">%1$s, %2$s</string>
+
+    <!-- Lịch của tôi (giai đoạn 3) -->
+    <string name="bookings_tab_upcoming">Sắp tới</string>
+    <string name="bookings_tab_past">Đã qua</string>
+    <string name="status_booked">Đã đặt</string>
+    <string name="status_checked_in">Đã check-in</string>
+    <string name="status_cancelled">Đã hủy</string>
+    <string name="status_no_show">Không đến</string>
+    <string name="day_tomorrow">Ngày mai</string>
+    <string name="day_yesterday">Hôm qua</string>
+    <string name="booking_cancel">Hủy</string>
+    <string name="booking_cancel_confirm">Hủy lượt đặt này? Khung giờ sẽ trống cho người khác đặt.</string>
+    <string name="booking_cancelled">Đã hủy lượt đặt</string>
+    <string name="booking_cancel_too_late">Chỉ hủy được trước giờ chơi hơn 1 tiếng</string>
+    <string name="action_keep">Giữ lại</string>
+    <string name="bookings_empty_upcoming_title">Chưa có lượt đặt sắp tới</string>
+    <string name="bookings_empty_upcoming_body">Tìm một sân và đặt giờ chơi nhé.</string>
+    <string name="bookings_find_court">Tìm sân</string>
+    <string name="bookings_empty_past_title">Chưa có lượt đặt đã qua</string>
+    <string name="bookings_empty_past_body">Các lượt đã chơi, đã hủy sẽ hiện ở đây.</string>
+    <string name="seed_bookings">Tạo lịch sử đặt mẫu (bản debug)</string>
+    <plurals name="seed_bookings_created">
+        <item quantity="other">Đã tạo %d lượt đặt mẫu</item>
+    </plurals>
+    <string name="seed_bookings_none">Đã có đủ lịch sử đặt mẫu</string>
+    <string name="seed_bookings_no_courts">Chưa có sân nào. Đăng nhập chủ sân và tạo dữ liệu mẫu trước.</string>
+    <string name="booking_when" translatable="false">%1$s · %2$s</string>
 </resources>

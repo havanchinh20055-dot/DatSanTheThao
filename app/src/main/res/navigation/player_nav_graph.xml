@@ -46,13 +46,8 @@
 
     <fragment
         android:id="@+id/myBookingsFragment"
-        android:name="vn.edu.hau.sporthub.ui.common.ComingSoonFragment"
-        android:label="@string/nav_my_bookings">
-        <argument
-            android:name="title"
-            android:defaultValue="@string/nav_my_bookings"
-            app:argType="reference" />
-    </fragment>
+        android:name="vn.edu.hau.sporthub.ui.player.MyBookingsFragment"
+        android:label="@string/nav_my_bookings" />
 
     <fragment
         android:id="@+id/playerAccountFragment"

@@ -179,4 +179,31 @@
     <string name="booked_done">Booking confirmed</string>
     <string name="action_view_bookings">View</string>
     <string name="action_ok">OK</string>
+
+    <!-- My bookings (phase 3) -->
+    <string name="bookings_tab_upcoming">Upcoming</string>
+    <string name="bookings_tab_past">Past</string>
+    <string name="status_booked">Booked</string>
+    <string name="status_checked_in">Checked in</string>
+    <string name="status_cancelled">Cancelled</string>
+    <string name="status_no_show">No-show</string>
+    <string name="day_tomorrow">Tomorrow</string>
+    <string name="day_yesterday">Yesterday</string>
+    <string name="booking_cancel">Cancel booking</string>
+    <string name="booking_cancel_confirm">Cancel this booking? The time will be freed for others.</string>
+    <string name="booking_cancelled">Booking cancelled</string>
+    <string name="booking_cancel_too_late">You can only cancel more than 1 hour before</string>
+    <string name="action_keep">Keep</string>
+    <string name="bookings_empty_upcoming_title">No upcoming bookings</string>
+    <string name="bookings_empty_upcoming_body">Find a court and book a time.</string>
+    <string name="bookings_find_court">Find a court</string>
+    <string name="bookings_empty_past_title">No past bookings</string>
+    <string name="bookings_empty_past_body">Played and cancelled bookings show up here.</string>
+    <string name="seed_bookings">Create sample booking history (debug build)</string>
+    <plurals name="seed_bookings_created">
+        <item quantity="one">Created %d sample booking</item>
+        <item quantity="other">Created %d sample bookings</item>
+    </plurals>
+    <string name="seed_bookings_none">Sample booking history already exists</string>
+    <string name="seed_bookings_no_courts">No courts yet. Sign in as the owner and create sample data first.</string>
 </resources>
