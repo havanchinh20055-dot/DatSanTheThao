@@ -140,7 +140,7 @@ public class BookingRepository {
         }).addOnSuccessListener(v -> once.onSuccess(null)).addOnFailureListener(once::onError);
     }
 
-    /** Đánh dấu đã check-in (giờ check-in do máy chủ điền). Dùng cho lịch sử mẫu; giai đoạn 4 dùng lại. */
+    /** Đánh dấu đã check-in (giờ check-in do máy chủ điền). Dùng khi quét QR và cho lịch sử mẫu. */
     public void markCheckedIn(String bookingId, ResultCallback<Void> cb) {
         TimeoutCallback<Void> once = TimeoutCallback.schedule(cb);
         bookings.document(bookingId)
@@ -158,6 +158,32 @@ public class BookingRepository {
                 cb.onSuccess(snap.toObjects(Booking.class));
             }
         });
+    }
+
+    /**
+     * Mọi lượt đặt của người chơi, đọc một lần (màn quét check-in). Mất mạng thì Firestore trả bản trong
+     * bộ đệm; không có cả bộ đệm thì báo lỗi sau tối đa 15 giây.
+     */
+    public void getMine(String userId, ResultCallback<List<Booking>> cb) {
+        TimeoutCallback<List<Booking>> once = TimeoutCallback.schedule(cb);
+        bookings.whereEqualTo("userId", userId).get()
+                .addOnSuccessListener(snap -> once.onSuccess(snap.toObjects(Booking.class)))
+                .addOnFailureListener(once::onError);
+    }
+
+    /**
+     * Lượt đặt của mọi sân của một chủ sân trong một ngày, realtime (Lịch hôm nay). Hai điều kiện "bằng"
+     * nên không cần composite index; luật chỉ cho đọc lượt có ownerId là chính mình.
+     */
+    public ListenerRegistration listenOwnerDay(String ownerId, String date, ResultCallback<List<Booking>> cb) {
+        return bookings.whereEqualTo("ownerId", ownerId).whereEqualTo("date", date)
+                .addSnapshotListener((snap, e) -> {
+                    if (e != null) {
+                        cb.onError(e);
+                    } else {
+                        cb.onSuccess(snap.toObjects(Booking.class));
+                    }
+                });
     }
 
     /**

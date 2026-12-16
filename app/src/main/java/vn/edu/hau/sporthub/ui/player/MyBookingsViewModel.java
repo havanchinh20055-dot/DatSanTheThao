@@ -114,7 +114,9 @@ public class MyBookingsViewModel extends ViewModel {
         boolean upcoming = tab.getValue() == TAB_UPCOMING;
         List<BookingAdapter.Row> list = new ArrayList<>();
         for (Booking b : upcoming ? tabs.upcoming : tabs.past) {
-            list.add(new BookingAdapter.Row(b, b.display(now), upcoming && BookingRules.canCancel(b, now), today));
+            boolean checkInToday = upcoming && today.equals(b.localDate()) && !BookingRules.hasEnded(b, now);
+            list.add(new BookingAdapter.Row(b, b.display(now), upcoming && BookingRules.canCancel(b, now),
+                    checkInToday, today));
         }
         rows.setValue(UiState.success(list));
     }

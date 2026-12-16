@@ -207,4 +207,40 @@
     </plurals>
     <string name="seed_bookings_none">Sample booking history already exists</string>
     <string name="seed_bookings_no_courts">No courts yet. Sign in as the owner and create sample data first.</string>
+
+    <!-- Giai đoạn 4: mã QR của sân, lịch hôm nay -->
+    <string name="court_qr_title">Court QR code</string>
+    <string name="court_qr_hint">Print this code and put it up at the court. Players scan it to check in.</string>
+    <string name="court_qr_share">Share</string>
+    <string name="court_qr_share_title">Share QR code</string>
+    <string name="cd_court_qr">Court QR code</string>
+    <string name="court_qr_gone">This court no longer takes bookings</string>
+    <string name="court_qr_gone_body">This court was removed from your list, so its QR code no longer works.</string>
+    <string name="today_title">Today\'s schedule</string>
+    <string name="today_total">Bookings</string>
+    <string name="today_checked_in">Checked in</string>
+    <string name="today_empty_title">No bookings today</string>
+    <string name="today_empty_body">Players\' bookings will show up here as soon as they\'re made.</string>
+    <string name="err_share_failed">Couldn\'t share the image.</string>
+
+    <!-- Giai đoạn 4: quét QR check-in -->
+    <string name="scan_title">Scan the court\'s QR code</string>
+    <string name="scan_hint">Fit the QR code at the court inside the frame</string>
+    <string name="scan_pick_image">Pick a QR image from gallery</string>
+    <string name="scan_no_permission">Camera permission is needed to scan</string>
+    <string name="scan_grant">Allow</string>
+    <string name="scan_open_settings">Open Settings</string>
+    <string name="scan_no_camera">Couldn\'t open the camera. Pick a QR image from your gallery instead.</string>
+    <string name="scan_no_code_in_image">No QR code found in the image</string>
+    <string name="scan_checking">Checking…</string>
+    <string name="checkin_success">Checked in!</string>
+    <string name="checkin_invalid">This isn\'t a SportHub court code</string>
+    <string name="checkin_wrong_court">You\'re at the wrong court. Your booking is at %1$s</string>
+    <string name="checkin_too_early">Too early to check in. You can check in from %1$s</string>
+    <string name="checkin_already">You\'ve already checked in for this booking</string>
+    <string name="checkin_none">You have no booking at this court right now</string>
+    <string name="action_rescan">Scan again</string>
+    <string name="action_done">Done</string>
+    <string name="booking_check_in">Check in</string>
+    <string name="cd_scan">Scan QR code</string>
 </resources>

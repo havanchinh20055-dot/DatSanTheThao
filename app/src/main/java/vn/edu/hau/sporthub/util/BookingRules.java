@@ -19,6 +19,8 @@ public final class BookingRules {
     public static final int BOOKING_DAYS = 7;
     /** Chỉ hủy khi còn hơn chừng này phút trước giờ chơi. */
     public static final int CANCEL_BEFORE_MINUTES = 60;
+    /** Check-in được từ chừng này phút trước giờ bắt đầu (Kế hoạch 7.3). */
+    public static final int CHECK_IN_EARLY_MINUTES = 15;
 
     private BookingRules() {
     }
@@ -60,6 +62,17 @@ public final class BookingRules {
     public static boolean canCancel(Booking b, LocalDateTime now) {
         return BookingStatus.BOOKED.name().equals(b.status)
                 && now.isBefore(at(b.localDate(), b.startMinute).minusMinutes(CANCEL_BEFORE_MINUTES));
+    }
+
+    /** Check-in được khi còn BOOKED và now trong [start − 15 phút, end) của đúng ngày đặt. */
+    public static boolean canCheckIn(Booking b, LocalDateTime now) {
+        return BookingStatus.BOOKED.name().equals(b.status)
+                && !now.isBefore(checkInOpensAt(b))
+                && !hasEnded(b, now);
+    }
+
+    public static LocalDateTime checkInOpensAt(Booking b) {
+        return at(b.localDate(), b.startMinute).minusMinutes(CHECK_IN_EARLY_MINUTES);
     }
 
     public static boolean hasEnded(Booking b, LocalDateTime now) {

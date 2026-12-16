@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!-- Quét mã QR tại sân. Không bắt buộc có camera: vẫn chọn được ảnh QR từ thư viện. -->
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
+
+    <uses-permission android:name="android.permission.CAMERA" />
+
     <application
         android:name=".SportHubApp"
         android:allowBackup="true"
@@ -31,6 +38,17 @@
             android:name=".ui.owner.OwnerActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
+        <!-- Cho app khác đọc ảnh mã QR trong cache/qr/ khi chủ sân bấm Chia sẻ. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
     </application>
 
 </manifest>

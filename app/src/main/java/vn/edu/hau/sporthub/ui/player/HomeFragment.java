@@ -75,6 +75,9 @@ public class HomeFragment extends Fragment {
             return false;
         });
 
+        binding.scanButton.setOnClickListener(v ->
+                SafeNav.navigate(this, R.id.playerHomeFragment, R.id.toScan, null));
+
         viewModel.userName().observe(getViewLifecycleOwner(), name -> binding.greeting.setText(
                 name.isEmpty() ? getString(R.string.home_greeting_anonymous) : getString(R.string.home_greeting, name)));
         viewModel.courts().observe(getViewLifecycleOwner(), state -> render(state, adapter));

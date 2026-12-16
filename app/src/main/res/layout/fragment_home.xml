@@ -18,28 +18,47 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
             android:paddingHorizontal="@dimen/screen_padding"
             android:paddingTop="12dp"
             app:layout_scrollFlags="scroll|enterAlways|snap">
 
-            <TextView
-                android:id="@+id/greeting"
-                android:layout_width="match_parent"
+            <LinearLayout
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:ellipsize="end"
-                android:maxLines="1"
-                android:text="@string/home_greeting_anonymous"
-                android:textAppearance="@style/TextAppearance.SportHub.BodyMedium"
-                android:textColor="@color/sh_text_secondary" />
+                android:layout_weight="1"
+                android:orientation="vertical">
 
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:text="@string/home_question"
-                android:textAppearance="@style/TextAppearance.SportHub.HeadlineSmall"
-                android:textColor="@color/sh_text" />
+                <TextView
+                    android:id="@+id/greeting"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="@string/home_greeting_anonymous"
+                    android:textAppearance="@style/TextAppearance.SportHub.BodyMedium"
+                    android:textColor="@color/sh_text_secondary" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="@string/home_question"
+                    android:textAppearance="@style/TextAppearance.SportHub.HeadlineSmall"
+                    android:textColor="@color/sh_text" />
+            </LinearLayout>
+
+            <!-- Quét mã QR tại sân để check-in -->
+            <ImageButton
+                android:id="@+id/scanButton"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="12dp"
+                android:background="@drawable/bg_soft_circle"
+                android:contentDescription="@string/cd_scan"
+                android:src="@drawable/ic_qr_scan"
+                app:tint="@color/sh_accent_strong" />
         </LinearLayout>
 
         <!-- Ô tìm kiếm và chip môn luôn ghim ở trên -->

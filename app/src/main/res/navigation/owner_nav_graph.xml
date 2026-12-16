@@ -12,6 +12,19 @@
         <action
             android:id="@+id/toCourtEdit"
             app:destination="@id/courtEditFragment" />
+        <action
+            android:id="@+id/toCourtQr"
+            app:destination="@id/courtQrFragment" />
+    </fragment>
+
+    <!-- Mã QR của một sân, để in và dán tại sân. -->
+    <fragment
+        android:id="@+id/courtQrFragment"
+        android:name="vn.edu.hau.sporthub.ui.owner.CourtQrFragment"
+        android:label="@string/court_qr_title">
+        <argument
+            android:name="courtId"
+            app:argType="string" />
     </fragment>
 
     <!-- Thêm/sửa sân; courtId rỗng = thêm mới. Không phải tab nên thanh tab dưới được ẩn. -->
@@ -27,13 +40,8 @@
 
     <fragment
         android:id="@+id/todayScheduleFragment"
-        android:name="vn.edu.hau.sporthub.ui.common.ComingSoonFragment"
-        android:label="@string/nav_today">
-        <argument
-            android:name="title"
-            android:defaultValue="@string/nav_today"
-            app:argType="reference" />
-    </fragment>
+        android:name="vn.edu.hau.sporthub.ui.owner.TodayScheduleFragment"
+        android:label="@string/nav_today" />
 
     <fragment
         android:id="@+id/statsFragment"
