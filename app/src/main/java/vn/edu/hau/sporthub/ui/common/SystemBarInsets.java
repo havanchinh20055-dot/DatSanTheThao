@@ -28,8 +28,10 @@ public final class SystemBarInsets {
             Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars()
                     | WindowInsetsCompat.Type.displayCutout());
             v.setPadding(left + bars.left, top + bars.top, right + bars.right, bottom);
-            // Không "tiêu thụ" insets: các view con (BottomNavigationView) vẫn nhận được để tự xử lý
-            return insets;
+            // Hai bên đã được đệm ở đây, nên trừ đi trước khi chuyển xuống view con; phần dưới giữ nguyên
+            // để BottomNavigationView tự chừa chỗ cho thanh điều hướng. Nếu không trừ, khi xoay ngang với
+            // thanh điều hướng 3 nút nằm bên cạnh, thanh tab sẽ bị đệm hai lần.
+            return insets.inset(bars.left, 0, bars.right, 0);
         });
     }
 }

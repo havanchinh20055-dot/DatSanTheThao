@@ -1,6 +1,8 @@
 package vn.edu.hau.sporthub.util;
 
+import android.app.UiModeManager;
 import android.content.Context;
+import android.os.Build;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -29,6 +31,22 @@ public final class ThemeManager {
         }
     }
 
+    /**
+     * Đổi chế độ sang hằng số của {@link UiModeManager}. Từ Android 12, màn chờ (splash) do hệ thống
+     * vẽ trước khi app kịp chạy, nên chỉ đổi trong AppCompat là chưa đủ: phải báo cho hệ thống biết,
+     * nếu không người chọn "Tối" trên máy đang sáng sẽ thấy màn chờ sáng rồi mới chuyển tối.
+     */
+    public static int toSystemNightMode(@NonNull Mode mode) {
+        switch (mode) {
+            case LIGHT:
+                return UiModeManager.MODE_NIGHT_NO;
+            case DARK:
+                return UiModeManager.MODE_NIGHT_YES;
+            default:
+                return UiModeManager.MODE_NIGHT_AUTO; // theo hệ thống
+        }
+    }
+
     /** Đọc giá trị đã lưu; giá trị rỗng hoặc lạ (ví dụ do bản cũ để lại) thì coi là Theo hệ thống. */
     @NonNull
     public static Mode fromKey(@Nullable String key) {
@@ -50,11 +68,23 @@ public final class ThemeManager {
     public static void apply(@NonNull Context context, @NonNull Mode mode) {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(KEY, mode.name()).apply();
         setIfChanged(toNightMode(mode));
+        tellSystem(context, mode);
     }
 
     /** Gọi một lần khi app khởi động (trong Application.onCreate), trước khi Activity đầu tiên được vẽ. */
     public static void applySaved(@NonNull Context context) {
-        setIfChanged(toNightMode(saved(context)));
+        Mode mode = saved(context);
+        setIfChanged(toNightMode(mode));
+        tellSystem(context, mode);
+    }
+
+    /** Android 12+: hệ thống ghi nhớ chế độ của app và dùng nó cho màn chờ ở những lần mở sau. */
+    private static void tellSystem(@NonNull Context context, @NonNull Mode mode) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return; // Android 11 trở xuống: không hỗ trợ
+        UiModeManager ui = context.getSystemService(UiModeManager.class);
+        if (ui != null) {
+            ui.setApplicationNightMode(toSystemNightMode(mode));
+        }
     }
 
     private static void setIfChanged(int night) {
