@@ -123,8 +123,7 @@
                     <TextView
                         style="@style/Widget.SportHub.SlotLegend"
                         android:text="@string/slot_legend_free"
-                        app:drawableStartCompat="@drawable/bg_legend"
-                        app:drawableTint="@color/sh_ok_fg" />
+                        app:drawableStartCompat="@drawable/bg_legend_free" />
 
                     <TextView
                         style="@style/Widget.SportHub.SlotLegend"
