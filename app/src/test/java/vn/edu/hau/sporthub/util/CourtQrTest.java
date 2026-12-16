@@ -27,4 +27,17 @@ public class CourtQrTest {
         assertNull(CourtQr.parse("SPORTHUB:COURT:a b"));
         assertNull(CourtQr.parse("SPORTHUB:COURT:a/b"));
     }
+
+    @Test
+    public void parseRejectsIdsFirestoreCannotStore() {
+        assertNull(CourtQr.parse("SPORTHUB:COURT:."));
+        assertNull(CourtQr.parse("SPORTHUB:COURT:.."));
+        assertNull(CourtQr.parse("SPORTHUB:COURT:__x__"));
+        StringBuilder longId = new StringBuilder();
+        for (int i = 0; i < 1501; i++) {
+            longId.append('a');
+        }
+        assertNull(CourtQr.parse("SPORTHUB:COURT:" + longId));
+        assertEquals("_a_", CourtQr.parse("SPORTHUB:COURT:_a_"));
+    }
 }

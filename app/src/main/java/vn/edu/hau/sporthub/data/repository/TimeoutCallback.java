@@ -43,6 +43,11 @@ public class TimeoutCallback<T> implements ResultCallback<T> {
         return once;
     }
 
+    /** Đã có kết quả (thật hoặc hết giờ): các bước sau không cần chạy nữa. */
+    public boolean isDone() {
+        return done;
+    }
+
     /** Gọi khi hết giờ chờ. */
     public void timeOut() {
         onError(new NetworkTimeoutException());

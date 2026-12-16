@@ -7,12 +7,13 @@ import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 import vn.edu.hau.sporthub.R;
 import vn.edu.hau.sporthub.data.model.Booking;
 import vn.edu.hau.sporthub.data.repository.ResultCallback;
+import vn.edu.hau.sporthub.data.repository.TimeoutCallback;
 import vn.edu.hau.sporthub.ui.auth.AuthErrors;
-import vn.edu.hau.sporthub.util.CourtQr;
 import vn.edu.hau.sporthub.util.ServiceLocator;
 
 /**
@@ -81,44 +82,36 @@ public class ScanViewModel extends ViewModel {
         if (!isIdle()) {
             return;
         }
-        String courtId = CourtQr.parse(raw);
-        if (courtId == null) {
-            outcome.setValue(Outcome.of(CheckInResolver.resolve(null, false, null, LocalDateTime.now())));
-            return;
-        }
         String uid = ServiceLocator.auth().currentUid();
         if (uid == null) {
             outcome.setValue(Outcome.error(R.string.err_generic));
             return;
         }
         outcome.setValue(Outcome.checking());
-        ServiceLocator.courts().get(courtId, ResultCallback.of(court -> {
-            if (court == null) {
-                show(CheckInResolver.resolve(courtId, false, null, LocalDateTime.now()));
-                return;
+        // Một hạn chót 15 giây cho cả luồng (đọc sân, đọc lượt, ghi check-in).
+        TimeoutCallback<CheckInResolver.Result> done = TimeoutCallback.schedule(ResultCallback.of(
+                r -> outcome.setValue(Outcome.of(r)),
+                e -> outcome.setValue(Outcome.error(AuthErrors.messageFor(e)))));
+        CheckInFlow.run(raw, new CheckInFlow.Steps() {
+            @Override
+            public void courtExists(String courtId, ResultCallback<Boolean> cb) {
+                ServiceLocator.courts().get(courtId, ResultCallback.of(c -> cb.onSuccess(c != null), cb::onError));
             }
-            ServiceLocator.bookings().getMine(uid, ResultCallback.of(mine -> {
-                CheckInResolver.Result r = CheckInResolver.resolve(courtId, true, mine, LocalDateTime.now());
-                if (r.kind != CheckInResolver.Kind.SUCCESS) {
-                    show(r);
-                    return;
-                }
-                ServiceLocator.bookings().markCheckedIn(r.booking.id, ResultCallback.of(
-                        v -> show(r), this::fail));
-            }, this::fail));
-        }, this::fail));
+
+            @Override
+            public void mine(ResultCallback<List<Booking>> cb) {
+                ServiceLocator.bookings().getMine(uid, cb);
+            }
+
+            @Override
+            public void checkIn(String bookingId, ResultCallback<Void> cb) {
+                ServiceLocator.bookings().markCheckedIn(bookingId, cb);
+            }
+        }, LocalDateTime::now, done);
     }
 
     /** Xóa kết quả để quét tiếp. */
     public void rescan() {
         outcome.setValue(null);
-    }
-
-    private void show(CheckInResolver.Result r) {
-        outcome.setValue(Outcome.of(r));
-    }
-
-    private void fail(Exception e) {
-        outcome.setValue(Outcome.error(AuthErrors.messageFor(e)));
     }
 }
