@@ -22,5 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "DatSan"
+rootProject.name = "SportHub"
 include(":app")

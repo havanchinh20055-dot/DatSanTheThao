@@ -3,20 +3,25 @@ plugins {
 }
 
 android {
-    namespace = "vn.edu.hau.datsan"
+    namespace = "vn.edu.hau.sporthub"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "vn.edu.hau.datsan"
-        minSdk = 26
-        targetSdk = 37
+        applicationId = "vn.edu.hau.sporthub"
+        minSdk = 24
+        targetSdk = 36
         versionCode = 1
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
+    }
+
+    buildFeatures {
+        viewBinding = true
+        buildConfig = true
     }
 
     buildTypes {
@@ -27,9 +32,18 @@ android {
             }
         }
     }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
+        // Cho phép dùng java.time (LocalDate, LocalTime) trên Android 7 (API 24-25)
+        isCoreLibraryDesugaringEnabled = true
+    }
+
+    lint {
+        // Chuỗi viết cứng, chuỗi thiếu bản tiếng Anh và API quá mới đều là lỗi, không chỉ cảnh báo
+        error += setOf("HardcodedText", "MissingTranslation", "NewApi")
+        abortOnError = true
     }
 }
 
@@ -37,12 +51,14 @@ dependencies {
     implementation(libs.appcompat)
     implementation(libs.material)
     implementation(libs.activity)
+    implementation(libs.fragment)
     implementation(libs.constraintlayout)
     implementation(libs.recyclerview)
+    implementation(libs.navigation.fragment)
+    implementation(libs.navigation.ui)
+    implementation(libs.lifecycle.viewmodel)
+    implementation(libs.lifecycle.livedata)
     implementation(libs.splashscreen)
-    implementation(libs.zxing.embedded)
-    implementation(libs.zxing.core)
+    coreLibraryDesugaring(libs.desugar.jdk.libs)
     testImplementation(libs.junit)
-    androidTestImplementation(libs.ext.junit)
-    androidTestImplementation(libs.espresso.core)
 }
