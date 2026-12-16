@@ -15,8 +15,8 @@
     <string name="account_appearance">Giao diện</string>
     <string name="theme_system">Theo hệ thống</string>
     <string name="theme_light">Sáng</string>
+    <string name="account_sign_out_confirm">Đăng xuất khỏi SportHub?</string>
     <string name="theme_dark">Tối</string>
-    <string name="debug_open_owner">Mở giao diện chủ sân (tạm)</string>
 
     <!-- Lỗi -->
     <string name="err_email_invalid">Email không hợp lệ</string>
@@ -64,6 +64,7 @@
     <string name="splash_error_title">Không tải được tài khoản</string>
     <string name="action_retry">Thử lại</string>
     <string name="action_sign_out">Đăng xuất</string>
+    <string name="action_cancel">Hủy</string>
     <string name="cd_back">Quay lại</string>
     <string name="cd_show_password">Hiện mật khẩu</string>
 </resources>

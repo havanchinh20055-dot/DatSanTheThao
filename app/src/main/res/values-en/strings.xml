@@ -15,8 +15,8 @@
     <string name="account_appearance">Appearance</string>
     <string name="theme_system">System</string>
     <string name="theme_light">Light</string>
+    <string name="account_sign_out_confirm">Sign out of SportHub?</string>
     <string name="theme_dark">Dark</string>
-    <string name="debug_open_owner">Open owner screens (temporary)</string>
 
     <!-- Errors -->
     <string name="err_email_invalid">Invalid email address</string>
@@ -64,6 +64,7 @@
     <string name="splash_error_title">Couldn\'t load your account</string>
     <string name="action_retry">Try again</string>
     <string name="action_sign_out">Sign out</string>
+    <string name="action_cancel">Cancel</string>
     <string name="cd_back">Back</string>
     <string name="cd_show_password">Show password</string>
 </resources>
