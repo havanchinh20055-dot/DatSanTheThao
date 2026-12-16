@@ -157,6 +157,8 @@ Theo mục 6.3 của Kế hoạch, viết trong `firestore.rules` ở gốc repo
 - Bước nào Chính phải làm trên Firebase Console (dán Security Rules…) thì ghi từng bước và dừng chờ, không giả định là đã xong.
 - Commit không ghi đồng tác giả Claude (theo yêu cầu của Chính). Email commit dùng địa chỉ noreply GitHub có sẵn trong cấu hình repo.
 
+- **Không có hạn gấp** (Chính, 2026-12-16: "hạn nộp thoải mái"). Không gộp hay cắt giai đoạn nào. Ưu tiên làm kỹ hơn làm nhanh.
+
 ## 12. Để builder tự quyết
 
 - Tên lớp, tên file, cách chia nhỏ Fragment và adapter.
