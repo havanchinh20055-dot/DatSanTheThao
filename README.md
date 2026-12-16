@@ -3,7 +3,7 @@
 Ứng dụng Android đặt sân thể thao (bóng đá mini, cầu lông, pickleball, tennis) và check-in bằng mã QR tại sân, cập nhật theo thời gian thực. Dùng Google Firebase (Authentication, Cloud Firestore) và ML Kit.
 Đồ án môn *Lập trình cho thiết bị di động*, Trường Đại học Kiến trúc Hà Nội, nhóm 8.
 
-> **Đang làm lại theo kế hoạch mới: xong giai đoạn 3/6 (tài khoản, sân, đặt sân realtime).** Đã có đăng ký theo vai trò, đăng nhập, quên mật khẩu, tab Tài khoản; chủ sân thêm/sửa/xóa sân; người chơi xem danh sách sân (tìm theo tên không cần dấu, lọc theo môn), chọn ngày và khung giờ trên lưới ô 30 phút cập nhật tức thì, đặt sân, xem và hủy lượt ở **Lịch của tôi**. Check-in QR, lịch đặt của chủ sân và thống kê vẫn hiển thị "Đang xây dựng". README đầy đủ (ảnh màn hình) sẽ có ở giai đoạn 6.
+> **Đang làm lại theo kế hoạch mới: xong giai đoạn 4/6 (tài khoản, sân, đặt sân realtime, check-in QR).** Đã có đăng ký theo vai trò, đăng nhập, quên mật khẩu, tab Tài khoản; chủ sân thêm/sửa/xóa sân, xem và chia sẻ **mã QR của sân**, xem **Lịch hôm nay** cập nhật tức thì; người chơi xem danh sách sân (tìm theo tên không cần dấu, lọc theo môn), chọn ngày và khung giờ trên lưới ô 30 phút cập nhật tức thì, đặt sân, xem và hủy lượt ở **Lịch của tôi**, **quét mã QR tại sân để check-in** (camera hoặc ảnh trong thư viện). Tab Thống kê của chủ sân vẫn hiển thị "Đang xây dựng". README đầy đủ (ảnh màn hình) sẽ có ở giai đoạn 6.
 
 ## Tài liệu
 
@@ -53,6 +53,26 @@ Sau khi đã có sân, bản debug còn có nút tạo **lịch sử đặt sân
 
 Các lượt mẫu đi qua đúng transaction giữ ô như đặt thật và có id cố định, nên bấm lại không tạo trùng.
 
+## Check-in bằng mã QR
+
+- **Chủ sân:** ở **Sân của tôi**, bấm biểu tượng QR trên thẻ sân để mở **Mã QR của sân** (nội dung `SPORTHUB:COURT:{id sân}`). Bấm **Chia sẻ** để gửi ảnh PNG (lưu, in, gửi qua tin nhắn). Tab **Hôm nay** liệt kê lượt đặt trong ngày theo từng sân, kèm tên và số điện thoại người đặt; người chơi check-in là nhãn đổi thành **Đã check-in** ngay.
+- **Người chơi:** bấm nút QR ở **Trang chủ**, hoặc nút **Check-in** trên lượt hôm nay ở **Lịch của tôi**, rồi đưa mã vào khung (hoặc **Chọn ảnh QR từ thư viện**). Check-in được từ **15 phút trước giờ bắt đầu đến lúc kết thúc**. App báo rõ khi mã không phải của SportHub, khi bạn đang ở sai sân, khi chưa đến giờ (kèm giờ check-in được), khi đã check-in rồi, hoặc khi không có lượt nào. Quét lại trong giờ chơi chỉ báo "đã check-in", không check-in nhầm lượt kế tiếp.
+- Mất mạng: app đọc lượt đặt trong bộ đệm, báo "Không có kết nối mạng" sau tối đa 15 giây; lệnh check-in đã gửi tự đồng bộ khi có mạng lại, không bị ghi hai lần.
+
+### Thử check-in trên máy ảo
+
+Máy ảo không cầm được mã giấy, nên dùng ảnh trong thư viện:
+
+1. Đăng nhập chủ sân, mở **Mã QR của sân** → **Chia sẻ** → lưu ảnh (ví dụ Drive / Files). Hoặc đưa một ảnh mã QR có nội dung `SPORTHUB:COURT:{id sân}` vào máy ảo:
+   ```
+   adb push qr.png /sdcard/Pictures/qr.png
+   adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Pictures/qr.png
+   ```
+2. Đăng nhập người chơi, đặt một lượt ở sân đó bắt đầu trong vòng 15 phút tới (hoặc đang diễn ra).
+3. Mở màn quét → **Chọn ảnh QR từ thư viện** → chọn ảnh → "Check-in thành công".
+
+Camera của máy ảo hiện cảnh 3D ảo (virtual scene), đủ để thấy màn quét hoạt động; trên điện thoại thật thì quét thẳng mã in.
+
 ## Thiết lập Firebase
 
 App dùng project Firebase `sporthub-97e05` (file `app/google-services.json` đã có trong repo). Khi sửa luật bảo mật trong [firestore.rules](firestore.rules), phải đăng lại lên Firebase thì mới có hiệu lực:
@@ -67,7 +87,7 @@ Luật hiện có:
 - `bookings`: chỉ người đặt và chủ sân đọc được lượt đặt. Người chơi chỉ đặt được cho chính mình, ở sân đang mở, đúng chủ sân, trạng thái ban đầu `BOOKED`, và phải giữ ô cùng lúc. Chỉ người đặt đổi được trạng thái, và chỉ từ `BOOKED` sang `CANCELLED` hoặc `CHECKED_IN`; không sửa được giá, giờ hay sân. Không ai xóa lượt đặt.
 - `slots`: mỗi ô 30 phút của một sân trong một ngày là một tài liệu có id `{courtId}_{ngày}_{phút}`. Chỉ tạo được ô trỏ tới lượt đặt của chính mình, đúng sân, đúng ngày, nằm trong khung giờ của lượt đó, và lượt đặt phải giữ đủ mọi ô từ đầu đến cuối (không bỏ được ô giữa). Không sửa được ô. Chỉ người đặt xóa được ô, và chỉ khi lượt đặt được hủy trong cùng lần ghi.
 
-> Giai đoạn 3 thêm luật cho `bookings` và `slots`. Nếu lưới giờ báo "Không tải được lịch giờ" hoặc Lịch của tôi báo lỗi quyền truy cập thì là chưa đăng lại luật.
+> Giai đoạn 3 thêm luật cho `bookings` và `slots`; giai đoạn 4 dùng lại luật đó (check-in là đổi `BOOKED` sang `CHECKED_IN`), không cần đăng lại. Nếu lưới giờ báo "Không tải được lịch giờ" hoặc Lịch của tôi báo lỗi quyền truy cập thì là chưa đăng lại luật.
 
 ### Chống đặt trùng giờ
 
@@ -81,6 +101,7 @@ Id lượt đặt được tạo trên máy trước khi gửi và dùng lại k
 - Kiến trúc MVVM: Activity/Fragment → ViewModel (LiveData) → Repository → Firebase.
 - Điều hướng bằng Navigation Component + BottomNavigationView.
 - Danh sách sân, lưới giờ và Lịch của tôi cập nhật theo thời gian thực (Firestore snapshot listener); đặt và hủy sân bằng transaction. Ảnh sân tải bằng Glide, không có ảnh thì dùng bìa minh họa theo môn.
+- Check-in: CameraX (`Preview` + `ImageAnalysis`) đưa khung hình cho **ML Kit Barcode Scanning** (chỉ đọc mã QR, mô hình nằm sẵn trong app nên chạy cả khi mất mạng); ảnh mã QR của sân sinh bằng **ZXing**, chia sẻ qua `FileProvider`. Hiệu ứng check-in thành công dùng AnimatedVectorDrawable.
 - Tiếng Việt (mặc định) và tiếng Anh.
 
 ## Bản cũ
