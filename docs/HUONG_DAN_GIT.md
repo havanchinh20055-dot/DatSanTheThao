@@ -135,7 +135,7 @@ Vào trang repo, GitHub sẽ hiện nút **Compare & pull request** màu vàng. 
 
 - **Tiêu đề:** giống lời nhắn commit chính, ví dụ `feat: lọc sân theo khoảng giá`.
 - **Mô tả:** làm gì, vì sao, đã thử những gì. Nếu có đổi giao diện thì kéo thả ảnh chụp màn hình vào.
-- **Reviewers:** chọn ít nhất một bạn trong nhóm.
+- **Reviewers:** nên chọn một bạn trong nhóm, nhất là khi PR sửa code của phần người khác đang làm. Không bắt buộc.
 
 ### Bước 7: Review và merge
 
@@ -154,7 +154,7 @@ Vào trang repo, GitHub sẽ hiện nút **Compare & pull request** màu vàng. 
 
 **Người viết** sửa theo góp ý ngay trên nhánh đó, commit rồi `git push`. PR sẽ tự cập nhật.
 
-Khi đã có Approve, người viết bấm **Squash and merge**: cả nhánh gộp thành một commit gọn trên `main`. Sau đó bấm **Delete branch**.
+GitHub không bắt phải có Approve mới được merge. Nếu đã nhờ người review thì đợi họ Approve hoặc sửa xong theo góp ý rồi mới merge. Nếu không nhờ ai thì tự đọc lại tab **Files changed** một lượt. Sau đó người viết bấm **Squash and merge**: cả nhánh gộp thành một commit gọn trên `main`. Sau đó bấm **Delete branch**.
 
 ### Bước 8: Dọn dẹp trên máy
 
@@ -284,6 +284,6 @@ Các thiết lập trên GitHub để quy tắc được áp dụng tự động
 
 - **Settings → Collaborators → Add people:** mời 3 bạn với quyền *Write*.
 - **Settings → Branches → Add branch ruleset** (hoặc *Add classic branch protection rule*) cho `main`:
-  - Bật *Require a pull request before merging*, số approval cần có là 1.
+  - Bật *Require a pull request before merging*, số approval cần có là 0. Chủ repo không tự Approve được PR của mình, nên đặt 1 thì PR của chủ repo sẽ bị chặn khi chưa có bạn nào duyệt.
   - Bật *Block force pushes*.
 - **Settings → General → Pull Requests:** chỉ bật *Allow squash merging* và bật *Automatically delete head branches*.
