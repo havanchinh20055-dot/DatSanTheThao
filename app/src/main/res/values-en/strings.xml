@@ -10,4 +10,11 @@
     <string name="nav_today">Today</string>
     <string name="nav_stats">Statistics</string>
     <string name="coming_soon_body">Under construction, coming in a later phase.</string>
+
+    <!-- Tài khoản -->
+    <string name="account_appearance">Appearance</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="debug_open_owner">Open owner screens (temporary)</string>
 </resources>

@@ -10,4 +10,11 @@
     <string name="nav_today">Hôm nay</string>
     <string name="nav_stats">Thống kê</string>
     <string name="coming_soon_body">Đang xây dựng, sẽ có ở các giai đoạn sau.</string>
+
+    <!-- Tài khoản -->
+    <string name="account_appearance">Giao diện</string>
+    <string name="theme_system">Theo hệ thống</string>
+    <string name="theme_light">Sáng</string>
+    <string name="theme_dark">Tối</string>
+    <string name="debug_open_owner">Mở giao diện chủ sân (tạm)</string>
 </resources>

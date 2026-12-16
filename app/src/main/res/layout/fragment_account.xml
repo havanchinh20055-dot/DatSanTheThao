@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tab Tài khoản (bản tạm của giai đoạn 0): chỉ có mục chọn giao diện.
+     Giai đoạn 1 và 5 thêm thông tin tài khoản, ngôn ngữ, đăng xuất. -->
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/screen_padding">
+
+        <TextView
+            android:id="@+id/title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@string/nav_account"
+            android:textAppearance="@style/TextAppearance.SportHub.HeadlineMedium"
+            android:textColor="@color/sh_text"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/appearanceLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:drawablePadding="8dp"
+            android:gravity="center_vertical"
+            android:text="@string/account_appearance"
+            android:textAppearance="@style/TextAppearance.SportHub.TitleSmall"
+            android:textColor="@color/sh_text"
+            app:drawableStartCompat="@drawable/ic_dark_mode"
+            app:drawableTint="@color/sh_text_secondary"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/title" />
+
+        <FrameLayout
+            android:id="@+id/themeBox"
+            style="@style/Widget.SportHub.SegmentBox"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/appearanceLabel">
+
+            <!-- Thứ tự tab trùng thứ tự enum ThemeManager.Mode: Theo hệ thống, Sáng, Tối -->
+            <com.google.android.material.tabs.TabLayout
+                android:id="@+id/themeTabs"
+                style="@style/Widget.SportHub.SegmentTabs"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/segment_height">
+
+                <com.google.android.material.tabs.TabItem
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/theme_system" />
+
+                <com.google.android.material.tabs.TabItem
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/theme_light" />
+
+                <com.google.android.material.tabs.TabItem
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/theme_dark" />
+            </com.google.android.material.tabs.TabLayout>
+        </FrameLayout>
+
+        <Button
+            android:id="@+id/debugOpenOwner"
+            style="@style/Widget.SportHub.Button.Outlined"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:text="@string/debug_open_owner"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/themeBox" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.core.widget.NestedScrollView>
