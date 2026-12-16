@@ -1,5 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
+    // Đọc app/google-services.json để app biết kết nối tới project Firebase nào
+    alias(libs.plugins.google.services)
 }
 
 android {
@@ -59,6 +61,10 @@ dependencies {
     implementation(libs.lifecycle.viewmodel)
     implementation(libs.lifecycle.livedata)
     implementation(libs.splashscreen)
+    // Firebase BoM giữ các thư viện Firebase luôn cùng một bộ phiên bản tương thích
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.auth)
+    implementation(libs.firebase.firestore)
     coreLibraryDesugaring(libs.desugar.jdk.libs)
     testImplementation(libs.junit)
 }
