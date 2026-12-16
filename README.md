@@ -65,7 +65,7 @@ Luật hiện có:
 - `users`: mỗi người chỉ tạo/sửa hồ sơ của mình.
 - `courts`: mọi người đã đăng nhập xem được sân; chỉ tài khoản **chủ sân** tạo được sân của chính mình, chỉ chủ của sân sửa được sân đó và không đổi được chủ. Không ai xóa hẳn sân: "Xóa sân" trong app chỉ đặt `active = false` để giữ lịch sử đặt sân.
 - `bookings`: chỉ người đặt và chủ sân đọc được lượt đặt. Người chơi chỉ đặt được cho chính mình, ở sân đang mở, đúng chủ sân, trạng thái ban đầu `BOOKED`, và phải giữ ô cùng lúc. Chỉ người đặt đổi được trạng thái, và chỉ từ `BOOKED` sang `CANCELLED` hoặc `CHECKED_IN`; không sửa được giá, giờ hay sân. Không ai xóa lượt đặt.
-- `slots`: mỗi ô 30 phút của một sân trong một ngày là một tài liệu có id `{courtId}_{ngày}_{phút}`. Chỉ tạo được ô trỏ tới lượt đặt của chính mình, đúng sân, đúng ngày, nằm trong khung giờ của lượt đó; không sửa được ô; chỉ người đặt xóa được ô (khi hủy).
+- `slots`: mỗi ô 30 phút của một sân trong một ngày là một tài liệu có id `{courtId}_{ngày}_{phút}`. Chỉ tạo được ô trỏ tới lượt đặt của chính mình, đúng sân, đúng ngày, nằm trong khung giờ của lượt đó, và lượt đặt phải giữ đủ mọi ô từ đầu đến cuối (không bỏ được ô giữa). Không sửa được ô. Chỉ người đặt xóa được ô, và chỉ khi lượt đặt được hủy trong cùng lần ghi.
 
 > Giai đoạn 3 thêm luật cho `bookings` và `slots`. Nếu lưới giờ báo "Không tải được lịch giờ" hoặc Lịch của tôi báo lỗi quyền truy cập thì là chưa đăng lại luật.
 

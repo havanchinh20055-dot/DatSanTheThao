@@ -64,7 +64,7 @@ public class SlotPlannerTest {
         p.load(D, 1020, 1200, set(), NOW);
         p.toggle(1050);
         p.toggle(1080);
-        assertTrue(p.load(D, 1020, 1200, set(1080), NOW));
+        assertEquals(SlotPlanner.Drop.TAKEN, p.load(D, 1020, 1200, set(1080), NOW));
         assertEquals(-1, p.start());
         assertEquals(-1, p.end());
         assertEquals(State.TAKEN, p.state(1080));
@@ -75,7 +75,7 @@ public class SlotPlannerTest {
         p.load(D, 1020, 1200, set(), NOW);
         p.toggle(1050);
         p.toggle(1080);
-        assertFalse(p.load(D, 1020, 1200, set(1170), NOW));
+        assertEquals(SlotPlanner.Drop.NONE, p.load(D, 1020, 1200, set(1170), NOW));
         assertEquals(1050, p.start());
     }
 
@@ -84,7 +84,17 @@ public class SlotPlannerTest {
         p.load(D.plusDays(1), 1020, 1200, set(), NOW);
         p.toggle(1140);
         p.toggle(1170);
-        assertTrue(p.load(D.plusDays(1), 1020, 1140, set(), NOW));
+        assertEquals(SlotPlanner.Drop.UNAVAILABLE, p.load(D.plusDays(1), 1020, 1140, set(), NOW));
+        assertEquals(-1, p.start());
+    }
+
+    /** Ô đang chọn vừa tới giờ bắt đầu: bỏ chọn nhưng không phải "người khác vừa đặt". */
+    @Test
+    public void reloadReportsUnavailableWhenASelectedSlotStarts() {
+        p.load(D, 1020, 1200, set(), NOW);
+        p.toggle(1050);
+        p.toggle(1080);
+        assertEquals(SlotPlanner.Drop.UNAVAILABLE, p.load(D, 1020, 1200, set(), NOW.plusMinutes(21)));
         assertEquals(-1, p.start());
     }
 
@@ -92,7 +102,7 @@ public class SlotPlannerTest {
     public void changingDateClearsSelectionSilently() {
         p.load(D, 1020, 1200, set(), NOW);
         p.toggle(1050);
-        assertFalse(p.load(D.plusDays(1), 1020, 1200, set(), NOW));
+        assertEquals(SlotPlanner.Drop.NONE, p.load(D.plusDays(1), 1020, 1200, set(), NOW));
         assertEquals(-1, p.start());
     }
 

@@ -10,7 +10,6 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.SavedStateHandle;
 import androidx.lifecycle.ViewModelProvider;
-import androidx.navigation.NavBackStackEntry;
 import androidx.navigation.fragment.NavHostFragment;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -80,12 +79,22 @@ public class CourtDetailFragment extends Fragment {
                 viewModel.messageShown();
             }
         });
-        observeBooked();
     }
 
     @Override
     public void onResume() {
         super.onResume();
+        // Đọc rồi xóa kết quả màn xác nhận ở đây (không qua LiveData) để biết lần hiện lại này
+        // là sau khi đặt xong hay sau khi bấm quay lại mà không đặt.
+        SavedStateHandle handle = NavHostFragment.findNavController(this)
+                .getBackStackEntry(R.id.courtDetailFragment).getSavedStateHandle();
+        boolean booked = Boolean.TRUE.equals(handle.remove(KEY_BOOKED));
+        viewModel.returned(booked);
+        if (booked) {
+            Snackbar.make(binding.getRoot(), R.string.booked_done, Snackbar.LENGTH_LONG)
+                    .setAction(R.string.action_view_bookings, v -> openMyBookings())
+                    .show();
+        }
         viewModel.refreshNow();
     }
 
@@ -190,20 +199,6 @@ public class CourtDetailFragment extends Fragment {
         args.putInt(BookingConfirmFragment.ARG_START, s.start);
         args.putInt(BookingConfirmFragment.ARG_END, s.end);
         SafeNav.navigate(this, R.id.courtDetailFragment, R.id.toBookingConfirm, args);
-    }
-
-    /** Màn xác nhận đặt xong thì quay về đây với KEY_BOOKED = true. */
-    private void observeBooked() {
-        NavBackStackEntry entry = NavHostFragment.findNavController(this).getBackStackEntry(R.id.courtDetailFragment);
-        SavedStateHandle handle = entry.getSavedStateHandle();
-        handle.<Boolean>getLiveData(KEY_BOOKED, false).observe(getViewLifecycleOwner(), booked -> {
-            if (Boolean.TRUE.equals(booked)) {
-                handle.set(KEY_BOOKED, false);
-                Snackbar.make(binding.getRoot(), R.string.booked_done, Snackbar.LENGTH_LONG)
-                        .setAction(R.string.action_view_bookings, v -> openMyBookings())
-                        .show();
-            }
-        });
     }
 
     private void openMyBookings() {

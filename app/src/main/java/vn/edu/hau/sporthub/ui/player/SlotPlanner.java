@@ -21,6 +21,9 @@ public class SlotPlanner {
 
     public enum Pick { SELECTED, DESELECTED, NOT_CONTIGUOUS, UNAVAILABLE }
 
+    /** Lý do bỏ lựa chọn khi tính lại: không bỏ; có ô vừa bị người khác giữ; ô đã qua giờ hoặc ngoài giờ mở cửa. */
+    public enum Drop { NONE, TAKEN, UNAVAILABLE }
+
     private final TreeSet<Integer> selected = new TreeSet<>();
     private final Map<Integer, State> base = new HashMap<>();
     private final List<Integer> minutes = new ArrayList<>();
@@ -30,9 +33,9 @@ public class SlotPlanner {
      * Tính lại trạng thái các ô. Đổi ngày thì bỏ chọn (không cần báo). Cùng ngày mà có ô đang chọn
      * vừa bị giữ, đã qua giờ hoặc nằm ngoài giờ mở cửa mới thì bỏ chọn hết.
      *
-     * @return true nếu lựa chọn cũ bị bỏ vì ô không còn trống (để báo cho người dùng).
+     * @return lý do lựa chọn cũ bị bỏ (để báo đúng cho người dùng); NONE nếu giữ nguyên hoặc đổi ngày.
      */
-    public boolean load(LocalDate d, int open, int close, Set<Integer> taken, LocalDateTime now) {
+    public Drop load(LocalDate d, int open, int close, Set<Integer> taken, LocalDateTime now) {
         boolean sameDay = d.equals(date);
         date = d;
         minutes.clear();
@@ -51,15 +54,23 @@ public class SlotPlanner {
         }
         if (!sameDay) {
             selected.clear();
-            return false;
+            return Drop.NONE;
         }
+        Drop drop = Drop.NONE;
         for (int m : selected) {
-            if (base.get(m) != State.FREE) {
-                selected.clear();
-                return true;
+            State s = base.get(m);
+            if (s == State.TAKEN) {
+                drop = Drop.TAKEN;
+                break;
+            }
+            if (s != State.FREE) {
+                drop = Drop.UNAVAILABLE;
             }
         }
-        return false;
+        if (drop != Drop.NONE) {
+            selected.clear();
+        }
+        return drop;
     }
 
     public List<Integer> minutes() {

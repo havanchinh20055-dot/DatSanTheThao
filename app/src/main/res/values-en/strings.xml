@@ -161,6 +161,7 @@
     <string name="slot_min_hint">Pick at least 1 hour (2 adjacent slots)</string>
     <string name="slot_not_contiguous">You can only pick adjacent slots</string>
     <string name="slot_selection_lost">Someone just booked the time you picked</string>
+    <string name="slot_selection_unavailable">The time you picked is no longer available</string>
     <string name="slot_none_today">This court is closed for the rest of today</string>
     <string name="slot_error">Couldn\'t load the time slots</string>
     <string name="action_continue">Continue</string>

@@ -162,6 +162,7 @@
     <string name="slot_min_hint">Chọn ít nhất 1 tiếng (2 ô liền nhau)</string>
     <string name="slot_not_contiguous">Chỉ chọn được các ô liền nhau</string>
     <string name="slot_selection_lost">Khung giờ bạn chọn vừa có người đặt</string>
+    <string name="slot_selection_unavailable">Khung giờ bạn chọn không còn đặt được</string>
     <string name="slot_none_today">Hôm nay sân đã hết giờ mở cửa</string>
     <string name="slot_error">Không tải được lịch giờ</string>
     <string name="action_continue">Tiếp tục</string>

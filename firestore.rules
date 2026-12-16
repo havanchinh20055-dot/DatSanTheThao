@@ -87,6 +87,8 @@ service cloud.firestore {
     }
     // Ô 30 phút: "khóa" để không ai đặt trùng. Chỉ tạo khi chưa tồn tại (ghi đè = update, bị chặn),
     // id phải khớp nội dung, và trỏ tới lượt BOOKED của chính người tạo bao trùm ô này.
+    // Mỗi ô (trừ ô cuối) còn đòi ô kế tiếp cũng thuộc lượt này: cùng với việc lượt đặt đòi ô đầu,
+    // cả dải ô từ đầu đến cuối phải được giữ, không bỏ được ô giữa (luật không có vòng lặp).
     match /slots/{slotId} {
       allow read: if signedIn();
       allow create: if signedIn()
@@ -99,9 +101,15 @@ service cloud.firestore {
         && bookingAfter(request.resource.data.bookingId).courtId == request.resource.data.courtId
         && bookingAfter(request.resource.data.bookingId).date == request.resource.data.date
         && request.resource.data.minute >= bookingAfter(request.resource.data.bookingId).startMinute
-        && request.resource.data.minute < bookingAfter(request.resource.data.bookingId).endMinute;
+        && request.resource.data.minute < bookingAfter(request.resource.data.bookingId).endMinute
+        && (request.resource.data.minute + 30 == bookingAfter(request.resource.data.bookingId).endMinute
+            || getAfter(slotPath(request.resource.data.courtId, request.resource.data.date,
+                                 request.resource.data.minute + 30)).data.bookingId == request.resource.data.bookingId);
+      // Xóa: chỉ người đặt, và chỉ khi lượt đặt chuyển sang CANCELLED trong cùng lần ghi (hủy lượt).
+      // Không cho xóa ô mà lượt vẫn BOOKED, nếu không người khác sẽ đặt trùng được giờ đó.
       allow delete: if signedIn()
-        && get(/databases/$(database)/documents/bookings/$(resource.data.bookingId)).data.userId == request.auth.uid;
+        && get(/databases/$(database)/documents/bookings/$(resource.data.bookingId)).data.userId == request.auth.uid
+        && bookingAfter(resource.data.bookingId).status == 'CANCELLED';
       allow update: if false;
     }
   }

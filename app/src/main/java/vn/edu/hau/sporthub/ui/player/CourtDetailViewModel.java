@@ -62,12 +62,8 @@ public class CourtDetailViewModel extends ViewModel {
     @Nullable
     private Set<Integer> taken;
     private boolean slotsFailed;
-    /**
-     * Khoảng giờ vừa đưa sang màn xác nhận. Khi chính người này đặt thành công, các ô đó thành "đã đặt"
-     * và lựa chọn bị bỏ: đó không phải "người khác vừa đặt", nên không báo. Chọn lại ô hay đổi ngày thì xóa.
-     */
-    private int handedStart = -1;
-    private int handedEnd = -1;
+    /** Khoảng giờ vừa đưa sang màn xác nhận, để không báo nhầm "người khác vừa đặt" khi chính mình đặt xong. */
+    private final HandOff handOff = new HandOff();
 
     public LiveData<UiState<Court>> court() {
         return court;
@@ -145,7 +141,7 @@ public class CourtDetailViewModel extends ViewModel {
     }
 
     public void toggle(int minute) {
-        clearHandedOff();
+        handOff.clear();
         if (planner.toggle(minute) == SlotPlanner.Pick.NOT_CONTIGUOUS) {
             message.setValue(R.string.slot_not_contiguous);
         }
@@ -154,8 +150,12 @@ public class CourtDetailViewModel extends ViewModel {
 
     /** Người chơi bấm "Tiếp tục": nhớ khoảng giờ đã chuyển sang màn xác nhận (xem handedStart). */
     public void handOff() {
-        handedStart = planner.start();
-        handedEnd = planner.end();
+        handOff.remember(planner.start(), planner.end());
+    }
+
+    /** Màn chi tiết hiện lại; booked = vừa quay về từ màn xác nhận sau khi đặt thành công. */
+    public void returned(boolean booked) {
+        handOff.returned(booked);
     }
 
     public void messageShown() {
@@ -180,7 +180,7 @@ public class CourtDetailViewModel extends ViewModel {
 
     private void listenSlots() {
         stopSlots();
-        clearHandedOff();
+        handOff.clear();
         taken = null;
         slotsFailed = false;
         recompute();
@@ -208,12 +208,14 @@ public class CourtDetailViewModel extends ViewModel {
         }
         int oldStart = planner.start();
         int oldEnd = planner.end();
-        boolean lost = planner.load(selectedDay(), current.openMinute, current.closeMinute, taken,
+        SlotPlanner.Drop drop = planner.load(selectedDay(), current.openMinute, current.closeMinute, taken,
                 LocalDateTime.now());
-        if (lost) {
-            boolean mine = oldStart == handedStart && oldEnd == handedEnd;
-            clearHandedOff();
-            if (!mine) {
+        if (drop != SlotPlanner.Drop.NONE) {
+            boolean mine = handOff.isMine(oldStart, oldEnd);
+            handOff.clear();
+            if (drop == SlotPlanner.Drop.UNAVAILABLE) {
+                message.setValue(R.string.slot_selection_unavailable);
+            } else if (!mine) {
                 message.setValue(R.string.slot_selection_lost);
             }
         }
@@ -235,11 +237,6 @@ public class CourtDetailViewModel extends ViewModel {
             selection.setValue(new Selection(planner.start(), planner.end(),
                     BookingRules.totalPrice(current.pricePerHour, planner.selectedMinutes()), planner.canContinue()));
         }
-    }
-
-    private void clearHandedOff() {
-        handedStart = -1;
-        handedEnd = -1;
     }
 
     private void stop() {
