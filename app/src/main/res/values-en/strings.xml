@@ -81,4 +81,37 @@
     <string name="err_price_invalid">Price must be 1 to 10,000,000 VND</string>
     <string name="err_hours_invalid">Closing time must be at least 1 hour after opening</string>
     <string name="err_image_url_invalid">Image link must start with http:// or https://</string>
+
+    <!-- Court management -->
+    <string name="court_add">Add court</string>
+    <string name="court_add_title">Add court</string>
+    <string name="court_edit_title">Edit court</string>
+    <string name="court_name">Court name</string>
+    <string name="court_sport">Sport</string>
+    <string name="court_address">Address</string>
+    <string name="court_price">Price per hour</string>
+    <string name="court_hours">Opening hours</string>
+    <string name="court_open_at">Opens</string>
+    <string name="court_close_at">Closes</string>
+    <string name="court_image_url">Image link (optional)</string>
+    <string name="court_image_help">Leave empty to use the sport illustration.</string>
+    <string name="court_save">Save court</string>
+    <string name="court_delete">Delete court</string>
+    <string name="court_delete_confirm">Delete this court? Players will no longer see or book it. Past bookings are kept.</string>
+    <string name="court_saved">Court saved</string>
+    <string name="court_deleted">Court deleted</string>
+    <string name="court_price_per_hour">%1$s/hour</string>
+    <string name="my_courts_empty_title">No courts yet</string>
+    <string name="my_courts_empty_body">Add your first court so players can book it.</string>
+    <string name="list_error_title">Couldn\'t load data</string>
+    <string name="seed_courts">Create sample data (debug build)</string>
+    <string name="seed_courts_none">All 8 sample courts already exist</string>
+    <string name="court_gone_title">This court is no longer available</string>
+    <string name="court_gone_body">The owner has removed this court.</string>
+    <string name="action_back">Back</string>
+    <string name="action_delete">Delete</string>
+    <plurals name="seed_courts_created">
+        <item quantity="one">Created %d sample court</item>
+        <item quantity="other">Created %d sample courts</item>
+    </plurals>
 </resources>

@@ -81,4 +81,38 @@
     <string name="err_price_invalid">Giá từ 1đ đến 10.000.000đ</string>
     <string name="err_hours_invalid">Giờ đóng cửa phải sau giờ mở cửa ít nhất 1 tiếng</string>
     <string name="err_image_url_invalid">Đường dẫn ảnh phải bắt đầu bằng http:// hoặc https://</string>
+
+    <!-- Quản lý sân -->
+    <string name="court_add">Thêm sân</string>
+    <string name="court_add_title">Thêm sân</string>
+    <string name="court_edit_title">Sửa sân</string>
+    <string name="court_name">Tên sân</string>
+    <string name="court_sport">Môn</string>
+    <string name="court_address">Địa chỉ</string>
+    <string name="court_price">Giá mỗi giờ</string>
+    <string name="court_hours">Giờ mở cửa</string>
+    <string name="court_open_at">Mở cửa</string>
+    <string name="court_close_at">Đóng cửa</string>
+    <string name="court_image_url">Đường dẫn ảnh (không bắt buộc)</string>
+    <string name="court_image_help">Để trống thì dùng bìa minh họa theo môn.</string>
+    <string name="court_save">Lưu sân</string>
+    <string name="court_delete">Xóa sân</string>
+    <string name="court_delete_confirm">Xóa sân này? Người chơi sẽ không thấy và không đặt được sân nữa. Các lượt đặt cũ vẫn được giữ.</string>
+    <string name="court_saved">Đã lưu sân</string>
+    <string name="court_deleted">Đã xóa sân</string>
+    <string name="court_price_per_hour">%1$s/giờ</string>
+    <string name="my_courts_empty_title">Chưa có sân nào</string>
+    <string name="my_courts_empty_body">Thêm sân đầu tiên để người chơi đặt được.</string>
+    <string name="list_error_title">Không tải được dữ liệu</string>
+    <string name="seed_courts">Tạo dữ liệu mẫu (bản debug)</string>
+    <string name="seed_courts_none">Đã có đủ 8 sân mẫu</string>
+    <string name="court_gone_title">Sân không còn nhận đặt</string>
+    <string name="court_gone_body">Chủ sân đã xóa sân này.</string>
+    <string name="action_back">Quay lại</string>
+    <string name="action_delete">Xóa</string>
+    <plurals name="seed_courts_created">
+        <item quantity="other">Đã tạo %d sân mẫu</item>
+    </plurals>
+    <string name="court_hours_range" translatable="false">%1$s – %2$s</string>
+    <string name="court_meta" translatable="false">%1$s · %2$s</string>
 </resources>

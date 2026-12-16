@@ -54,6 +54,13 @@ public class CourtRepository {
         });
     }
 
+    /** Đọc một sân một lần (form sửa sân); không tồn tại thì trả null. */
+    public void get(String courtId, ResultCallback<Court> cb) {
+        courts.document(courtId).get()
+                .addOnSuccessListener(doc -> cb.onSuccess(doc.exists() ? doc.toObject(Court.class) : null))
+                .addOnFailureListener(cb::onError);
+    }
+
     /** Tạo sân mới, trả id. Id được tạo trước (document()) nên không cần chờ máy chủ. */
     public void create(Court court, ResultCallback<String> cb) {
         DocumentReference ref = courts.document();

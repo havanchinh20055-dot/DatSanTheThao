@@ -7,12 +7,22 @@
 
     <fragment
         android:id="@+id/myCourtsFragment"
-        android:name="vn.edu.hau.sporthub.ui.common.ComingSoonFragment"
+        android:name="vn.edu.hau.sporthub.ui.owner.MyCourtsFragment"
         android:label="@string/nav_my_courts">
+        <action
+            android:id="@+id/toCourtEdit"
+            app:destination="@id/courtEditFragment" />
+    </fragment>
+
+    <!-- Thêm/sửa sân; courtId rỗng = thêm mới. Không phải tab nên thanh tab dưới được ẩn. -->
+    <fragment
+        android:id="@+id/courtEditFragment"
+        android:name="vn.edu.hau.sporthub.ui.owner.CourtEditFragment"
+        android:label="@string/court_edit_title">
         <argument
-            android:name="title"
-            android:defaultValue="@string/nav_my_courts"
-            app:argType="reference" />
+            android:name="courtId"
+            android:defaultValue=""
+            app:argType="string" />
     </fragment>
 
     <fragment
