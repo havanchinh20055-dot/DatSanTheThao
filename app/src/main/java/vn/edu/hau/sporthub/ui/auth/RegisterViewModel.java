@@ -11,6 +11,7 @@ import vn.edu.hau.sporthub.R;
 import vn.edu.hau.sporthub.data.model.Role;
 import vn.edu.hau.sporthub.data.model.User;
 import vn.edu.hau.sporthub.data.repository.AuthRepository;
+import vn.edu.hau.sporthub.data.repository.NetworkTimeoutException;
 import vn.edu.hau.sporthub.data.repository.ResultCallback;
 import vn.edu.hau.sporthub.data.repository.UserRepository;
 import vn.edu.hau.sporthub.ui.common.UiState;
@@ -76,9 +77,17 @@ public class RegisterViewModel extends ViewModel {
         User user = new User(name.trim(), TextNormalizer.normalizeEmail(auth.currentEmail()),
                 TextNormalizer.normalizePhone(phone), role);
         state.setValue(UiState.loading());
-        users.create(uid, user, ResultCallback.of(
-                v -> state.setValue(UiState.success(role)),
-                e -> state.setValue(UiState.error(AuthErrors.messageFor(e)))));
+        // Đọc trước: lần bấm trước có thể đã ghi xong (lệnh ghi lúc mất mạng được gửi khi có mạng lại).
+        // Ghi đè lên hồ sơ đã có sẽ bị luật bảo mật chặn, nên khi đã có hồ sơ thì vào app luôn.
+        users.get(uid, ResultCallback.of(existing -> {
+            if (existing != null && existing.roleEnum() != null) {
+                state.setValue(UiState.success(existing.roleEnum()));
+                return;
+            }
+            users.create(uid, user, ResultCallback.of(
+                    v -> state.setValue(UiState.success(role)),
+                    e -> state.setValue(UiState.error(AuthErrors.messageFor(e)))));
+        }, e -> state.setValue(UiState.error(AuthErrors.messageFor(e)))));
     }
 
     public void consumed() {
@@ -88,6 +97,12 @@ public class RegisterViewModel extends ViewModel {
     /** Ghi hồ sơ lỗi: xóa tài khoản vừa tạo rồi báo lỗi gốc (xóa lỗi thì lần sau vào "Hoàn tất hồ sơ"). */
     private void rollBack(Exception createError) {
         int message = AuthErrors.messageFor(createError);
+        if (createError instanceof NetworkTimeoutException) {
+            // Mất mạng: lệnh ghi hồ sơ vẫn chờ trong hàng đợi và sẽ được gửi khi có mạng,
+            // nên giữ tài khoản (xóa lúc này cũng sẽ lỗi vì không có mạng).
+            state.setValue(UiState.error(message));
+            return;
+        }
         auth.deleteCurrentUser(ResultCallback.of(
                 v -> state.setValue(UiState.error(message)),
                 e -> state.setValue(UiState.error(message))));

@@ -8,6 +8,7 @@ import com.google.firebase.firestore.FirebaseFirestoreException.Code;
 import org.junit.Test;
 
 import vn.edu.hau.sporthub.R;
+import vn.edu.hau.sporthub.data.repository.NetworkTimeoutException;
 
 public class AuthErrorsTest {
     @Test
@@ -28,5 +29,10 @@ public class AuthErrorsTest {
     public void firestoreUnavailableMapsToNoConnection() {
         assertEquals(R.string.err_no_network, AuthErrors.messageForFirestoreCode(Code.UNAVAILABLE));
         assertEquals(R.string.err_generic, AuthErrors.messageForFirestoreCode(Code.PERMISSION_DENIED));
+    }
+
+    @Test
+    public void writeTimeoutMapsToNoConnection() {
+        assertEquals(R.string.err_no_network, AuthErrors.messageFor(new NetworkTimeoutException()));
     }
 }

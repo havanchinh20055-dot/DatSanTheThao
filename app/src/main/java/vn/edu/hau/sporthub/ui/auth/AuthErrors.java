@@ -8,6 +8,7 @@ import com.google.firebase.auth.FirebaseAuthException;
 import com.google.firebase.firestore.FirebaseFirestoreException;
 
 import vn.edu.hau.sporthub.R;
+import vn.edu.hau.sporthub.data.repository.NetworkTimeoutException;
 
 /** Đổi lỗi của Firebase sang câu thông báo người dùng hiểu được (id chuỗi, có bản vi và en). */
 public final class AuthErrors {
@@ -16,7 +17,7 @@ public final class AuthErrors {
 
     @StringRes
     public static int messageFor(@Nullable Exception e) {
-        if (e instanceof FirebaseNetworkException) {
+        if (e instanceof FirebaseNetworkException || e instanceof NetworkTimeoutException) {
             return R.string.err_no_network;
         }
         if (e instanceof FirebaseFirestoreException) {
