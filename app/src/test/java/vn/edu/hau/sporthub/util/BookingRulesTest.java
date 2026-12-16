@@ -11,6 +11,8 @@ import java.util.Arrays;
 
 import org.junit.Test;
 
+import vn.edu.hau.sporthub.data.model.Booking;
+
 public class BookingRulesTest {
     @Test
     public void slotIsPastOnceItStarts() {
@@ -75,5 +77,21 @@ public class BookingRulesTest {
     @Test
     public void endAtMidnightMeansNextDay() {
         assertEquals(D.plusDays(1).atStartOfDay(), BookingRules.at(D, 1440));
+    }
+
+    @Test
+    public void checkInWindowOpensFifteenMinutesEarlyUntilEnd() {
+        Booking b = booking(D, 1050, 1110, "BOOKED"); // 17:30–18:30
+        assertTrue(BookingRules.canCheckIn(b, D.atTime(17, 15)));
+        assertFalse(BookingRules.canCheckIn(b, D.atTime(17, 14)));
+        assertTrue(BookingRules.canCheckIn(b, D.atTime(18, 29)));
+        assertFalse(BookingRules.canCheckIn(b, D.atTime(18, 30)));
+        assertEquals(D.atTime(17, 15), BookingRules.checkInOpensAt(b));
+    }
+
+    @Test
+    public void checkInNeedsBookedStatusAndThatDay() {
+        assertFalse(BookingRules.canCheckIn(booking(D, 1050, 1110, "CHECKED_IN"), D.atTime(17, 15)));
+        assertFalse(BookingRules.canCheckIn(booking(D.minusDays(1), 1050, 1110, "BOOKED"), D.atTime(17, 15)));
     }
 }
