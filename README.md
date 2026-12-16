@@ -3,7 +3,7 @@
 Ứng dụng Android đặt sân thể thao (bóng đá mini, cầu lông, pickleball, tennis) và check-in bằng mã QR tại sân, cập nhật theo thời gian thực. Dùng Google Firebase (Authentication, Cloud Firestore) và ML Kit.
 Đồ án môn *Lập trình cho thiết bị di động*, Trường Đại học Kiến trúc Hà Nội, nhóm 8.
 
-> **Đang làm lại theo kế hoạch mới: xong giai đoạn 2/6 (tài khoản, sân).** Đã có đăng ký theo vai trò, đăng nhập, quên mật khẩu, tab Tài khoản; chủ sân thêm/sửa/xóa sân; người chơi xem danh sách sân (tìm theo tên không cần dấu, lọc theo môn) và chi tiết sân. Đặt sân, check-in QR, thống kê vẫn hiển thị "Đang xây dựng". README đầy đủ (ảnh màn hình) sẽ có ở giai đoạn 6.
+> **Đang làm lại theo kế hoạch mới: xong giai đoạn 3/6 (tài khoản, sân, đặt sân realtime).** Đã có đăng ký theo vai trò, đăng nhập, quên mật khẩu, tab Tài khoản; chủ sân thêm/sửa/xóa sân; người chơi xem danh sách sân (tìm theo tên không cần dấu, lọc theo môn), chọn ngày và khung giờ trên lưới ô 30 phút cập nhật tức thì, đặt sân, xem và hủy lượt ở **Lịch của tôi**. Check-in QR, lịch đặt của chủ sân và thống kê vẫn hiển thị "Đang xây dựng". README đầy đủ (ảnh màn hình) sẽ có ở giai đoạn 6.
 
 ## Tài liệu
 
@@ -46,6 +46,13 @@ Bản debug có nút tạo 8 sân mẫu ở Hà Nội (2 sân mỗi môn) cho ch
 
 Bấm lại lần nữa không tạo trùng: app chỉ thêm những sân mẫu còn thiếu (so theo tên). Nút này không có trong bản release.
 
+Sau khi đã có sân, bản debug còn có nút tạo **lịch sử đặt sân** cho người chơi (dùng cho tab Đã qua, và cho thống kê ở các giai đoạn sau):
+
+1. Đăng nhập `player@sporthub.test` → tab **Tài khoản** → **Tạo lịch sử đặt mẫu**.
+2. App tạo 26 lượt đặt trong 13 ngày trước hôm nay (2 lượt mỗi ngày, rải đều các sân): phần lớn **Đã check-in**, một số **Không đến** và **Đã hủy**.
+
+Các lượt mẫu đi qua đúng transaction giữ ô như đặt thật và có id cố định, nên bấm lại không tạo trùng.
+
 ## Thiết lập Firebase
 
 App dùng project Firebase `sporthub-97e05` (file `app/google-services.json` đã có trong repo). Khi sửa luật bảo mật trong [firestore.rules](firestore.rules), phải đăng lại lên Firebase thì mới có hiệu lực:
@@ -53,16 +60,27 @@ App dùng project Firebase `sporthub-97e05` (file `app/google-services.json` đ�
 1. [Firebase Console](https://console.firebase.google.com) → project **sporthub-97e05** → **Firestore Database** → tab **Rules**.
 2. Xóa nội dung cũ, dán toàn bộ nội dung `firestore.rules`, bấm **Publish**.
 
-Luật hiện có: mỗi người chỉ tạo/sửa hồ sơ của mình (`users`); mọi người đã đăng nhập xem được sân, chỉ tài khoản **chủ sân** tạo được sân của chính mình, chỉ chủ của sân sửa được sân đó và không đổi được chủ (`courts`). Không ai xóa hẳn sân: "Xóa sân" trong app chỉ đặt `active = false` để giữ lịch sử đặt sân.
+Luật hiện có:
 
-> Giai đoạn 2 thêm luật cho `courts`. Nếu Trang chủ báo lỗi quyền truy cập thì là chưa đăng lại luật.
+- `users`: mỗi người chỉ tạo/sửa hồ sơ của mình.
+- `courts`: mọi người đã đăng nhập xem được sân; chỉ tài khoản **chủ sân** tạo được sân của chính mình, chỉ chủ của sân sửa được sân đó và không đổi được chủ. Không ai xóa hẳn sân: "Xóa sân" trong app chỉ đặt `active = false` để giữ lịch sử đặt sân.
+- `bookings`: chỉ người đặt và chủ sân đọc được lượt đặt. Người chơi chỉ đặt được cho chính mình, ở sân đang mở, đúng chủ sân, trạng thái ban đầu `BOOKED`, và phải giữ ô cùng lúc. Chỉ người đặt đổi được trạng thái, và chỉ từ `BOOKED` sang `CANCELLED` hoặc `CHECKED_IN`; không sửa được giá, giờ hay sân. Không ai xóa lượt đặt.
+- `slots`: mỗi ô 30 phút của một sân trong một ngày là một tài liệu có id `{courtId}_{ngày}_{phút}`. Chỉ tạo được ô trỏ tới lượt đặt của chính mình, đúng sân, đúng ngày, nằm trong khung giờ của lượt đó; không sửa được ô; chỉ người đặt xóa được ô (khi hủy).
+
+> Giai đoạn 3 thêm luật cho `bookings` và `slots`. Nếu lưới giờ báo "Không tải được lịch giờ" hoặc Lịch của tôi báo lỗi quyền truy cập thì là chưa đăng lại luật.
+
+### Chống đặt trùng giờ
+
+Đặt sân chạy trong một **transaction** của Firestore: đọc sân (còn mở, đúng giờ mở cửa), đọc các ô 30 phút cần giữ, thấy ô nào đã có thì dừng và báo "Khung giờ vừa có người đặt"; nếu trống thì ghi lượt đặt và tất cả các ô cùng lúc. Hai người bấm xác nhận cùng một ô cùng lúc thì Firestore chỉ cho một transaction thành công, transaction kia chạy lại, thấy ô đã có và báo lỗi. Vì id ô là duy nhất theo sân, ngày và phút, luật bảo mật cũng không cho tạo ô đã có. Hủy lượt đặt thì xóa các ô trong cùng transaction nên ô trống lại ngay trên máy người khác.
+
+Id lượt đặt được tạo trên máy trước khi gửi và dùng lại khi bấm xác nhận lần nữa (ví dụ sau khi mất mạng), nên bấm lại không sinh lượt thứ hai.
 
 ## Công nghệ
 
 - Java 17, giao diện XML + View Binding, Material 3 (sáng/tối), minSdk 24, targetSdk 36.
 - Kiến trúc MVVM: Activity/Fragment → ViewModel (LiveData) → Repository → Firebase.
 - Điều hướng bằng Navigation Component + BottomNavigationView.
-- Danh sách sân cập nhật theo thời gian thực (Firestore snapshot listener); ảnh sân tải bằng Glide, không có ảnh thì dùng bìa minh họa theo môn.
+- Danh sách sân, lưới giờ và Lịch của tôi cập nhật theo thời gian thực (Firestore snapshot listener); đặt và hủy sân bằng transaction. Ảnh sân tải bằng Glide, không có ảnh thì dùng bìa minh họa theo môn.
 - Tiếng Việt (mặc định) và tiếng Anh.
 
 ## Bản cũ
