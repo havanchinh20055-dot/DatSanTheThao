@@ -9,12 +9,12 @@ import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 import vn.edu.hau.datsan.R;
 import vn.edu.hau.datsan.ui.common.AccountFragment;
-import vn.edu.hau.datsan.ui.common.PlaceholderFragment;
 import vn.edu.hau.datsan.ui.common.TabSwitcher;
 
 /** Màn chính của chủ sân: Tổng quan · Lịch đặt · Sân của tôi · Thống kê · Tài khoản. */
 public class OwnerMainActivity extends AppCompatActivity {
     private TabSwitcher tabs;
+    private BottomNavigationView nav;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -22,7 +22,7 @@ public class OwnerMainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_owner_main);
         tabs = new TabSwitcher(getSupportFragmentManager(), R.id.container);
-        BottomNavigationView nav = findViewById(R.id.bottomNav);
+        nav = findViewById(R.id.bottomNav);
         nav.setOnItemSelectedListener(item -> {
             showTab(item.getItemId());
             return true;
@@ -32,15 +32,20 @@ public class OwnerMainActivity extends AppCompatActivity {
         }
     }
 
+    /** Chuyển tab như khi người dùng bấm thanh dưới (dùng cho "Xem lịch", ảnh đại diện). */
+    public void selectTab(int itemId) {
+        nav.setSelectedItemId(itemId);
+    }
+
     void showTab(int itemId) {
         if (itemId == R.id.nav_dashboard) {
-            tabs.show("dashboard", () -> PlaceholderFragment.of(getString(R.string.nav_dashboard)));
+            tabs.show("dashboard", DashboardFragment::new);
         } else if (itemId == R.id.nav_schedule) {
             tabs.show("schedule", ScheduleFragment::new);
         } else if (itemId == R.id.nav_courts) {
             tabs.show("courts", MyCourtsFragment::new);
         } else if (itemId == R.id.nav_stats) {
-            tabs.show("stats", () -> PlaceholderFragment.of(getString(R.string.nav_stats)));
+            tabs.show("stats", StatsFragment::new);
         } else if (itemId == R.id.nav_account) {
             tabs.show("account", AccountFragment::new);
         }

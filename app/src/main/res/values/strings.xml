@@ -367,4 +367,35 @@
     <string name="bd_action_failed">Không thực hiện được, lượt đặt vừa thay đổi. Hãy xem lại.</string>
     <string name="bd_hint_too_early">Check-in mở từ %1$s</string>
     <string name="bd_hint_ended">Đã qua giờ chơi</string>
+    <!-- Tổng quan (chủ sân) -->
+    <string name="dash_greet_morning">Chào buổi sáng, %1$s 👋</string>
+    <string name="dash_greet_noon">Chào buổi trưa, %1$s 👋</string>
+    <string name="dash_greet_afternoon">Chào buổi chiều, %1$s 👋</string>
+    <string name="dash_greet_evening">Chào buổi tối, %1$s 👋</string>
+    <string name="dash_revenue_today">Doanh thu hôm nay</string>
+    <string name="dash_bookings">Lượt đặt</string>
+    <string name="dash_checked_in">Đã check-in</string>
+    <string name="dash_upcoming">Sắp diễn ra</string>
+    <string name="dash_see_schedule">Xem lịch</string>
+    <string name="dash_no_upcoming">Hôm nay không còn lượt nào sắp diễn ra.</string>
+    <string name="dash_hours">%1$d giờ</string>
+    <string name="dash_revenue_desc">Doanh thu hôm nay %1$s, %2$s %3$s</string>
+    <string name="dash_count_desc">%1$d lượt đặt hôm nay</string>
+    <string name="dash_arrived_desc">Đã check-in %1$d trên %2$d lượt đã tới giờ</string>
+    <!-- Thống kê -->
+    <string name="stats_title">Thống kê doanh thu</string>
+    <string name="stats_week">7 ngày</string>
+    <string name="stats_month">Tháng</string>
+    <string name="stats_year">Năm</string>
+    <string name="stats_ranking">Sân đắt khách</string>
+    <string name="stats_no_revenue">Chưa có doanh thu trong kỳ này.</string>
+    <string name="stats_occupancy">Tỉ lệ lấp đầy</string>
+    <string name="stats_absence">Vắng mặt</string>
+    <string name="stats_note">Doanh thu chỉ tính lượt đã check-in, theo ngày chơi. Lấp đầy tính trên khung 06:00–23:00 của các sân đang có.</string>
+    <string name="stats_total_desc">%1$s: %2$s, %3$s %4$s</string>
+    <string name="stats_rank_desc">Hạng %1$d: %2$s, %3$s</string>
+    <string name="stats_occupancy_desc">Tỉ lệ lấp đầy %1$s</string>
+    <string name="stats_absence_desc">Tỉ lệ vắng mặt %1$s</string>
+    <string name="stats_chart_desc">Biểu đồ doanh thu %1$s, cao nhất %2$s: %3$s. Chạm vào cột để xem số tiền.</string>
+    <string name="stats_chart_empty_desc">Biểu đồ doanh thu %1$s, chưa có doanh thu.</string>
 </resources>
