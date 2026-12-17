@@ -150,7 +150,3 @@ Id lượt đặt được tạo trên máy trước khi gửi và dùng lại k
 - Check-in: CameraX (`Preview` + `ImageAnalysis`) đưa khung hình cho **ML Kit Barcode Scanning** (chỉ đọc mã QR, mô hình nằm sẵn trong app nên chạy cả khi mất mạng); ảnh mã QR của sân sinh bằng **ZXing**, chia sẻ qua `FileProvider`. Hiệu ứng check-in thành công dùng AnimatedVectorDrawable.
 - Thống kê: biểu đồ cột tự vẽ (`RevenueBarChartView`, Canvas), không dùng thư viện biểu đồ. Nhắc giờ: **WorkManager** `OneTimeWorkRequest` + `NotificationCompat`.
 - Tiếng Việt (mặc định) và tiếng Anh, đổi trong app bằng `AppCompatDelegate.setApplicationLocales`.
-
-## Bản cũ
-
-Bản đầu tiên của nhóm ("Đặt Sân", chạy offline bằng SQLite) được giữ ở tag [`ban-offline-sqlite`](https://github.com/havanchinh20055-dot/DatSanTheThao/tree/ban-offline-sqlite).

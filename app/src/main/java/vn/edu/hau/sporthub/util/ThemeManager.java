@@ -47,7 +47,7 @@ public final class ThemeManager {
         }
     }
 
-    /** Đọc giá trị đã lưu; giá trị rỗng hoặc lạ (ví dụ do bản cũ để lại) thì coi là Theo hệ thống. */
+    /** Đọc giá trị đã lưu; giá trị rỗng hoặc không hợp lệ thì coi là Theo hệ thống. */
     @NonNull
     public static Mode fromKey(@Nullable String key) {
         if (key == null) return Mode.SYSTEM;

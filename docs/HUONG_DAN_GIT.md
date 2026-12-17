@@ -12,7 +12,7 @@ Repo: https://github.com/havanchinh20055-dot/DatSanTheThao
 4. **Test phải qua và app phải chạy được** trước khi mở PR.
 5. **Commit nhỏ, lời nhắn rõ ràng.** Mỗi commit làm một việc, đọc lời nhắn là biết commit đó làm gì.
 
-Nhánh `dev` là nhánh dựng bản đầu, nhóm không dùng nữa. Mọi nhánh mới đều tạo từ `main`.
+Mọi nhánh mới đều tạo từ `main`.
 
 ## Chuẩn bị (làm một lần)
 

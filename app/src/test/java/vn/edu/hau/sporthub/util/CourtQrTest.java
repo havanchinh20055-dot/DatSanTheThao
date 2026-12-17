@@ -22,7 +22,7 @@ public class CourtQrTest {
         assertNull(CourtQr.parse(null));
         assertNull(CourtQr.parse(""));
         assertNull(CourtQr.parse("SPORTHUB:COURT:"));
-        assertNull(CourtQr.parse("DATSAN|COURT|1|x"));
+        assertNull(CourtQr.parse("OTHERAPP|COURT|1|x"));
         assertNull(CourtQr.parse("https://example.com"));
         assertNull(CourtQr.parse("SPORTHUB:COURT:a b"));
         assertNull(CourtQr.parse("SPORTHUB:COURT:a/b"));

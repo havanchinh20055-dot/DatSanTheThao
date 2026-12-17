@@ -25,7 +25,7 @@ import vn.edu.hau.sporthub.R;
 import vn.edu.hau.sporthub.util.ChartScale;
 
 /**
- * Biểu đồ cột vẽ bằng Canvas (lấy lại từ app cũ). Cột cao nhất tô màu nhấn của theme, cột khác màu dịu;
+ * Biểu đồ cột vẽ bằng Canvas. Cột cao nhất tô màu nhấn của theme, cột khác màu dịu;
  * nhãn trục của cột "hôm nay" in đậm; cột mọc lên trong 600ms khi đổi dữ liệu; chạm (hoặc kéo ngang) lên cột
  * để xem giá trị, định dạng bằng hàm truyền vào (tiền rút gọn cho doanh thu, số thường cho lượt đặt).
  */

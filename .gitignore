@@ -17,5 +17,5 @@ keystore.properties
 hs_err_pid*.log
 replay_pid*.log
 
-# Bản thiết kế chỉ giữ trên máy, không đưa lên Git
-/docs/superpowers/specs/2026-12-16-sporthub-design.md
+# Tài liệu thiết kế và kế hoạch làm việc chỉ giữ trên máy, không đưa lên Git
+/docs/superpowers/
