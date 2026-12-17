@@ -55,4 +55,12 @@ public class ReminderPlanTest {
         assertTrue(p.schedule.isEmpty());
         assertTrue(p.cancel.isEmpty());
     }
+
+    @Test
+    public void reminderBelongsOnlyToItsUser() {
+        assertTrue(ReminderPlan.belongsTo("u1", "u1"));
+        assertFalse(ReminderPlan.belongsTo("u2", "u1")); // người khác đăng nhập trên cùng máy
+        assertFalse(ReminderPlan.belongsTo(null, "u1"));  // đã đăng xuất
+        assertFalse(ReminderPlan.belongsTo("u1", null));  // lịch nhắc không ghi chủ
+    }
 }

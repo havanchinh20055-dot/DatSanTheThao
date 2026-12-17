@@ -25,6 +25,7 @@ public final class Reminders {
     static final String TAG = "reminder";
     static final String KEY_BOOKING_ID = "bookingId";
     static final String KEY_COURT_NAME = "courtName";
+    static final String KEY_USER_ID = "userId";
     static final String KEY_START = "startMinute";
     static final String KEY_END = "endMinute";
 
@@ -53,6 +54,7 @@ public final class Reminders {
         Data data = new Data.Builder()
                 .putString(KEY_BOOKING_ID, b.id)
                 .putString(KEY_COURT_NAME, b.courtName)
+                .putString(KEY_USER_ID, b.userId)
                 .putInt(KEY_START, b.startMinute)
                 .putInt(KEY_END, b.endMinute)
                 .build();

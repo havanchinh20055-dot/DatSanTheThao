@@ -10,7 +10,6 @@ import vn.edu.hau.sporthub.R;
 import vn.edu.hau.sporthub.data.model.User;
 import vn.edu.hau.sporthub.data.repository.AuthRepository;
 import vn.edu.hau.sporthub.data.repository.ResultCallback;
-import vn.edu.hau.sporthub.notify.Reminders;
 import vn.edu.hau.sporthub.ui.auth.AuthErrors;
 import vn.edu.hau.sporthub.ui.common.UiState;
 import vn.edu.hau.sporthub.util.ServiceLocator;
@@ -111,7 +110,6 @@ public class AccountViewModel extends ViewModel {
     }
 
     public void signOut() {
-        Reminders.cancelAll(); // người dùng sau trên máy này không nhận nhắc của người trước
-        auth.signOut();
+        auth.signOut(); // AuthRepository.signOut cũng hủy mọi lịch nhắc
     }
 }

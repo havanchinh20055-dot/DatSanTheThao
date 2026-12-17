@@ -16,8 +16,10 @@ import androidx.work.Worker;
 import androidx.work.WorkerParameters;
 
 import com.google.android.gms.tasks.Tasks;
+import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.FirebaseFirestoreException;
 
 import java.util.concurrent.TimeUnit;
 
@@ -53,7 +55,9 @@ public class ReminderWorker extends Worker {
     public Result doWork() {
         Context ctx = getApplicationContext();
         String bookingId = getInputData().getString(Reminders.KEY_BOOKING_ID);
-        if (bookingId == null || !canNotify(ctx) || !stillBooked(bookingId)) {
+        String owner = getInputData().getString(Reminders.KEY_USER_ID);
+        if (bookingId == null || !ReminderPlan.belongsTo(FirebaseAuth.getInstance().getUid(), owner)
+                || !canNotify(ctx) || !stillBooked(bookingId)) {
             return Result.success();
         }
         String courtName = getInputData().getString(Reminders.KEY_COURT_NAME);
@@ -96,13 +100,22 @@ public class ReminderWorker extends Worker {
         return NotificationManagerCompat.from(ctx).areNotificationsEnabled();
     }
 
-    /** false chỉ khi đọc được và lượt không còn BOOKED; lỗi hoặc hết giờ chờ thì coi như vẫn đặt. */
+    /**
+     * false khi đọc được mà lượt không còn BOOKED, hoặc luật không cho đọc (lượt không phải của người đang
+     * đăng nhập). Lỗi mạng hoặc hết giờ chờ thì coi như vẫn đặt: thà nhắc thừa còn hơn lỡ giờ.
+     */
     private static boolean stillBooked(String bookingId) {
         try {
             DocumentSnapshot doc = Tasks.await(FirebaseFirestore.getInstance()
                     .collection("bookings").document(bookingId).get(), READ_TIMEOUT_S, TimeUnit.SECONDS);
             return !doc.exists() || BookingStatus.BOOKED.name().equals(doc.getString("status"));
         } catch (Exception e) {
+            for (Throwable t = e; t != null; t = t.getCause()) {
+                if (t instanceof FirebaseFirestoreException && ((FirebaseFirestoreException) t).getCode()
+                        == FirebaseFirestoreException.Code.PERMISSION_DENIED) {
+                    return false;
+                }
+            }
             return true;
         }
     }

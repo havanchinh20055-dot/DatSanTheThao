@@ -30,6 +30,14 @@ public final class ReminderPlan {
         return BookingRules.at(b.localDate(), b.startMinute).minusMinutes(REMIND_BEFORE_MINUTES);
     }
 
+    /**
+     * Lịch nhắc chỉ được hiện cho đúng người đã đặt: đã đăng xuất hoặc người khác đăng nhập trên cùng máy thì
+     * bỏ qua, để không lộ lịch của người trước.
+     */
+    public static boolean belongsTo(String currentUid, String reminderUid) {
+        return currentUid != null && currentUid.equals(reminderUid);
+    }
+
     public static ReminderPlan plan(List<Booking> mine, LocalDateTime now) {
         LocalDate yesterday = now.toLocalDate().minusDays(1);
         List<Booking> schedule = new ArrayList<>();

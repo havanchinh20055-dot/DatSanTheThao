@@ -6,6 +6,8 @@ import com.google.firebase.auth.EmailAuthProvider;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 
+import vn.edu.hau.sporthub.notify.Reminders;
+
 /**
  * Bọc Firebase Authentication. Mỗi hàm làm đúng một việc.
  * Listener của Task Firebase mặc định chạy trên main thread, nên callback có thể cập nhật
@@ -83,6 +85,7 @@ public class AuthRepository {
     }
 
     public void signOut() {
+        Reminders.cancelAll(); // mọi đường đăng xuất: người dùng sau trên máy này không nhận nhắc của người trước
         auth.signOut();
     }
 }
