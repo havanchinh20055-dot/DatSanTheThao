@@ -28,6 +28,25 @@ gradlew.bat testDebugUnitTest      :: chạy unit test
 gradlew.bat lintDebug              :: kiểm tra chuỗi viết cứng, chuỗi thiếu bản tiếng Anh
 ```
 
+### Build APK release (đã ký)
+
+Keystore và mật khẩu **không** có trong repo (đã gitignore). Muốn tự build bản release đã ký:
+
+1. Tạo keystore ở thư mục gốc dự án (JDK có sẵn `keytool`):
+   ```bat
+   keytool -genkeypair -v -keystore sporthub-release.jks -alias sporthub -keyalg RSA -keysize 2048 -validity 10000
+   ```
+2. Tạo file `keystore.properties` cạnh đó:
+   ```properties
+   storeFile=sporthub-release.jks
+   storePassword=<mật khẩu keystore>
+   keyAlias=sporthub
+   keyPassword=<mật khẩu khóa>
+   ```
+3. `gradlew.bat assembleRelease` → APK ở `app\build\outputs\apk\release\app-release.apk`. Không có `keystore.properties` thì Gradle vẫn chạy nhưng ra `app-release-unsigned.apk` (chưa cài được).
+
+Bản release khác chữ ký với bản debug, nên phải **gỡ bản debug** trên máy trước khi cài bản release (và ngược lại).
+
 ## Tài khoản demo
 
 | Vai trò | Email | Mật khẩu |
