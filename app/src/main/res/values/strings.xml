@@ -249,4 +249,18 @@
 
     <!-- Giai đoạn 5 -->
     <string name="err_password_same">Mật khẩu mới phải khác mật khẩu hiện tại</string>
+
+    <!-- Giai đoạn 5: thống kê -->
+    <string name="stats_title">Thống kê</string>
+    <string name="stats_period">7 ngày gần nhất</string>
+    <string name="stats_revenue">Doanh thu</string>
+    <string name="stats_bookings">Lượt đặt</string>
+    <string name="stats_checkin_rate">Tỉ lệ check-in</string>
+    <plurals name="stats_rate_detail">
+        <item quantity="other">%1$d/%2$d lượt đã kết thúc</item>
+    </plurals>
+    <string name="stats_empty">Chưa có lượt đặt nào trong 7 ngày qua</string>
+    <string name="stats_revenue_hint">Chỉ tính lượt đã check-in (trả tiền tại sân)</string>
+    <string name="stats_percent">%1$d%%</string>
+    <string name="stats_rate_none" translatable="false">—</string>
 </resources>

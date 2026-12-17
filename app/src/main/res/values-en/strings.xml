@@ -246,4 +246,18 @@
 
     <!-- Giai đoạn 5 -->
     <string name="err_password_same">The new password must be different from the current one</string>
+
+    <!-- Giai đoạn 5: thống kê -->
+    <string name="stats_title">Statistics</string>
+    <string name="stats_period">Last 7 days</string>
+    <string name="stats_revenue">Revenue</string>
+    <string name="stats_bookings">Bookings</string>
+    <string name="stats_checkin_rate">Check-in rate</string>
+    <plurals name="stats_rate_detail">
+        <item quantity="one">%1$d of %2$d finished booking</item>
+        <item quantity="other">%1$d of %2$d finished bookings</item>
+    </plurals>
+    <string name="stats_empty">No bookings in the last 7 days</string>
+    <string name="stats_revenue_hint">Only checked-in bookings count (paid at the court)</string>
+    <string name="stats_percent">%1$d%%</string>
 </resources>

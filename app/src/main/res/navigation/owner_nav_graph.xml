@@ -45,13 +45,8 @@
 
     <fragment
         android:id="@+id/statsFragment"
-        android:name="vn.edu.hau.sporthub.ui.common.ComingSoonFragment"
-        android:label="@string/nav_stats">
-        <argument
-            android:name="title"
-            android:defaultValue="@string/nav_stats"
-            app:argType="reference" />
-    </fragment>
+        android:name="vn.edu.hau.sporthub.ui.owner.StatsFragment"
+        android:label="@string/nav_stats" />
 
     <fragment
         android:id="@+id/ownerAccountFragment"

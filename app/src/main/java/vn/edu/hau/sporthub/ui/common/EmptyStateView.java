@@ -29,10 +29,14 @@ public class EmptyStateView extends LinearLayout {
         binding = ViewEmptyStateBinding.inflate(LayoutInflater.from(context), this);
     }
 
+    /** messageRes = 0 thì ẩn dòng mô tả. */
     public void set(@DrawableRes int iconRes, @StringRes int titleRes, @StringRes int messageRes) {
         binding.emptyIcon.setImageResource(iconRes);
         binding.emptyTitle.setText(titleRes);
-        binding.emptyMessage.setText(messageRes);
+        binding.emptyMessage.setVisibility(messageRes == 0 ? GONE : VISIBLE);
+        if (messageRes != 0) {
+            binding.emptyMessage.setText(messageRes);
+        }
     }
 
     /** labelRes = 0 thì ẩn nút. */
