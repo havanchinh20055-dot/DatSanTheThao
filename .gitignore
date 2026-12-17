@@ -16,3 +16,6 @@ keystore.properties
 # File log khi JVM bị sập (thiếu RAM)
 hs_err_pid*.log
 replay_pid*.log
+
+# Bản thiết kế chỉ giữ trên máy, không đưa lên Git
+/docs/superpowers/specs/2026-12-16-sporthub-design.md

@@ -29,7 +29,6 @@ Cài đặt: mở file APK vừa tải, cho phép "Cài ứng dụng không rõ 
 ## Tài liệu
 
 - [Kế hoạch thực hiện đồ án](docs/SportHub_KeHoach.md): đề tài, chức năng, CSDL, thuật toán, các giai đoạn.
-- [Bản thiết kế](docs/superpowers/specs/2026-12-16-sporthub-design.md): những gì kế hoạch chưa nói rõ và các quyết định cách làm.
 - [Hướng dẫn làm việc với Git](docs/HUONG_DAN_GIT.md): mỗi việc một nhánh, vào `main` qua Pull Request.
 - Phân công gợi ý: mục 11 của kế hoạch.
 
