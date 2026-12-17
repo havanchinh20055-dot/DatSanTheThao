@@ -10,9 +10,9 @@ import android.os.Build;
 import android.os.LocaleList;
 
 import androidx.annotation.NonNull;
-import androidx.appcompat.app.AppCompatDelegate;
 import androidx.core.app.NotificationChannelCompat;
 import androidx.core.app.NotificationCompat;
+import androidx.core.app.LocaleManagerCompat;
 import androidx.core.app.NotificationManagerCompat;
 import androidx.core.content.ContextCompat;
 import androidx.core.os.LocaleListCompat;
@@ -50,7 +50,9 @@ public class ReminderWorker extends Worker {
      * nên tự tạo Context theo ngôn ngữ đã chọn (nếu biết) để thông báo đúng ngôn ngữ.
      */
     static Context localized(Context ctx) {
-        LocaleListCompat chosen = AppCompatDelegate.getApplicationLocales();
+        // LocaleManagerCompat đọc ngôn ngữ AppCompat đã lưu (autoStoreLocales), dùng được cả khi app chưa mở
+        // Activity nào (WorkManager khởi động tiến trình chỉ để chạy lời nhắc).
+        LocaleListCompat chosen = LocaleManagerCompat.getApplicationLocales(ctx);
         if (Build.VERSION.SDK_INT >= 33 || chosen.isEmpty() || chosen.get(0) == null) {
             return ctx;
         }

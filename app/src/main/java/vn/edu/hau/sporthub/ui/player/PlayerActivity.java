@@ -35,7 +35,8 @@ public class PlayerActivity extends AppCompatActivity {
         NavigationUI.setupWithNavController(binding.bottomNav, navController);
         BottomNavVisibility.bind(navController, binding.bottomNav);
 
-        if (Reminders.shouldSync()) {
+        // Mở app mới (hoặc lần đồng bộ trước chưa thành công, kể cả sau khi hệ thống tắt app rồi khôi phục).
+        if (savedInstanceState == null || Reminders.needsSync()) {
             syncReminders();
         }
     }

@@ -105,4 +105,13 @@ public class CheckInResolverTest {
         assertEquals(Kind.NONE,
                 CheckInResolver.resolve("c1", true, Collections.singletonList(tomorrow), NOW).kind);
     }
+
+    @Test
+    public void tonightsBookingBeatsTomorrowsMidnightBooking() {
+        Booking tonight = at("c1", D, 1380, 1440, "BOOKED");          // 23:00–24:00
+        Booking midnight = at("c1", D.plusDays(1), 0, 60, "BOOKED");  // 00:00–01:00 ngày mai
+        Result r = CheckInResolver.resolve("c1", true, Arrays.asList(midnight, tonight), D.atTime(23, 50));
+        assertEquals(Kind.SUCCESS, r.kind);
+        assertSame(tonight, r.booking);
+    }
 }

@@ -74,17 +74,14 @@ public final class Reminders {
         }
     }
 
-    /** true lần đầu trong mỗi tiến trình (và lại true sau khi đăng xuất); PlayerActivity dùng để đồng bộ một lần. */
-    public static boolean shouldSync() {
-        if (synced) {
-            return false;
-        }
-        synced = true;
-        return true;
+    /** Chưa đồng bộ thành công trong tiến trình này (hoặc vừa đăng xuất): lần đồng bộ trước lỗi thì vẫn true. */
+    public static boolean needsSync() {
+        return !synced;
     }
 
     /** Mở app: hẹn lại lượt sắp tới, hủy nhắc của lượt đã hủy / đã check-in / đã qua giờ nhắc. */
     public static void sync(List<Booking> mine) {
+        synced = true; // chỉ đánh dấu khi đã có danh sách lượt đặt (đọc thành công)
         ReminderPlan plan = ReminderPlan.plan(mine, LocalDateTime.now());
         for (Booking b : plan.schedule) {
             schedule(b);

@@ -90,7 +90,12 @@ public final class CheckInResolver {
         return !now.isBefore(BookingRules.checkInOpensAt(b)) && !BookingRules.hasEnded(b, now);
     }
 
+    /** So theo ngày + giờ bắt đầu (không chỉ phút): lượt 23:00 hôm nay sớm hơn lượt 00:00 ngày mai. */
     private static Booking earliest(Booking current, Booking b) {
-        return current == null || b.startMinute < current.startMinute ? b : current;
+        return current == null || startOf(b).isBefore(startOf(current)) ? b : current;
+    }
+
+    private static LocalDateTime startOf(Booking b) {
+        return BookingRules.at(b.localDate(), b.startMinute);
     }
 }
