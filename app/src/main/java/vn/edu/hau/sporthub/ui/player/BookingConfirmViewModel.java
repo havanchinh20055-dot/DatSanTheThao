@@ -5,6 +5,8 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
+import com.google.firebase.firestore.ListenerRegistration;
+
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
@@ -29,6 +31,8 @@ public class BookingConfirmViewModel extends ViewModel {
     private final MutableLiveData<UiState<Court>> court = new MutableLiveData<>();
     /** null = chưa bấm; LOADING đang đặt; SUCCESS đã đặt; ERROR kèm thông báo. Màn hình gọi consumed() sau khi xử lý. */
     private final MutableLiveData<UiState<Boolean>> result = new MutableLiveData<>();
+    private final MutableLiveData<Integer> blocked = new MutableLiveData<>();
+    private ListenerRegistration registration;
 
     private final BookingRepository bookings = ServiceLocator.bookings();
     private final PendingId pendingId = new PendingId();
@@ -39,6 +43,24 @@ public class BookingConfirmViewModel extends ViewModel {
 
     public LiveData<UiState<Court>> court() {
         return court;
+    }
+
+    /**
+     * Lỗi khiến khoảng giờ này không đặt được nữa (id chuỗi), null nếu không có. Giữ cho tới khi người dùng bấm
+     * OK, nên xoay màn hình vẫn còn hộp thoại.
+     */
+    public LiveData<Integer> blocked() {
+        return blocked;
+    }
+
+    public void blockedShown() {
+        blocked.setValue(null);
+    }
+
+    /** Ô vừa bị đặt, sân ngừng nhận đặt, hoặc giờ đã qua: phải quay lại lưới giờ chọn khác. */
+    static boolean isBlocking(int messageRes) {
+        return messageRes == R.string.err_slot_taken || messageRes == R.string.err_court_unavailable
+                || messageRes == R.string.err_slot_past;
     }
 
     public LiveData<UiState<Boolean>> result() {
@@ -73,11 +95,25 @@ public class BookingConfirmViewModel extends ViewModel {
         load();
     }
 
+    /** Nghe sân realtime: chủ sân đổi giá hay ngừng sân trong lúc đang xác nhận thì màn hình cập nhật ngay. */
     private void load() {
+        stop();
         court.setValue(UiState.loading());
-        ServiceLocator.courts().get(courtId, ResultCallback.of(
+        registration = ServiceLocator.courts().listen(courtId, ResultCallback.of(
                 c -> court.setValue(UiState.success(c != null && c.active ? c : null)),
                 e -> court.setValue(UiState.error(AuthErrors.messageFor(e)))));
+    }
+
+    private void stop() {
+        if (registration != null) {
+            registration.remove();
+            registration = null;
+        }
+    }
+
+    @Override
+    protected void onCleared() {
+        stop();
     }
 
     public void confirm() {
@@ -91,7 +127,7 @@ public class BookingConfirmViewModel extends ViewModel {
             return;
         }
         if (!BookingRules.isBookable(date, startMinute, endMinute, c.openMinute, c.closeMinute, LocalDateTime.now())) {
-            result.setValue(UiState.error(R.string.err_slot_past));
+            blocked.setValue(R.string.err_slot_past);
             return;
         }
         String uid = ServiceLocator.auth().currentUid();
@@ -130,7 +166,13 @@ public class BookingConfirmViewModel extends ViewModel {
     }
 
     private void onError(Exception e) {
-        result.setValue(UiState.error(AuthErrors.messageFor(e)));
+        int msg = AuthErrors.messageFor(e);
+        if (isBlocking(msg)) {
+            result.setValue(null);
+            blocked.setValue(msg);
+        } else {
+            result.setValue(UiState.error(msg));
+        }
     }
 
     public void consumed() {

@@ -35,7 +35,7 @@ public class PlayerActivity extends AppCompatActivity {
         NavigationUI.setupWithNavController(binding.bottomNav, navController);
         BottomNavVisibility.bind(navController, binding.bottomNav);
 
-        if (savedInstanceState == null) {
+        if (Reminders.shouldSync()) {
             syncReminders();
         }
     }

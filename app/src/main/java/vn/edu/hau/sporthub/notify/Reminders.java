@@ -30,6 +30,8 @@ public final class Reminders {
     static final String KEY_END = "endMinute";
 
     private static WorkManager work;
+    /** Đã đồng bộ trong tiến trình này chưa (kể cả khi Activity được khôi phục sau khi hệ thống tắt app). */
+    private static boolean synced;
 
     private Reminders() {
     }
@@ -72,6 +74,15 @@ public final class Reminders {
         }
     }
 
+    /** true lần đầu trong mỗi tiến trình (và lại true sau khi đăng xuất); PlayerActivity dùng để đồng bộ một lần. */
+    public static boolean shouldSync() {
+        if (synced) {
+            return false;
+        }
+        synced = true;
+        return true;
+    }
+
     /** Mở app: hẹn lại lượt sắp tới, hủy nhắc của lượt đã hủy / đã check-in / đã qua giờ nhắc. */
     public static void sync(List<Booking> mine) {
         ReminderPlan plan = ReminderPlan.plan(mine, LocalDateTime.now());
@@ -85,6 +96,7 @@ public final class Reminders {
 
     /** Đăng xuất: người dùng sau trên cùng máy không nhận nhắc của người trước. */
     public static void cancelAll() {
+        synced = false; // người đăng nhập sau cần đồng bộ lịch của chính họ
         if (work != null) {
             work.cancelAllWorkByTag(TAG);
         }

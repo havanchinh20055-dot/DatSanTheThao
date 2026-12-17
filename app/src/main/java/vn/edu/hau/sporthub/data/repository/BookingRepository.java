@@ -84,15 +84,17 @@ public class BookingRepository {
         List<Integer> minutes = BookingRules.slotMinutes(draft.startMinute, draft.endMinute);
         db.runTransaction((Transaction tx) -> {
             // Trong transaction, mọi lệnh đọc phải đứng trước mọi lệnh ghi.
+            // Đọc lượt đặt trước: lần thử lại sau khi mất mạng mà lượt đã ghi xong thì coi như thành công,
+            // kể cả khi sân vừa bị ngừng nhận đặt sau đó.
+            DocumentSnapshot existing = tx.get(bookingRef);
+            if (existing.exists()) {
+                return false; // đã ghi ở lần trước (mất mạng lúc chờ kết quả): coi như thành công
+            }
             DocumentSnapshot courtSnap = tx.get(courtRef);
             Court court = courtSnap.exists() ? courtSnap.toObject(Court.class) : null;
             if (court == null || !court.active
                     || draft.startMinute < court.openMinute || draft.endMinute > court.closeMinute) {
                 throw new CourtUnavailableException();
-            }
-            DocumentSnapshot existing = tx.get(bookingRef);
-            if (existing.exists()) {
-                return false; // đã ghi ở lần trước (mất mạng lúc chờ kết quả): coi như thành công
             }
             List<DocumentReference> slotRefs = new ArrayList<>();
             for (int m : minutes) {
@@ -129,6 +131,9 @@ public class BookingRepository {
         db.runTransaction((Transaction tx) -> {
             DocumentSnapshot snap = tx.get(bookingRef);
             Booking b = snap.exists() ? snap.toObject(Booking.class) : null;
+            if (b != null && BookingStatus.CANCELLED.name().equals(b.status)) {
+                return null; // đã hủy rồi (máy khác, hoặc lần bấm trước sau khi mất mạng): coi như thành công
+            }
             if (b == null || !BookingStatus.BOOKED.name().equals(b.status)) {
                 throw new BookingNotCancellableException();
             }
@@ -183,6 +188,17 @@ public class BookingRepository {
                 cb.onSuccess(snap.toObjects(Booking.class));
             }
         });
+    }
+
+    /**
+     * Lượt đặt của người chơi trong vài ngày cho trước, đọc một lần (màn quét check-in chỉ cần hôm nay và
+     * ngày mai, không cần cả lịch sử). Mất mạng thì Firestore trả bản trong bộ đệm.
+     */
+    public void getMineOn(String userId, List<String> dates, ResultCallback<List<Booking>> cb) {
+        TimeoutCallback<List<Booking>> once = TimeoutCallback.schedule(cb);
+        bookings.whereEqualTo("userId", userId).whereIn("date", dates).get()
+                .addOnSuccessListener(snap -> once.onSuccess(snap.toObjects(Booking.class)))
+                .addOnFailureListener(once::onError);
     }
 
     /**

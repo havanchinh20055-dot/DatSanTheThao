@@ -6,6 +6,7 @@ import android.view.View;
 import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.AlertDialog;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
@@ -37,6 +38,7 @@ public class BookingConfirmFragment extends Fragment {
 
     private FragmentBookingConfirmBinding binding;
     private BookingConfirmViewModel viewModel;
+    private AlertDialog blockedDialog;
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
@@ -57,6 +59,7 @@ public class BookingConfirmFragment extends Fragment {
         binding.confirmButton.setOnClickListener(v -> viewModel.confirm());
         viewModel.court().observe(getViewLifecycleOwner(), this::renderCourt);
         viewModel.result().observe(getViewLifecycleOwner(), this::renderResult);
+        viewModel.blocked().observe(getViewLifecycleOwner(), this::renderBlocked);
     }
 
     private void renderCourt(UiState<Court> state) {
@@ -119,16 +122,22 @@ public class BookingConfirmFragment extends Fragment {
             nav.navigateUp();
             return;
         }
-        if (state.messageRes == R.string.err_slot_taken || state.messageRes == R.string.err_court_unavailable) {
-            // Không thể đặt khoảng giờ này nữa: báo rõ rồi quay lại lưới giờ để chọn khác.
-            new MaterialAlertDialogBuilder(requireContext())
-                    .setMessage(state.messageRes)
-                    .setCancelable(false)
-                    .setPositiveButton(R.string.action_ok, (d, w) -> goBack())
-                    .show();
+        Snackbar.make(binding.getRoot(), state.messageRes, Snackbar.LENGTH_LONG).show();
+    }
+
+    /** Không thể đặt khoảng giờ này nữa: báo rõ rồi quay lại lưới giờ để chọn khác. */
+    private void renderBlocked(@Nullable Integer messageRes) {
+        if (messageRes == null || blockedDialog != null) {
             return;
         }
-        Snackbar.make(binding.getRoot(), state.messageRes, Snackbar.LENGTH_LONG).show();
+        blockedDialog = new MaterialAlertDialogBuilder(requireContext())
+                .setMessage(messageRes)
+                .setCancelable(false)
+                .setPositiveButton(R.string.action_ok, (d, w) -> {
+                    viewModel.blockedShown();
+                    goBack();
+                })
+                .show();
     }
 
     private void goBack() {
@@ -137,6 +146,11 @@ public class BookingConfirmFragment extends Fragment {
 
     @Override
     public void onDestroyView() {
+        // Xoay màn hình: đóng hộp thoại cũ; LiveData blocked vẫn còn nên view mới hiện lại hộp thoại.
+        if (blockedDialog != null) {
+            blockedDialog.dismiss();
+            blockedDialog = null;
+        }
         super.onDestroyView();
         binding = null;
     }

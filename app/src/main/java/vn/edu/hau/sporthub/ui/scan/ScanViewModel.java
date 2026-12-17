@@ -6,7 +6,9 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.Arrays;
 import java.util.List;
 
 import vn.edu.hau.sporthub.R;
@@ -14,6 +16,7 @@ import vn.edu.hau.sporthub.data.model.Booking;
 import vn.edu.hau.sporthub.data.repository.ResultCallback;
 import vn.edu.hau.sporthub.data.repository.TimeoutCallback;
 import vn.edu.hau.sporthub.ui.auth.AuthErrors;
+import vn.edu.hau.sporthub.util.DateText;
 import vn.edu.hau.sporthub.util.ServiceLocator;
 
 /**
@@ -57,6 +60,7 @@ public class ScanViewModel extends ViewModel {
     private final MutableLiveData<Outcome> outcome = new MutableLiveData<>();
     /** Đã hỏi quyền camera một lần trong phiên này (để biết khi nào phải mở Cài đặt). */
     private boolean permissionAsked;
+    private boolean permissionDenied;
 
     public LiveData<Outcome> outcome() {
         return outcome;
@@ -72,6 +76,17 @@ public class ScanViewModel extends ViewModel {
 
     public void markPermissionAsked() {
         permissionAsked = true;
+    }
+
+    /** Người dùng đã từ chối quyền camera ít nhất một lần (khác với "đã hỏi" khi hộp thoại còn đang mở). */
+    public boolean permissionDenied() {
+        return permissionDenied;
+    }
+
+    public void onPermissionResult(boolean granted) {
+        if (!granted) {
+            permissionDenied = true;
+        }
     }
 
     /**
@@ -100,7 +115,9 @@ public class ScanViewModel extends ViewModel {
 
             @Override
             public void mine(ResultCallback<List<Booking>> cb) {
-                ServiceLocator.bookings().getMine(uid, cb);
+                LocalDate today = LocalDate.now();
+                ServiceLocator.bookings().getMineOn(uid,
+                        Arrays.asList(DateText.iso(today), DateText.iso(today.plusDays(1))), cb);
             }
 
             @Override

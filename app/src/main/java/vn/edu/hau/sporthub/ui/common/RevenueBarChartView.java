@@ -18,6 +18,7 @@ import androidx.interpolator.view.animation.FastOutSlowInInterpolator;
 
 import com.google.android.material.color.MaterialColors;
 
+import java.util.Arrays;
 import java.util.function.LongFunction;
 
 import vn.edu.hau.sporthub.R;
@@ -81,6 +82,12 @@ public class RevenueBarChartView extends View {
      * trục in đậm (hôm nay); {@code tip}: cách viết giá trị khi chạm vào cột.
      */
     public void setData(long[] values, String[] labels, int highlightIndex, int strongIndex, LongFunction<String> tip) {
+        if (Arrays.equals(values, this.values) && Arrays.equals(labels, this.labels)
+                && highlightIndex == highlight && strongIndex == strong) {
+            this.tipFormat = tip; // dữ liệu không đổi (realtime báo lượt khác, onResume): không chạy lại hiệu ứng
+            invalidate();
+            return;
+        }
         this.values = values.clone();
         this.labels = labels.clone();
         this.highlight = highlightIndex;

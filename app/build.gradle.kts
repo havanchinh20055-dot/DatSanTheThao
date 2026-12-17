@@ -40,7 +40,8 @@ android {
     signingConfigs {
         if (keystoreFile.exists()) {
             create("release") {
-                storeFile = rootProject.file(keystoreProps.getProperty("storeFile"))
+                storeFile = rootProject.file(keystoreProps.getProperty("storeFile")
+                    ?: error("keystore.properties thiếu dòng storeFile (xem README, mục Build APK release)"))
                 storePassword = keystoreProps.getProperty("storePassword")
                 keyAlias = keystoreProps.getProperty("keyAlias")
                 keyPassword = keystoreProps.getProperty("keyPassword")
@@ -57,6 +58,13 @@ android {
                 enable = true
                 packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
             }
+        }
+    }
+
+    // App đổi ngôn ngữ ngay trong app, nên mọi bản dịch phải nằm sẵn trong gói (không tách theo ngôn ngữ khi đóng AAB).
+    bundle {
+        language {
+            enableSplit = false
         }
     }
 
