@@ -47,6 +47,18 @@ public final class AuthErrors {
         return R.string.err_generic;
     }
 
+    /** Như messageFor, nhưng sai mật khẩu khi xác thực lại (đổi mật khẩu) thì báo "Mật khẩu hiện tại không đúng". */
+    @StringRes
+    public static int messageForReauth(@Nullable Exception e) {
+        if (e instanceof FirebaseAuthException) {
+            String code = ((FirebaseAuthException) e).getErrorCode();
+            if ("ERROR_INVALID_CREDENTIAL".equals(code) || "ERROR_WRONG_PASSWORD".equals(code)) {
+                return R.string.err_current_password_wrong;
+            }
+        }
+        return messageFor(e);
+    }
+
     /** Firestore báo UNAVAILABLE khi không kết nối được máy chủ (thường là mất mạng). */
     @StringRes
     public static int messageForFirestoreCode(@Nullable FirebaseFirestoreException.Code code) {

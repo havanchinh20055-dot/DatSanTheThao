@@ -269,4 +269,19 @@
     <string name="reminder_channel_desc">Nhắc 30 phút trước giờ chơi</string>
     <string name="reminder_title">Sắp đến giờ chơi</string>
     <string name="reminder_body">%1$s · %2$s. Nhớ quét mã QR tại sân để check-in.</string>
+
+    <!-- Giai đoạn 5: tài khoản -->
+    <string name="account_edit_profile">Sửa thông tin</string>
+    <string name="account_change_password">Đổi mật khẩu</string>
+    <string name="account_language">Ngôn ngữ</string>
+    <string name="language_system">Theo hệ thống</string>
+    <string name="profile_saved">Đã lưu thông tin</string>
+    <string name="password_current">Mật khẩu hiện tại</string>
+    <string name="password_new">Mật khẩu mới</string>
+    <string name="password_confirm_new">Nhập lại mật khẩu mới</string>
+    <string name="password_changed">Đã đổi mật khẩu</string>
+    <string name="err_current_password_wrong">Mật khẩu hiện tại không đúng</string>
+    <string name="action_save">Lưu</string>
+    <string name="language_vi" translatable="false">Tiếng Việt</string>
+    <string name="language_en" translatable="false">English</string>
 </resources>

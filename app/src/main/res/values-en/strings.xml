@@ -266,4 +266,17 @@
     <string name="reminder_channel_desc">A reminder 30 minutes before your booking</string>
     <string name="reminder_title">Your game starts soon</string>
     <string name="reminder_body">%1$s · %2$s. Remember to scan the court\'s QR code to check in.</string>
+
+    <!-- Giai đoạn 5: tài khoản -->
+    <string name="account_edit_profile">Edit profile</string>
+    <string name="account_change_password">Change password</string>
+    <string name="account_language">Language</string>
+    <string name="language_system">System</string>
+    <string name="profile_saved">Profile saved</string>
+    <string name="password_current">Current password</string>
+    <string name="password_new">New password</string>
+    <string name="password_confirm_new">Confirm new password</string>
+    <string name="password_changed">Password changed</string>
+    <string name="err_current_password_wrong">The current password is incorrect</string>
+    <string name="action_save">Save</string>
 </resources>

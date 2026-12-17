@@ -7,8 +7,12 @@ import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AppCompatDelegate;
+import androidx.core.os.LocaleListCompat;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.NavDestination;
+import androidx.navigation.fragment.NavHostFragment;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.snackbar.Snackbar;
@@ -23,9 +27,10 @@ import vn.edu.hau.sporthub.data.model.User;
 import vn.edu.hau.sporthub.databinding.FragmentAccountBinding;
 import vn.edu.hau.sporthub.ui.common.HomeRouter;
 import vn.edu.hau.sporthub.ui.common.LoadingButton;
+import vn.edu.hau.sporthub.ui.common.SafeNav;
+import vn.edu.hau.sporthub.ui.common.UiState;
 import vn.edu.hau.sporthub.ui.owner.OwnerActivity;
 import vn.edu.hau.sporthub.ui.player.PlayerActivity;
-import vn.edu.hau.sporthub.ui.common.UiState;
 import vn.edu.hau.sporthub.util.ThemeManager;
 
 /** Tab Tài khoản dùng chung cho người chơi và chủ sân: hồ sơ, chọn giao diện, đăng xuất. */
@@ -33,6 +38,8 @@ public class AccountFragment extends Fragment {
 
     /** Chờ hiệu ứng trượt của tab chạy xong rồi mới đổi giao diện (Activity sẽ được tạo lại). */
     private static final long THEME_SWITCH_DELAY_MS = 220;
+    /** Thứ tự tab ngôn ngữ: Theo hệ thống (rỗng), Tiếng Việt, English. */
+    static final String[] LANGUAGE_TAGS = {"", "vi", "en"};
 
     private FragmentAccountBinding binding;
     private AccountViewModel viewModel;
@@ -48,6 +55,9 @@ public class AccountFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         setUpThemeTabs();
+        setUpLanguageTabs();
+        binding.editProfileRow.setOnClickListener(v -> openChild(R.id.toEditProfile));
+        binding.changePasswordRow.setOnClickListener(v -> openChild(R.id.toChangePassword));
         viewModel = new ViewModelProvider(this).get(AccountViewModel.class);
         binding.profileError.setAction(R.string.action_retry, v -> viewModel.load());
         viewModel.profile().observe(getViewLifecycleOwner(), this::renderProfile);
@@ -131,6 +141,66 @@ public class AccountFragment extends Fragment {
                     HomeRouter.openAuth(requireActivity());
                 })
                 .show();
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        int message = AccountMessage.take(this);
+        if (message != 0) {
+            Snackbar.make(binding.getRoot(), message, Snackbar.LENGTH_LONG).setAnchorView(R.id.bottomNav).show();
+            viewModel.refresh(); // thông tin vừa sửa
+        }
+    }
+
+    /** Màn Tài khoản có ở cả hai nav graph (người chơi, chủ sân) với id khác nhau, nên lấy id đích hiện tại. */
+    private void openChild(int actionId) {
+        NavDestination cur = NavHostFragment.findNavController(this).getCurrentDestination();
+        if (cur != null) {
+            SafeNav.navigate(this, cur.getId(), actionId, null);
+        }
+    }
+
+    /**
+     * Đổi ngôn ngữ trong app (spec mục 7): AppCompat lưu lựa chọn (Android 13+ do hệ thống lưu, máy cũ nhờ
+     * autoStoreLocales trong manifest) và tạo lại Activity với chuỗi của ngôn ngữ mới.
+     */
+    private void setUpLanguageTabs() {
+        TabLayout tabs = binding.languageTabs;
+        tabs.selectTab(tabs.getTabAt(languageIndex(AppCompatDelegate.getApplicationLocales())));
+        tabs.addOnTabSelectedListener(new TabLayout.OnTabSelectedListener() {
+            @Override
+            public void onTabSelected(TabLayout.Tab tab) {
+                int i = tab.getPosition();
+                tabs.postDelayed(() -> {
+                    if (isAdded() && i != languageIndex(AppCompatDelegate.getApplicationLocales())) {
+                        AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(LANGUAGE_TAGS[i]));
+                    }
+                }, THEME_SWITCH_DELAY_MS);
+            }
+
+            @Override
+            public void onTabUnselected(TabLayout.Tab tab) {
+            }
+
+            @Override
+            public void onTabReselected(TabLayout.Tab tab) {
+            }
+        });
+    }
+
+    /** Vị trí tab theo ngôn ngữ đang đặt: rỗng = theo hệ thống. */
+    static int languageIndex(LocaleListCompat locales) {
+        if (locales.isEmpty() || locales.get(0) == null) {
+            return 0;
+        }
+        String lang = locales.get(0).getLanguage();
+        for (int i = 1; i < LANGUAGE_TAGS.length; i++) {
+            if (LANGUAGE_TAGS[i].equals(lang)) {
+                return i;
+            }
+        }
+        return 0;
     }
 
     private void setUpThemeTabs() {

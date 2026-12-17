@@ -32,6 +32,22 @@ public class AccountViewModel extends ViewModel {
         return profile;
     }
 
+    /** Đọc lại hồ sơ (sau khi sửa thông tin) mà không hiện vòng xoay nếu đã có dữ liệu. */
+    public void refresh() {
+        UiState<User> cur = profile.getValue();
+        String uid = auth.currentUid();
+        if (cur == null || cur.status != UiState.Status.SUCCESS || uid == null) {
+            load();
+            return;
+        }
+        ServiceLocator.users().get(uid, ResultCallback.of(
+                user -> {
+                    if (user != null) {
+                        profile.setValue(UiState.success(user));
+                    }
+                }, e -> { }));
+    }
+
     public void load() {
         String uid = auth.currentUid();
         if (uid == null) {
