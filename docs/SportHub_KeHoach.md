@@ -16,35 +16,35 @@
 
 ## 3. Ràng buộc kỹ thuật (bắt buộc theo môn học)
 
-| Hạng mục | Yêu cầu |
-|---|---|
-| Ngôn ngữ | **Java** (không dùng Kotlin cho mã nguồn app) |
-| Giao diện | **XML Views**, KHÔNG dùng Jetpack Compose |
-| Mẫu project | Empty Views Activity |
-| SDK | minSdk 24, targetSdk 36, compileSdk 36 trở lên |
-| Build script | Kotlin DSL (`build.gradle.kts`) + version catalog `gradle/libs.versions.toml` |
-| Java version | `JavaVersion.VERSION_17` |
-| Truy cập View | **View Binding** (không dùng findViewById trong code mới) |
-| Theme | `Theme.Material3.DayNight.NoActionBar`, có **chế độ tối** (`values-night`) |
-| Tài nguyên | Mọi chuỗi trong `strings.xml` + bản dịch `values-en`; màu trong `colors.xml`; kích thước trong `dimens.xml`; không viết cứng chuỗi/màu trong layout |
-| Layout | ConstraintLayout là chính; danh sách dùng RecyclerView; điều hướng bằng Fragment + Navigation Component + BottomNavigationView |
-| Kiến trúc | **MVVM**: Activity/Fragment → ViewModel (LiveData) → Repository → Firebase |
-| Package | `vn.edu.hau.sporthub` |
-| Edge-to-edge | Giữ `EdgeToEdge.enable` và listener insets như mẫu của Android Studio |
+| Hạng mục      | Yêu cầu                                                                                                                                             |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Ngôn ngữ      | **Java** (không dùng Kotlin cho mã nguồn app)                                                                                                       |
+| Giao diện     | **XML Views**, KHÔNG dùng Jetpack Compose                                                                                                           |
+| Mẫu project   | Empty Views Activity                                                                                                                                |
+| SDK           | minSdk 24, targetSdk 36, compileSdk 36 trở lên                                                                                                      |
+| Build script  | Kotlin DSL (`build.gradle.kts`) + version catalog `gradle/libs.versions.toml`                                                                       |
+| Java version  | `JavaVersion.VERSION_17`                                                                                                                            |
+| Truy cập View | **View Binding** (không dùng findViewById trong code mới)                                                                                           |
+| Theme         | `Theme.Material3.DayNight.NoActionBar`, có **chế độ tối** (`values-night`)                                                                          |
+| Tài nguyên    | Mọi chuỗi trong `strings.xml` + bản dịch `values-en`; màu trong `colors.xml`; kích thước trong `dimens.xml`; không viết cứng chuỗi/màu trong layout |
+| Layout        | ConstraintLayout là chính; danh sách dùng RecyclerView; điều hướng bằng Fragment + Navigation Component + BottomNavigationView                      |
+| Kiến trúc     | **MVVM**: Activity/Fragment → ViewModel (LiveData) → Repository → Firebase                                                                          |
+| Package       | `vn.edu.hau.sporthub`                                                                                                                               |
+| Edge-to-edge  | Giữ `EdgeToEdge.enable` và listener insets như mẫu của Android Studio                                                                               |
 
 ## 4. Công nghệ sử dụng
 
-| Công nghệ | Dùng cho |
-|---|---|
-| **Firebase Authentication** (Email/Password) | Đăng ký, đăng nhập, quên mật khẩu |
-| **Cloud Firestore** | Cơ sở dữ liệu chính trên cloud; `addSnapshotListener` để cập nhật realtime; **transaction** để chống đặt trùng |
-| **Google ML Kit – Barcode Scanning** (`com.google.mlkit:barcode-scanning`) | Quét mã QR check-in |
-| **CameraX** (`camera-camera2`, `camera-lifecycle`, `camera-view`) | Hiển thị camera preview, đưa khung hình cho ML Kit |
-| **ZXing core** (`com.google.zxing:core`) | Sinh ảnh mã QR của sân (cho chủ sân in ra dán tại sân) |
-| **Glide** | Tải ảnh sân từ URL |
-| **Material Components 3** | Card, Chip, BottomNavigation, DatePicker, Snackbar… |
-| **WorkManager** hoặc AlarmManager + NotificationCompat | Thông báo nhắc giờ chơi (local notification, không cần server) |
-| MPAndroidChart (tuỳ chọn) | Biểu đồ thống kê cho chủ sân; nếu ngại thêm repo JitPack thì tự vẽ biểu đồ cột đơn giản |
+| Công nghệ                                                                  | Dùng cho                                                                                                       |
+| -------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| **Firebase Authentication** (Email/Password)                               | Đăng ký, đăng nhập, quên mật khẩu                                                                              |
+| **Cloud Firestore**                                                        | Cơ sở dữ liệu chính trên cloud; `addSnapshotListener` để cập nhật realtime; **transaction** để chống đặt trùng |
+| **Google ML Kit – Barcode Scanning** (`com.google.mlkit:barcode-scanning`) | Quét mã QR check-in                                                                                            |
+| **CameraX** (`camera-camera2`, `camera-lifecycle`, `camera-view`)          | Hiển thị camera preview, đưa khung hình cho ML Kit                                                             |
+| **ZXing core** (`com.google.zxing:core`)                                   | Sinh ảnh mã QR của sân (cho chủ sân in ra dán tại sân)                                                         |
+| **Glide**                                                                  | Tải ảnh sân từ URL                                                                                             |
+| **Material Components 3**                                                  | Card, Chip, BottomNavigation, DatePicker, Snackbar…                                                            |
+| **WorkManager** hoặc AlarmManager + NotificationCompat                     | Thông báo nhắc giờ chơi (local notification, không cần server)                                                 |
+| MPAndroidChart (tuỳ chọn)                                                  | Biểu đồ thống kê cho chủ sân; nếu ngại thêm repo JitPack thì tự vẽ biểu đồ cột đơn giản                        |
 
 Dùng **Firebase BoM** để quản lý phiên bản Firebase. Khai báo mọi thư viện trong `libs.versions.toml`.
 
@@ -77,46 +77,46 @@ Dùng **Firebase BoM** để quản lý phiên bản Firebase. Khai báo mọi t
 ### 6.1. Collections
 
 **`users/{uid}`**
-| Trường | Kiểu | Ghi chú |
-|---|---|---|
-| fullName | string | |
-| email | string | |
-| phone | string | |
-| role | string | `player` hoặc `owner` |
-| createdAt | timestamp | |
+| Trường    | Kiểu      | Ghi chú               |
+| --------- | --------- | --------------------- |
+| fullName  | string    |                       |
+| email     | string    |                       |
+| phone     | string    |                       |
+| role      | string    | `player` hoặc `owner` |
+| createdAt | timestamp |                       |
 
 **`courts/{courtId}`**
-| Trường | Kiểu | Ghi chú |
-|---|---|---|
-| name | string | |
-| sport | string | `football`, `badminton`, `pickleball`, `tennis`… |
-| address | string | |
-| pricePerHour | number | VNĐ |
-| openMinute | number | Phút trong ngày, ví dụ 360 = 06:00 |
-| closeMinute | number | Ví dụ 1320 = 22:00 |
-| imageUrl | string | |
-| ownerId | string | uid chủ sân |
-| active | boolean | |
+| Trường       | Kiểu    | Ghi chú                                          |
+| ------------ | ------- | ------------------------------------------------ |
+| name         | string  |                                                  |
+| sport        | string  | `football`, `badminton`, `pickleball`, `tennis`… |
+| address      | string  |                                                  |
+| pricePerHour | number  | VNĐ                                              |
+| openMinute   | number  | Phút trong ngày, ví dụ 360 = 06:00               |
+| closeMinute  | number  | Ví dụ 1320 = 22:00                               |
+| imageUrl     | string  |                                                  |
+| ownerId      | string  | uid chủ sân                                      |
+| active       | boolean |                                                  |
 
 **`bookings/{bookingId}`**
-| Trường | Kiểu | Ghi chú |
-|---|---|---|
-| courtId, courtName | string | Lưu kèm tên để hiển thị nhanh |
-| ownerId | string | Để chủ sân truy vấn |
-| userId, userName | string | |
-| date | string | `yyyy-MM-dd` |
-| startMinute, endMinute | number | Khoảng [start, end), bội số của 30 |
-| totalPrice | number | |
-| status | string | `BOOKED`, `CHECKED_IN`, `CANCELLED` |
-| createdAt | timestamp | |
-| checkedInAt | timestamp | null nếu chưa check-in |
+| Trường                 | Kiểu      | Ghi chú                             |
+| ---------------------- | --------- | ----------------------------------- |
+| courtId, courtName     | string    | Lưu kèm tên để hiển thị nhanh       |
+| ownerId                | string    | Để chủ sân truy vấn                 |
+| userId, userName       | string    |                                     |
+| date                   | string    | `yyyy-MM-dd`                        |
+| startMinute, endMinute | number    | Khoảng [start, end), bội số của 30  |
+| totalPrice             | number    |                                     |
+| status                 | string    | `BOOKED`, `CHECKED_IN`, `CANCELLED` |
+| createdAt              | timestamp |                                     |
+| checkedInAt            | timestamp | null nếu chưa check-in              |
 
 **`slots/{courtId}_{date}_{startMinute}`** – "khoá" từng ô 30 phút để chống đặt trùng
-| Trường | Kiểu | Ghi chú |
-|---|---|---|
-| courtId, date | string | |
-| minute | number | |
-| bookingId | string | |
+| Trường        | Kiểu   | Ghi chú |
+| ------------- | ------ | ------- |
+| courtId, date | string |         |
+| minute        | number |         |
+| bookingId     | string |         |
 
 Khi hủy lượt đặt thì xoá các document slot tương ứng (trong cùng transaction hoặc batch).
 
@@ -158,32 +158,32 @@ Client Android không chạy được query bên trong transaction, nên dùng m
 
 ## 8. Kế hoạch theo giai đoạn
 
-| Giai đoạn | Nội dung | Kết quả cần đạt |
-|---|---|---|
-| **0. Khởi tạo** (tuần 1) | Tạo project theo mục 3; tạo Firebase project, bật Authentication (Email/Password), tạo Firestore; thêm `google-services.json`; khung MVVM, theme, màu, font, Navigation + BottomNavigation; tạo repo Git | App chạy được, có thanh điều hướng, chuyển sáng/tối đúng màu |
-| **1. Tài khoản** (tuần 1–2) | Splash, đăng ký, đăng nhập, quên mật khẩu, lưu `users`, điều hướng theo role | Đăng nhập 2 vai trò vào 2 giao diện khác nhau |
-| **2. Sân** (tuần 2) | Seed data; trang chủ danh sách sân, tìm kiếm, lọc theo môn; chi tiết sân; chủ sân thêm/sửa/xoá sân | Xem được danh sách sân đẹp, lọc/tìm hoạt động |
-| **3. Đặt sân realtime** (tuần 3) | Lưới khung giờ realtime, chọn giờ, xác nhận, transaction slot lock, Lịch của tôi, hủy đặt | 2 máy ảo: máy A đặt → máy B thấy ô đỏ ngay; không đặt trùng được |
-| **4. Check-in QR** (tuần 4) | Sinh QR cho sân (ZXing); màn quét CameraX + ML Kit; chọn ảnh từ thư viện; logic 7.3; chủ sân thấy check-in realtime | Quét QR → trạng thái đổi trên máy chủ sân ngay |
-| **5. Hoàn thiện** (tuần 5) | Thống kê chủ sân; thông báo nhắc giờ; cài đặt ngôn ngữ/giao diện; `values-en`, `values-night`; trạng thái rỗng/loading/lỗi; Security Rules; unit test | Đủ chức năng mục 5 |
-| **6. Đóng gói & báo cáo** (tuần 6) | Build APK release có ký; link tải + mã QR link tải; chụp màn hình; viết báo cáo; làm slide; quay video demo | Đủ sản phẩm đầu ra mục 10 |
+| Giai đoạn                          | Nội dung                                                                                                                                                                                                 | Kết quả cần đạt                                                  |
+| ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| **0. Khởi tạo** (tuần 1)           | Tạo project theo mục 3; tạo Firebase project, bật Authentication (Email/Password), tạo Firestore; thêm `google-services.json`; khung MVVM, theme, màu, font, Navigation + BottomNavigation; tạo repo Git | App chạy được, có thanh điều hướng, chuyển sáng/tối đúng màu     |
+| **1. Tài khoản** (tuần 1–2)        | Splash, đăng ký, đăng nhập, quên mật khẩu, lưu `users`, điều hướng theo role                                                                                                                             | Đăng nhập 2 vai trò vào 2 giao diện khác nhau                    |
+| **2. Sân** (tuần 2)                | Seed data; trang chủ danh sách sân, tìm kiếm, lọc theo môn; chi tiết sân; chủ sân thêm/sửa/xoá sân                                                                                                       | Xem được danh sách sân đẹp, lọc/tìm hoạt động                    |
+| **3. Đặt sân realtime** (tuần 3)   | Lưới khung giờ realtime, chọn giờ, xác nhận, transaction slot lock, Lịch của tôi, hủy đặt                                                                                                                | 2 máy ảo: máy A đặt → máy B thấy ô đỏ ngay; không đặt trùng được |
+| **4. Check-in QR** (tuần 4)        | Sinh QR cho sân (ZXing); màn quét CameraX + ML Kit; chọn ảnh từ thư viện; logic 7.3; chủ sân thấy check-in realtime                                                                                      | Quét QR → trạng thái đổi trên máy chủ sân ngay                   |
+| **5. Hoàn thiện** (tuần 5)         | Thống kê chủ sân; thông báo nhắc giờ; cài đặt ngôn ngữ/giao diện; `values-en`, `values-night`; trạng thái rỗng/loading/lỗi; Security Rules; unit test                                                    | Đủ chức năng mục 5                                               |
+| **6. Đóng gói & báo cáo** (tuần 6) | Build APK release có ký; link tải + mã QR link tải; chụp màn hình; viết báo cáo; làm slide; quay video demo                                                                                              | Đủ sản phẩm đầu ra mục 10                                        |
 
 ## 9. Danh sách màn hình
 
-| # | Màn hình | Vai trò |
-|---|---|---|
-| 1 | Splash | Chung |
-| 2 | Đăng nhập / Đăng ký / Quên mật khẩu | Chung |
-| 3 | Trang chủ – danh sách sân | Người chơi |
-| 4 | Chi tiết sân + lưới khung giờ realtime | Người chơi |
-| 5 | Xác nhận đặt sân | Người chơi |
-| 6 | Lịch của tôi (Sắp tới / Đã qua) | Người chơi |
-| 7 | Quét QR check-in + màn hình thành công | Người chơi |
-| 8 | Quản lý sân (danh sách + form thêm/sửa) | Chủ sân |
-| 9 | Mã QR của sân | Chủ sân |
-| 10 | Lịch đặt hôm nay (realtime) | Chủ sân |
-| 11 | Thống kê | Chủ sân |
-| 12 | Tài khoản & Cài đặt | Chung |
+| #   | Màn hình                                | Vai trò    |
+| --- | --------------------------------------- | ---------- |
+| 1   | Splash                                  | Chung      |
+| 2   | Đăng nhập / Đăng ký / Quên mật khẩu     | Chung      |
+| 3   | Trang chủ – danh sách sân               | Người chơi |
+| 4   | Chi tiết sân + lưới khung giờ realtime  | Người chơi |
+| 5   | Xác nhận đặt sân                        | Người chơi |
+| 6   | Lịch của tôi (Sắp tới / Đã qua)         | Người chơi |
+| 7   | Quét QR check-in + màn hình thành công  | Người chơi |
+| 8   | Quản lý sân (danh sách + form thêm/sửa) | Chủ sân    |
+| 9   | Mã QR của sân                           | Chủ sân    |
+| 10  | Lịch đặt hôm nay (realtime)             | Chủ sân    |
+| 11  | Thống kê                                | Chủ sân    |
+| 12  | Tài khoản & Cài đặt                     | Chung      |
 
 ## 10. Sản phẩm đầu ra
 
