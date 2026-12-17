@@ -2,8 +2,11 @@ package vn.edu.hau.sporthub.data.repository;
 
 import androidx.annotation.Nullable;
 
+import com.google.firebase.auth.EmailAuthProvider;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
+
+import vn.edu.hau.sporthub.notify.Reminders;
 
 /**
  * Bọc Firebase Authentication. Mỗi hàm làm đúng một việc.
@@ -59,7 +62,30 @@ public class AuthRepository {
                 .addOnFailureListener(cb::onError);
     }
 
+    /**
+     * Đổi mật khẩu: Firebase đòi đăng nhập gần đây cho thao tác nhạy cảm, nên xác thực lại bằng mật khẩu
+     * hiện tại trước, rồi mới đặt mật khẩu mới.
+     */
+    public void changePassword(String current, String next, ResultCallback<Void> cb) {
+        TimeoutCallback<Void> once = TimeoutCallback.schedule(cb);
+        FirebaseUser user = auth.getCurrentUser();
+        if (user == null || user.getEmail() == null) {
+            once.onError(new IllegalStateException("not signed in"));
+            return;
+        }
+        user.reauthenticate(EmailAuthProvider.getCredential(user.getEmail(), current))
+                .continueWithTask(t -> {
+                    if (!t.isSuccessful()) {
+                        throw t.getException() != null ? t.getException() : new IllegalStateException();
+                    }
+                    return user.updatePassword(next);
+                })
+                .addOnSuccessListener(once::onSuccess)
+                .addOnFailureListener(once::onError);
+    }
+
     public void signOut() {
+        Reminders.cancelAll(); // mọi đường đăng xuất: người dùng sau trên máy này không nhận nhắc của người trước
         auth.signOut();
     }
 }

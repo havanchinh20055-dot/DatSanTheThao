@@ -9,9 +9,12 @@ import androidx.navigation.fragment.NavHostFragment;
 import androidx.navigation.ui.NavigationUI;
 
 import vn.edu.hau.sporthub.R;
+import vn.edu.hau.sporthub.data.repository.ResultCallback;
 import vn.edu.hau.sporthub.databinding.ActivityPlayerBinding;
+import vn.edu.hau.sporthub.notify.Reminders;
 import vn.edu.hau.sporthub.ui.common.BottomNavVisibility;
 import vn.edu.hau.sporthub.ui.common.SystemBarInsets;
+import vn.edu.hau.sporthub.util.ServiceLocator;
 
 /** Màn chính của người chơi: chứa NavHostFragment và thanh điều hướng dưới. */
 public class PlayerActivity extends AppCompatActivity {
@@ -31,5 +34,20 @@ public class PlayerActivity extends AppCompatActivity {
         NavController navController = host.getNavController();
         NavigationUI.setupWithNavController(binding.bottomNav, navController);
         BottomNavVisibility.bind(navController, binding.bottomNav);
+
+        if (savedInstanceState == null) {
+            syncReminders();
+        }
+    }
+
+    /**
+     * Mỗi lần mở app, hẹn lại nhắc giờ cho các lượt sắp tới (spec mục 7): vẫn nhắc đúng sau khi cài lại app,
+     * đăng nhập máy khác, hoặc khi lượt được đặt/hủy trên máy khác. Lỗi thì bỏ qua, lần mở sau thử lại.
+     */
+    private void syncReminders() {
+        String uid = ServiceLocator.auth().currentUid();
+        if (uid != null) {
+            ServiceLocator.bookings().getMine(uid, ResultCallback.of(Reminders::sync, e -> { }));
+        }
     }
 }

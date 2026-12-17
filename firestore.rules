@@ -20,16 +20,20 @@ service cloud.firestore {
         && d.imageUrl is string && d.imageUrl.size() <= 1000 && d.active is bool;
     }
 
+    // Hồ sơ hợp lệ: đúng các trường, họ tên 1–50 ký tự, SĐT dạng 0xxxxxxxxx (khớp AccountForms trong app).
+    function validProfile(d) {
+      return d.keys().hasOnly(['fullName', 'email', 'phone', 'role', 'createdAt'])
+        && d.fullName is string && d.fullName.size() > 0 && d.fullName.size() <= 50
+        && d.phone is string && d.phone.matches('^0[0-9]{9}$');
+    }
     // Hồ sơ người dùng: ai đăng nhập cũng đọc được (chủ sân cần tên/SĐT người đặt),
     // nhưng chỉ chính chủ được tạo/sửa, và không được đổi vai trò, email, ngày tạo.
     match /users/{uid} {
       allow read: if signedIn();
-      allow create: if signedIn() && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['fullName', 'email', 'phone', 'role', 'createdAt'])
+      allow create: if signedIn() && request.auth.uid == uid && validProfile(request.resource.data)
         && request.resource.data.role in ['player', 'owner']
-        && request.resource.data.fullName is string && request.resource.data.fullName.size() > 0
         && request.resource.data.createdAt == request.time;
-      allow update: if signedIn() && request.auth.uid == uid
+      allow update: if signedIn() && request.auth.uid == uid && validProfile(request.resource.data)
         && request.resource.data.role == resource.data.role
         && request.resource.data.email == resource.data.email
         && request.resource.data.createdAt == resource.data.createdAt;
@@ -66,14 +70,20 @@ service cloud.firestore {
       // resource == null: transaction đặt sân đọc thử id chưa tồn tại để biết lượt đã ghi chưa.
       allow read: if signedIn() && (resource == null || resource.data.userId == request.auth.uid
                                     || resource.data.ownerId == request.auth.uid);
-      // Tạo: đứng tên mình, BOOKED, đúng chủ của sân đang hoạt động, và ô đầu, ô cuối đã được giữ
-      // cho chính lượt này trong cùng transaction (chặn lượt đặt không giữ ô).
+      // Tạo: đứng tên mình, BOOKED, đúng chủ và đúng tên của sân đang hoạt động, trong giờ mở cửa, tổng tiền
+      // đúng giá × số phút / 60 (khớp BookingRules.totalPrice), và ô đầu, ô cuối đã được giữ cho chính lượt này
+      // trong cùng transaction (chặn lượt đặt không giữ ô). Các lần gọi courtDoc cùng một tài liệu chỉ tính một lần đọc.
       allow create: if signedIn() && validBooking(request.resource.data)
         && request.resource.data.userId == request.auth.uid
         && request.resource.data.status == 'BOOKED' && request.resource.data.checkedInAt == null
         && request.resource.data.createdAt == request.time
         && courtDoc(request.resource.data.courtId).active == true
         && courtDoc(request.resource.data.courtId).ownerId == request.resource.data.ownerId
+        && courtDoc(request.resource.data.courtId).name == request.resource.data.courtName
+        && request.resource.data.startMinute >= courtDoc(request.resource.data.courtId).openMinute
+        && request.resource.data.endMinute <= courtDoc(request.resource.data.courtId).closeMinute
+        && request.resource.data.totalPrice == math.round(courtDoc(request.resource.data.courtId).pricePerHour
+             * (request.resource.data.endMinute - request.resource.data.startMinute) / 60.0)
         && getAfter(slotPath(request.resource.data.courtId, request.resource.data.date,
                              request.resource.data.startMinute)).data.bookingId == bookingId
         && getAfter(slotPath(request.resource.data.courtId, request.resource.data.date,

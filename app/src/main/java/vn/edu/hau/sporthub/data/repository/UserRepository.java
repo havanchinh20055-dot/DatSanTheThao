@@ -24,6 +24,14 @@ public class UserRepository {
                 .addOnFailureListener(once::onError);
     }
 
+    /** Sửa họ tên và số điện thoại (email, vai trò không sửa được – luật cũng chặn). */
+    public void updateProfile(String uid, String fullName, String phone, ResultCallback<Void> cb) {
+        TimeoutCallback<Void> once = TimeoutCallback.schedule(cb);
+        users.document(uid).update("fullName", fullName, "phone", phone)
+                .addOnSuccessListener(once::onSuccess)
+                .addOnFailureListener(once::onError);
+    }
+
     /** Tài liệu chưa có (đăng ký dở) thì trả null. */
     public void get(String uid, ResultCallback<User> cb) {
         users.document(uid).get()

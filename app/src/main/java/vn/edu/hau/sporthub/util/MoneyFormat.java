@@ -18,4 +18,25 @@ public final class MoneyFormat {
         }
         return sign + sb + "đ";
     }
+
+    /** Tiền rút gọn cho nhãn biểu đồ: "500", "950k", "1,2tr", "15tr" (một chữ số thập phân, bỏ ",0"). */
+    public static String compact(long vnd) {
+        long abs = Math.abs(vnd);
+        String sign = vnd < 0 ? "-" : "";
+        if (abs >= 1_000_000) {
+            return sign + oneDecimal(abs, 1_000_000) + "tr";
+        }
+        if (abs >= 1_000) {
+            return sign + oneDecimal(abs, 1_000) + "k";
+        }
+        return sign + abs;
+    }
+
+    /** value / unit làm tròn một chữ số thập phân, dấu phẩy kiểu Việt, bỏ phần ",0". */
+    private static String oneDecimal(long value, long unit) {
+        long tenths = Math.round(value * 10.0 / unit);
+        long whole = tenths / 10;
+        long frac = tenths % 10;
+        return frac == 0 ? Long.toString(whole) : whole + "," + frac;
+    }
 }

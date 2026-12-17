@@ -3,7 +3,7 @@
 Ứng dụng Android đặt sân thể thao (bóng đá mini, cầu lông, pickleball, tennis) và check-in bằng mã QR tại sân, cập nhật theo thời gian thực. Dùng Google Firebase (Authentication, Cloud Firestore) và ML Kit.
 Đồ án môn *Lập trình cho thiết bị di động*, Trường Đại học Kiến trúc Hà Nội, nhóm 8.
 
-> **Đang làm lại theo kế hoạch mới: xong giai đoạn 4/6 (tài khoản, sân, đặt sân realtime, check-in QR).** Đã có đăng ký theo vai trò, đăng nhập, quên mật khẩu, tab Tài khoản; chủ sân thêm/sửa/xóa sân, xem và chia sẻ **mã QR của sân**, xem **Lịch hôm nay** cập nhật tức thì; người chơi xem danh sách sân (tìm theo tên không cần dấu, lọc theo môn), chọn ngày và khung giờ trên lưới ô 30 phút cập nhật tức thì, đặt sân, xem và hủy lượt ở **Lịch của tôi**, **quét mã QR tại sân để check-in** (camera hoặc ảnh trong thư viện). Tab Thống kê của chủ sân vẫn hiển thị "Đang xây dựng". README đầy đủ (ảnh màn hình) sẽ có ở giai đoạn 6.
+> **Đang làm lại theo kế hoạch mới: xong giai đoạn 5/6 (đủ chức năng).** Đã có đăng ký theo vai trò, đăng nhập, quên mật khẩu; tab Tài khoản với **sửa thông tin, đổi mật khẩu, giao diện sáng/tối, ngôn ngữ Việt/Anh**; chủ sân thêm/sửa/xóa sân, xem và chia sẻ **mã QR của sân**, xem **Lịch hôm nay** và **Thống kê 7 ngày** cập nhật tức thì; người chơi xem danh sách sân (tìm theo tên không cần dấu, lọc theo môn), chọn ngày và khung giờ trên lưới ô 30 phút cập nhật tức thì, đặt sân, xem và hủy lượt ở **Lịch của tôi**, **quét mã QR tại sân để check-in** (camera hoặc ảnh trong thư viện), nhận **thông báo nhắc 30 phút trước giờ chơi**. README đầy đủ (ảnh màn hình) sẽ có ở giai đoạn 6.
 
 ## Tài liệu
 
@@ -73,6 +73,13 @@ Máy ảo không cầm được mã giấy, nên dùng ảnh trong thư viện:
 
 Camera của máy ảo hiện cảnh 3D ảo (virtual scene), đủ để thấy màn quét hoạt động; trên điện thoại thật thì quét thẳng mã in.
 
+## Thống kê, nhắc giờ, tài khoản
+
+- **Thống kê (chủ sân):** 7 ngày gần nhất tính cả hôm nay. **Doanh thu** chỉ tính lượt đã check-in (trả tiền tại sân); **Lượt đặt** không tính lượt hủy; **Tỉ lệ check-in** = đã check-in ÷ (đã check-in + không đến), chỉ xét lượt đã kết thúc ("—" khi chưa có lượt nào kết thúc). Biểu đồ cột tự vẽ bằng Canvas, có tab Doanh thu / Lượt đặt, chạm cột để xem số. Dùng nút "Tạo lịch sử đặt mẫu" của người chơi (bản debug) để có số liệu demo.
+- **Nhắc giờ (người chơi):** đặt sân xong, app hẹn một thông báo lúc **giờ bắt đầu − 30 phút** (WorkManager); còn dưới 30 phút thì không nhắc. Hủy lượt thì hủy nhắc. Mỗi lần mở app, lịch nhắc được đồng bộ lại; đăng xuất thì xóa hết lịch nhắc. Android 13+ xin quyền thông báo **một lần**, ngay sau lần đặt sân thành công đầu tiên.
+  - Thử trên máy ảo: đặt một lượt bắt đầu sau khoảng 35–60 phút rồi chờ; xem lịch đã hẹn bằng `adb shell dumpsys jobscheduler | grep -A3 sporthub`.
+- **Tài khoản:** sửa họ tên và số điện thoại (email, vai trò không đổi được); đổi mật khẩu phải nhập mật khẩu hiện tại; chọn ngôn ngữ Theo hệ thống / Tiếng Việt / English (app tự lưu lựa chọn, kể cả Android < 13).
+
 ## Thiết lập Firebase
 
 App dùng project Firebase `sporthub-97e05` (file `app/google-services.json` đã có trong repo). Khi sửa luật bảo mật trong [firestore.rules](firestore.rules), phải đăng lại lên Firebase thì mới có hiệu lực:
@@ -82,12 +89,12 @@ App dùng project Firebase `sporthub-97e05` (file `app/google-services.json` đ�
 
 Luật hiện có:
 
-- `users`: mỗi người chỉ tạo/sửa hồ sơ của mình.
+- `users`: mỗi người chỉ tạo/sửa hồ sơ của mình; hồ sơ chỉ có các trường họ tên (1–50 ký tự), email, số điện thoại (10 số, bắt đầu bằng 0), vai trò, ngày tạo; không đổi được vai trò, email, ngày tạo.
 - `courts`: mọi người đã đăng nhập xem được sân; chỉ tài khoản **chủ sân** tạo được sân của chính mình, chỉ chủ của sân sửa được sân đó và không đổi được chủ. Không ai xóa hẳn sân: "Xóa sân" trong app chỉ đặt `active = false` để giữ lịch sử đặt sân.
-- `bookings`: chỉ người đặt và chủ sân đọc được lượt đặt. Người chơi chỉ đặt được cho chính mình, ở sân đang mở, đúng chủ sân, trạng thái ban đầu `BOOKED`, và phải giữ ô cùng lúc. Chỉ người đặt đổi được trạng thái, và chỉ từ `BOOKED` sang `CANCELLED` hoặc `CHECKED_IN`; không sửa được giá, giờ hay sân. Không ai xóa lượt đặt.
+- `bookings`: chỉ người đặt và chủ sân đọc được lượt đặt. Người chơi chỉ đặt được cho chính mình, ở sân đang mở, đúng chủ và đúng tên sân, trong giờ mở cửa, tổng tiền đúng bằng giá × số phút / 60, trạng thái ban đầu `BOOKED`, và phải giữ ô cùng lúc. Chỉ người đặt đổi được trạng thái, và chỉ từ `BOOKED` sang `CANCELLED` hoặc `CHECKED_IN`; không sửa được giá, giờ hay sân. Không ai xóa lượt đặt.
 - `slots`: mỗi ô 30 phút của một sân trong một ngày là một tài liệu có id `{courtId}_{ngày}_{phút}`. Chỉ tạo được ô trỏ tới lượt đặt của chính mình, đúng sân, đúng ngày, nằm trong khung giờ của lượt đó, và lượt đặt phải giữ đủ mọi ô từ đầu đến cuối (không bỏ được ô giữa). Không sửa được ô. Chỉ người đặt xóa được ô, và chỉ khi lượt đặt được hủy trong cùng lần ghi.
 
-> Giai đoạn 3 thêm luật cho `bookings` và `slots`; giai đoạn 4 dùng lại luật đó (check-in là đổi `BOOKED` sang `CHECKED_IN`), không cần đăng lại. Nếu lưới giờ báo "Không tải được lịch giờ" hoặc Lịch của tôi báo lỗi quyền truy cập thì là chưa đăng lại luật.
+> Giai đoạn 3 thêm luật cho `bookings` và `slots`; giai đoạn 5 siết thêm `users` và `bookings` (phải đăng lại). Nếu lưới giờ báo "Không tải được lịch giờ" hoặc Lịch của tôi báo lỗi quyền truy cập thì là chưa đăng lại luật.
 
 ### Chống đặt trùng giờ
 
@@ -102,7 +109,8 @@ Id lượt đặt được tạo trên máy trước khi gửi và dùng lại k
 - Điều hướng bằng Navigation Component + BottomNavigationView.
 - Danh sách sân, lưới giờ và Lịch của tôi cập nhật theo thời gian thực (Firestore snapshot listener); đặt và hủy sân bằng transaction. Ảnh sân tải bằng Glide, không có ảnh thì dùng bìa minh họa theo môn.
 - Check-in: CameraX (`Preview` + `ImageAnalysis`) đưa khung hình cho **ML Kit Barcode Scanning** (chỉ đọc mã QR, mô hình nằm sẵn trong app nên chạy cả khi mất mạng); ảnh mã QR của sân sinh bằng **ZXing**, chia sẻ qua `FileProvider`. Hiệu ứng check-in thành công dùng AnimatedVectorDrawable.
-- Tiếng Việt (mặc định) và tiếng Anh.
+- Thống kê: biểu đồ cột tự vẽ (`RevenueBarChartView`, Canvas), không dùng thư viện biểu đồ. Nhắc giờ: **WorkManager** `OneTimeWorkRequest` + `NotificationCompat`.
+- Tiếng Việt (mặc định) và tiếng Anh, đổi trong app bằng `AppCompatDelegate.setApplicationLocales`.
 
 ## Bản cũ
 

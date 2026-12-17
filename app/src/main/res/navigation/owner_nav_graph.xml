@@ -45,16 +45,29 @@
 
     <fragment
         android:id="@+id/statsFragment"
-        android:name="vn.edu.hau.sporthub.ui.common.ComingSoonFragment"
-        android:label="@string/nav_stats">
-        <argument
-            android:name="title"
-            android:defaultValue="@string/nav_stats"
-            app:argType="reference" />
-    </fragment>
+        android:name="vn.edu.hau.sporthub.ui.owner.StatsFragment"
+        android:label="@string/nav_stats" />
 
     <fragment
         android:id="@+id/ownerAccountFragment"
         android:name="vn.edu.hau.sporthub.ui.settings.AccountFragment"
-        android:label="@string/nav_account" />
+        android:label="@string/nav_account">
+        <action
+            android:id="@+id/toEditProfile"
+            app:destination="@id/editProfileFragment" />
+        <action
+            android:id="@+id/toChangePassword"
+            app:destination="@id/changePasswordFragment" />
+    </fragment>
+
+    <!-- Màn con của Tài khoản (không phải tab nên thanh tab dưới được ẩn) -->
+    <fragment
+        android:id="@+id/editProfileFragment"
+        android:name="vn.edu.hau.sporthub.ui.settings.EditProfileFragment"
+        android:label="@string/account_edit_profile" />
+
+    <fragment
+        android:id="@+id/changePasswordFragment"
+        android:name="vn.edu.hau.sporthub.ui.settings.ChangePasswordFragment"
+        android:label="@string/account_change_password" />
 </navigation>

@@ -7,12 +7,15 @@
         android:required="false" />
 
     <uses-permission android:name="android.permission.CAMERA" />
+    <!-- Thông báo nhắc giờ chơi (Android 13+ phải xin lúc chạy) -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
         android:name=".SportHubApp"
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
+        android:localeConfig="@xml/locales_config"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.SportHub">
@@ -38,6 +41,16 @@
             android:name=".ui.owner.OwnerActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
+        <!-- Android < 13: AppCompat tự lưu ngôn ngữ chọn trong app và áp lại khi mở app -->
+        <service
+            android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"
+            android:enabled="false"
+            android:exported="false">
+            <meta-data
+                android:name="autoStoreLocales"
+                android:value="true" />
+        </service>
 
         <!-- Cho app khác đọc ảnh mã QR trong cache/qr/ khi chủ sân bấm Chia sẻ. -->
         <provider

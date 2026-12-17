@@ -172,6 +172,20 @@ public class BookingRepository {
     }
 
     /**
+     * Mọi lượt đặt ở các sân của một chủ sân, realtime (Thống kê). Lọc 7 ngày phía client để khỏi cần
+     * composite index (spec mục 6); với quy mô đồ án thì chấp nhận được.
+     */
+    public ListenerRegistration listenOwner(String ownerId, ResultCallback<List<Booking>> cb) {
+        return bookings.whereEqualTo("ownerId", ownerId).addSnapshotListener((snap, e) -> {
+            if (e != null) {
+                cb.onError(e);
+            } else {
+                cb.onSuccess(snap.toObjects(Booking.class));
+            }
+        });
+    }
+
+    /**
      * Lượt đặt của mọi sân của một chủ sân trong một ngày, realtime (Lịch hôm nay). Hai điều kiện "bằng"
      * nên không cần composite index; luật chỉ cho đọc lượt có ownerId là chính mình.
      */

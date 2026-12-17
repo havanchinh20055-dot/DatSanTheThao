@@ -118,6 +118,41 @@
             </FrameLayout>
         </com.google.android.material.card.MaterialCardView>
 
+        <!-- Sửa thông tin, đổi mật khẩu -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/actionsCard"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/profileCard">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/editProfileRow"
+                    style="@style/Widget.SportHub.AccountRow"
+                    android:text="@string/account_edit_profile"
+                    app:drawableStartCompat="@drawable/ic_edit" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginStart="52dp"
+                    android:background="@color/sh_divider" />
+
+                <TextView
+                    android:id="@+id/changePasswordRow"
+                    style="@style/Widget.SportHub.AccountRow"
+                    android:text="@string/account_change_password"
+                    app:drawableStartCompat="@drawable/ic_key" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
         <TextView
             android:id="@+id/appearanceLabel"
             android:layout_width="wrap_content"
@@ -131,7 +166,7 @@
             app:drawableStartCompat="@drawable/ic_dark_mode"
             app:drawableTint="@color/sh_text_secondary"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/profileCard" />
+            app:layout_constraintTop_toBottomOf="@id/actionsCard" />
 
         <FrameLayout
             android:id="@+id/themeBox"
@@ -167,6 +202,55 @@
             </com.google.android.material.tabs.TabLayout>
         </FrameLayout>
 
+        <TextView
+            android:id="@+id/languageLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:drawablePadding="8dp"
+            android:gravity="center_vertical"
+            android:text="@string/account_language"
+            android:textAppearance="@style/TextAppearance.SportHub.TitleSmall"
+            android:textColor="@color/sh_text"
+            app:drawableStartCompat="@drawable/ic_language"
+            app:drawableTint="@color/sh_text_secondary"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/themeBox" />
+
+        <FrameLayout
+            android:id="@+id/languageBox"
+            style="@style/Widget.SportHub.SegmentBox"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/languageLabel">
+
+            <!-- Thứ tự tab trùng AccountFragment.LANGUAGE_TAGS: Theo hệ thống, Tiếng Việt, English -->
+            <com.google.android.material.tabs.TabLayout
+                android:id="@+id/languageTabs"
+                style="@style/Widget.SportHub.SegmentTabs"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/segment_height">
+
+                <com.google.android.material.tabs.TabItem
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/language_system" />
+
+                <com.google.android.material.tabs.TabItem
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/language_vi" />
+
+                <com.google.android.material.tabs.TabItem
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/language_en" />
+            </com.google.android.material.tabs.TabLayout>
+        </FrameLayout>
+
         <com.google.android.material.button.MaterialButton
             android:id="@+id/signOutButton"
             style="@style/Widget.SportHub.Button.DangerOutlined"
@@ -178,7 +262,7 @@
             app:iconGravity="textStart"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/themeBox" />
+            app:layout_constraintTop_toBottomOf="@id/languageBox" />
 
         <!-- Chỉ hiện ở bản debug, tab Tài khoản của chủ sân: tạo 8 sân mẫu -->
         <com.google.android.material.button.MaterialButton

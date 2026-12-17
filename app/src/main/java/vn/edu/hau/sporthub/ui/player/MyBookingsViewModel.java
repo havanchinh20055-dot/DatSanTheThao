@@ -15,6 +15,7 @@ import java.util.List;
 import vn.edu.hau.sporthub.R;
 import vn.edu.hau.sporthub.data.model.Booking;
 import vn.edu.hau.sporthub.data.repository.ResultCallback;
+import vn.edu.hau.sporthub.notify.Reminders;
 import vn.edu.hau.sporthub.ui.auth.AuthErrors;
 import vn.edu.hau.sporthub.ui.common.UiState;
 import vn.edu.hau.sporthub.util.BookingRules;
@@ -78,7 +79,10 @@ public class MyBookingsViewModel extends ViewModel {
         }
         cancelState.setValue(UiState.loading());
         ServiceLocator.bookings().cancel(b.id, ResultCallback.of(
-                v -> cancelState.setValue(UiState.success(R.string.booking_cancelled)),
+                v -> {
+                    Reminders.cancel(b.id);
+                    cancelState.setValue(UiState.success(R.string.booking_cancelled));
+                },
                 e -> cancelState.setValue(UiState.error(AuthErrors.messageFor(e)))));
     }
 
