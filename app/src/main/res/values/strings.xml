@@ -263,4 +263,10 @@
     <string name="stats_revenue_hint">Chỉ tính lượt đã check-in (trả tiền tại sân)</string>
     <string name="stats_percent">%1$d%%</string>
     <string name="stats_rate_none" translatable="false">—</string>
+
+    <!-- Giai đoạn 5: nhắc giờ -->
+    <string name="reminder_channel">Nhắc giờ chơi</string>
+    <string name="reminder_channel_desc">Nhắc 30 phút trước giờ chơi</string>
+    <string name="reminder_title">Sắp đến giờ chơi</string>
+    <string name="reminder_body">%1$s · %2$s. Nhớ quét mã QR tại sân để check-in.</string>
 </resources>

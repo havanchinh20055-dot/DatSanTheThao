@@ -13,6 +13,7 @@ import vn.edu.hau.sporthub.data.model.Booking;
 import vn.edu.hau.sporthub.data.model.Court;
 import vn.edu.hau.sporthub.data.repository.BookingRepository;
 import vn.edu.hau.sporthub.data.repository.ResultCallback;
+import vn.edu.hau.sporthub.notify.Reminders;
 import vn.edu.hau.sporthub.ui.auth.AuthErrors;
 import vn.edu.hau.sporthub.ui.common.PendingId;
 import vn.edu.hau.sporthub.ui.common.UiState;
@@ -113,8 +114,19 @@ public class BookingConfirmViewModel extends ViewModel {
         draft.startMinute = startMinute;
         draft.endMinute = endMinute;
         // true = vừa tạo; false = lần bấm trước đã ghi xong (mất mạng lúc chờ): cả hai đều là đã đặt.
-        bookings.book(pendingId.get(bookings::newBookingId), draft,
-                ResultCallback.of(created -> result.setValue(UiState.success(true)), this::onError));
+        String id = pendingId.get(bookings::newBookingId);
+        bookings.book(id, draft, ResultCallback.of(created -> {
+            remind(id, draft);
+            result.setValue(UiState.success(true));
+        }, this::onError));
+    }
+
+    /** Hẹn thông báo 30 phút trước giờ chơi (còn dưới 30 phút thì Reminders tự bỏ qua). */
+    private void remind(String id, Booking draft) {
+        UiState<Court> c = court.getValue();
+        draft.id = id;
+        draft.courtName = c != null && c.data != null ? c.data.name : "";
+        Reminders.schedule(draft);
     }
 
     private void onError(Exception e) {

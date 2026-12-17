@@ -1,10 +1,18 @@
 package vn.edu.hau.sporthub.ui.player;
 
+import android.Manifest;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.core.content.ContextCompat;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
@@ -36,6 +44,8 @@ public class CourtDetailFragment extends Fragment {
     static final String ARG_COURT_ID = "courtId";
     /** Khóa SavedStateHandle: màn xác nhận đặt true vào đây trước khi quay lại, để hiện "Đã đặt sân". */
     public static final String KEY_BOOKED = "booked";
+    private static final String PREFS = "sporthub";
+    private static final String KEY_NOTIF_ASKED = "notif_asked";
     private static final int GRID_COLUMNS = 4;
 
     private FragmentCourtDetailBinding binding;
@@ -81,6 +91,23 @@ public class CourtDetailFragment extends Fragment {
         });
     }
 
+    /** Xin quyền thông báo (Android 13+) đúng một lần, ngay sau lần đặt sân thành công đầu tiên (spec mục 7). */
+    private final ActivityResultLauncher<String> askNotifications = registerForActivityResult(
+            new ActivityResultContracts.RequestPermission(), granted -> { });
+
+    private void askNotificationsOnce() {
+        if (Build.VERSION.SDK_INT < 33 || ContextCompat.checkSelfPermission(requireContext(),
+                Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED) {
+            return;
+        }
+        SharedPreferences prefs = requireContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+        if (prefs.getBoolean(KEY_NOTIF_ASKED, false)) {
+            return; // đã hỏi rồi: không làm phiền mỗi lần đặt
+        }
+        prefs.edit().putBoolean(KEY_NOTIF_ASKED, true).apply();
+        askNotifications.launch(Manifest.permission.POST_NOTIFICATIONS);
+    }
+
     @Override
     public void onResume() {
         super.onResume();
@@ -91,6 +118,7 @@ public class CourtDetailFragment extends Fragment {
         boolean booked = Boolean.TRUE.equals(handle.remove(KEY_BOOKED));
         viewModel.returned(booked);
         if (booked) {
+            askNotificationsOnce();
             Snackbar.make(binding.getRoot(), R.string.booked_done, Snackbar.LENGTH_LONG)
                     .setAction(R.string.action_view_bookings, v -> openMyBookings())
                     .show();

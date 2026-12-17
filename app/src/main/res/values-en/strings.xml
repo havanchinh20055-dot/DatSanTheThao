@@ -260,4 +260,10 @@
     <string name="stats_empty">No bookings in the last 7 days</string>
     <string name="stats_revenue_hint">Only checked-in bookings count (paid at the court)</string>
     <string name="stats_percent">%1$d%%</string>
+
+    <!-- Giai đoạn 5: nhắc giờ -->
+    <string name="reminder_channel">Game reminders</string>
+    <string name="reminder_channel_desc">A reminder 30 minutes before your booking</string>
+    <string name="reminder_title">Your game starts soon</string>
+    <string name="reminder_body">%1$s · %2$s. Remember to scan the court\'s QR code to check in.</string>
 </resources>
