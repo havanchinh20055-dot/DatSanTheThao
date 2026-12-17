@@ -20,4 +20,11 @@ public class MoneyFormatTest {
         assertEquals("0", MoneyFormat.compact(0));
         assertEquals("500", MoneyFormat.compact(500));
     }
+
+    @Test
+    public void compactRoundsBeforeChoosingUnit() {
+        assertEquals("1tr", MoneyFormat.compact(999_950));
+        assertEquals("999,9k", MoneyFormat.compact(999_949));
+        assertEquals("999", MoneyFormat.compact(999));
+    }
 }

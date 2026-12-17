@@ -41,12 +41,20 @@ public final class CheckInResolver {
             return new Result(Kind.INVALID, null, null);
         }
         LocalDate today = now.toLocalDate();
+        // Lượt 00:00 ngày mai mở check-in từ 23:45 hôm nay, nên xét cả lượt ngày mai cho "đang check-in được"
+        // và "đã check-in"; còn "chưa đến giờ" chỉ báo cho lượt hôm nay.
+        LocalDate tomorrow = today.plusDays(1);
         Booking already = null;
         Booking valid = null;
         Booking early = null;
         Booking elsewhere = null;
         for (Booking b : mine) {
-            if (b.date == null || !today.equals(b.localDate())) {
+            if (b.date == null) {
+                continue;
+            }
+            LocalDate d = b.localDate();
+            boolean isToday = today.equals(d);
+            if (!isToday && !tomorrow.equals(d)) {
                 continue;
             }
             boolean here = courtId.equals(b.courtId);
@@ -58,7 +66,7 @@ public final class CheckInResolver {
                 } else {
                     elsewhere = earliest(elsewhere, b);
                 }
-            } else if (here && BookingStatus.BOOKED.name().equals(b.status)
+            } else if (isToday && here && BookingStatus.BOOKED.name().equals(b.status)
                     && now.isBefore(BookingRules.checkInOpensAt(b))) {
                 early = earliest(early, b);
             }

@@ -28,7 +28,14 @@ public class ReminderPlanTest {
         Booking b = TestBookings.booking(D, 1050, 1110, "BOOKED");
         ReminderPlan p = ReminderPlan.plan(Collections.singletonList(b), NOW);
         assertFalse(p.schedule.contains(b));
-        assertTrue(p.cancel.contains(b.id));
+        // Chưa bắt đầu: nếu lời nhắc đang bị máy trì hoãn (Doze) thì để nó chạy, không hủy.
+        assertFalse(p.cancel.contains(b.id));
+    }
+
+    @Test
+    public void bookedBookingThatStartedIsCancelled() {
+        Booking b = TestBookings.booking(D, 1020, 1080, "BOOKED"); // 17:00, NOW 17:10
+        assertTrue(ReminderPlan.plan(Collections.singletonList(b), NOW).cancel.contains(b.id));
     }
 
     @Test

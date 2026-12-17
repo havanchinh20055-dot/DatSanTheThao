@@ -90,4 +90,19 @@ public class CheckInResolverTest {
         assertEquals(Kind.SUCCESS, r.kind);
         assertSame(next, r.booking);
     }
+
+    @Test
+    public void midnightBookingCanCheckInLateEvening() {
+        Booking midnight = at("c1", D.plusDays(1), 0, 60, "BOOKED");
+        Result r = CheckInResolver.resolve("c1", true, Collections.singletonList(midnight), D.atTime(23, 50));
+        assertEquals(Kind.SUCCESS, r.kind);
+        assertSame(midnight, r.booking);
+    }
+
+    @Test
+    public void tomorrowsLaterBookingIsNotTooEarlyToday() {
+        Booking tomorrow = at("c1", D.plusDays(1), 600, 660, "BOOKED");
+        assertEquals(Kind.NONE,
+                CheckInResolver.resolve("c1", true, Collections.singletonList(tomorrow), NOW).kind);
+    }
 }

@@ -18,7 +18,7 @@ public final class ReminderPlan {
 
     /** Lượt cần hẹn (giờ nhắc còn ở tương lai). */
     public final List<Booking> schedule;
-    /** Id các lượt cần hủy nhắc (nếu có): hủy, đã check-in, hoặc đã qua giờ nhắc. Bỏ qua lịch sử cũ. */
+    /** Id các lượt cần hủy nhắc (nếu có): hủy, đã check-in, hoặc đã bắt đầu. Bỏ qua lịch sử cũ. */
     public final List<String> cancel;
 
     private ReminderPlan(List<Booking> schedule, List<String> cancel) {
@@ -46,9 +46,12 @@ public final class ReminderPlan {
             if (b.date == null || b.localDate().isBefore(yesterday)) {
                 continue; // lịch sử cũ: nhắc (nếu từng có) đã chạy xong từ lâu
             }
-            if (BookingStatus.BOOKED.name().equals(b.status) && remindAt(b).isAfter(now)) {
+            boolean booked = BookingStatus.BOOKED.name().equals(b.status);
+            if (booked && remindAt(b).isAfter(now)) {
                 schedule.add(b);
-            } else {
+            } else if (!booked || !now.isBefore(BookingRules.at(b.localDate(), b.startMinute))) {
+                // Hủy / đã check-in / đã bắt đầu thì hủy nhắc. Lượt BOOKED đã qua giờ nhắc mà chưa bắt đầu thì
+                // để yên: lời nhắc có thể đang bị máy trì hoãn (Doze) và vẫn nên hiện.
                 cancel.add(b.id);
             }
         }
