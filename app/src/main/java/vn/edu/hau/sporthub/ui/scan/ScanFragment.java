@@ -65,11 +65,16 @@ public class ScanFragment extends Fragment {
     private ImageAnalysis analysis;
     /** Đã nhận một mã từ camera: các khung hình đang xử lý dở sau đó bị bỏ qua. */
     private final AtomicBoolean handled = new AtomicBoolean(false);
+    /** CameraX không khởi tạo được: không thử lại mỗi lần quay lại màn (tránh thông báo nháy). */
+    private boolean cameraFailed;
     /** Thẻ kết quả đang hiện, để chỉ chạy hiệu ứng trượt lên khi thẻ vừa xuất hiện. */
     private boolean cardShown;
 
     private final ActivityResultLauncher<String> askCamera = registerForActivityResult(
-            new ActivityResultContracts.RequestPermission(), granted -> updateCameraState());
+            new ActivityResultContracts.RequestPermission(), granted -> {
+                viewModel.onPermissionResult(granted);
+                updateCameraState();
+            });
 
     private final ActivityResultLauncher<PickVisualMediaRequest> pickImage = registerForActivityResult(
             new ActivityResultContracts.PickVisualMedia(), this::scanImage);
@@ -117,7 +122,7 @@ public class ScanFragment extends Fragment {
 
     /** Bị từ chối hẳn ("không hỏi lại") thì hệ thống không hiện hộp thoại nữa: phải mở Cài đặt ứng dụng. */
     private boolean mustOpenSettings() {
-        return viewModel.permissionAsked() && !shouldShowRequestPermissionRationale(Manifest.permission.CAMERA);
+        return viewModel.permissionDenied() && !shouldShowRequestPermissionRationale(Manifest.permission.CAMERA);
     }
 
     private void onPermissionButton() {
@@ -137,7 +142,7 @@ public class ScanFragment extends Fragment {
         boolean granted = hasCameraPermission();
         if (!granted) {
             showCameraMessage(R.string.scan_no_permission, true);
-        } else if (cameraProvider == null) {
+        } else if (cameraProvider == null && !cameraFailed) {
             binding.permissionBox.setVisibility(View.GONE);
             startCamera();
         }
@@ -145,6 +150,9 @@ public class ScanFragment extends Fragment {
     }
 
     private void showCameraMessage(int textRes, boolean withButton) {
+        if (textRes == R.string.scan_no_camera) {
+            cameraFailed = true;
+        }
         binding.permissionBox.setVisibility(View.VISIBLE);
         binding.permissionText.setText(textRes);
         binding.permissionButton.setVisibility(withButton ? View.VISIBLE : View.GONE);

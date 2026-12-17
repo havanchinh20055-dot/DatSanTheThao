@@ -23,7 +23,8 @@ public final class MoneyFormat {
     public static String compact(long vnd) {
         long abs = Math.abs(vnd);
         String sign = vnd < 0 ? "-" : "";
-        if (abs >= 1_000_000) {
+        // Chọn đơn vị theo giá trị sau khi làm tròn: 999.950 làm tròn thành 1000,0k nên phải viết "1tr".
+        if (abs >= 1_000_000 || Math.round(abs * 10.0 / 1_000) >= 10_000) {
             return sign + oneDecimal(abs, 1_000_000) + "tr";
         }
         if (abs >= 1_000) {

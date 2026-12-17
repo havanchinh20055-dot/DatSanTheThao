@@ -7,7 +7,7 @@
 
 <img src="docs/qr-tai-apk.png" alt="Mã QR tải SportHub" width="160" align="right">
 
-**[⬇ Tải SportHub v1.0 (APK, ~31 MB)](https://github.com/havanchinh20055-dot/DatSanTheThao/releases/download/v1.0/SportHub-v1.0.apk)** – Android 7.0 trở lên. Hoặc quét mã QR bên cạnh bằng điện thoại.
+**[⬇ Tải SportHub bản mới nhất (APK, ~31 MB)](https://github.com/havanchinh20055-dot/DatSanTheThao/releases/latest/download/SportHub.apk)** – Android 7.0 trở lên. Hoặc quét mã QR bên cạnh bằng điện thoại.
 
 Cài đặt: mở file APK vừa tải, cho phép "Cài ứng dụng không rõ nguồn gốc" khi máy hỏi. Nếu máy đã có bản build từ Android Studio (bản debug) thì gỡ bản đó trước, vì hai bản khác chữ ký. Đăng nhập bằng [tài khoản demo](#tài-khoản-demo).
 

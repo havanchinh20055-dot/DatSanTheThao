@@ -1,6 +1,8 @@
 package vn.edu.hau.sporthub.ui.owner;
 
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -15,11 +17,21 @@ import java.time.LocalDate;
 
 import vn.edu.hau.sporthub.R;
 import vn.edu.hau.sporthub.databinding.FragmentTodayScheduleBinding;
+import vn.edu.hau.sporthub.ui.common.MinuteTicker;
 import vn.edu.hau.sporthub.ui.common.UiState;
 import vn.edu.hau.sporthub.util.DateText;
 
 /** Tab "Hôm nay" của chủ sân (Kế hoạch màn 10). */
 public class TodayScheduleFragment extends Fragment {
+    /** Để màn mở lâu vẫn đúng giờ: mỗi phút tính lại (lượt vừa kết thúc, qua ngày mới). */
+    private final Handler ticker = new Handler(Looper.getMainLooper());
+    private final Runnable tick = new Runnable() {
+        @Override
+        public void run() {
+            viewModel.refreshNow();
+            ticker.postDelayed(this, MinuteTicker.PERIOD_MS);
+        }
+    };
     private FragmentTodayScheduleBinding binding;
     private TodayScheduleViewModel viewModel;
 
@@ -44,6 +56,13 @@ public class TodayScheduleFragment extends Fragment {
     public void onResume() {
         super.onResume();
         viewModel.refreshNow();
+        ticker.postDelayed(tick, MinuteTicker.PERIOD_MS);
+    }
+
+    @Override
+    public void onPause() {
+        super.onPause();
+        ticker.removeCallbacks(tick);
     }
 
     private void render(UiState<TodayScheduleViewModel.Screen> state, TodayScheduleAdapter adapter) {

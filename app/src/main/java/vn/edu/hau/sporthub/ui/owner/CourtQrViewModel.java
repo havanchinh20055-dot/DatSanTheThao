@@ -40,6 +40,10 @@ public class CourtQrViewModel extends ViewModel {
     }
 
     public void start(String id) {
+        if (id == null || id.isEmpty()) {
+            court.setValue(UiState.error(R.string.court_qr_gone)); // thiếu mã sân: không đọc Firestore
+            return;
+        }
         if (id.equals(courtId)) {
             return; // xoay màn hình: giữ dữ liệu cũ
         }

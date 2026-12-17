@@ -1,6 +1,8 @@
 package vn.edu.hau.sporthub.ui.owner;
 
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -14,12 +16,22 @@ import com.google.android.material.tabs.TabLayout;
 
 import vn.edu.hau.sporthub.R;
 import vn.edu.hau.sporthub.databinding.FragmentStatsBinding;
+import vn.edu.hau.sporthub.ui.common.MinuteTicker;
 import vn.edu.hau.sporthub.ui.common.UiState;
 import vn.edu.hau.sporthub.util.ChartScale;
 import vn.edu.hau.sporthub.util.MoneyFormat;
 
 /** Tab "Thống kê" của chủ sân (Kế hoạch màn 11): doanh thu, lượt đặt, tỉ lệ check-in 7 ngày gần nhất. */
 public class StatsFragment extends Fragment {
+    /** Để màn mở lâu vẫn đúng giờ: mỗi phút tính lại (lượt vừa kết thúc, qua ngày mới). */
+    private final Handler ticker = new Handler(Looper.getMainLooper());
+    private final Runnable tick = new Runnable() {
+        @Override
+        public void run() {
+            viewModel.refreshNow();
+            ticker.postDelayed(this, MinuteTicker.PERIOD_MS);
+        }
+    };
     private FragmentStatsBinding binding;
     private StatsViewModel viewModel;
 
@@ -58,6 +70,13 @@ public class StatsFragment extends Fragment {
     public void onResume() {
         super.onResume();
         viewModel.refreshNow();
+        ticker.postDelayed(tick, MinuteTicker.PERIOD_MS);
+    }
+
+    @Override
+    public void onPause() {
+        super.onPause();
+        ticker.removeCallbacks(tick);
     }
 
     private void render() {
@@ -82,6 +101,7 @@ public class StatsFragment extends Fragment {
         int ended = s.checkedIn + s.noShow;
         binding.rateValue.setText(s.ratePercent < 0 ? getString(R.string.stats_rate_none)
                 : getString(R.string.stats_percent, s.ratePercent));
+        binding.rateDetail.setVisibility(ended == 0 ? View.GONE : View.VISIBLE);
         binding.rateDetail.setText(getResources().getQuantityString(R.plurals.stats_rate_detail, ended, s.checkedIn, ended));
 
         boolean empty = s.totalBookings == 0;

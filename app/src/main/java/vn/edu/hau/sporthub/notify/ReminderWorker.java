@@ -5,13 +5,17 @@ import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.content.res.Configuration;
 import android.os.Build;
+import android.os.LocaleList;
 
 import androidx.annotation.NonNull;
 import androidx.core.app.NotificationChannelCompat;
 import androidx.core.app.NotificationCompat;
+import androidx.core.app.LocaleManagerCompat;
 import androidx.core.app.NotificationManagerCompat;
 import androidx.core.content.ContextCompat;
+import androidx.core.os.LocaleListCompat;
 import androidx.work.Worker;
 import androidx.work.WorkerParameters;
 
@@ -41,6 +45,22 @@ public class ReminderWorker extends Worker {
         super(context, params);
     }
 
+    /**
+     * Android 13+ tự áp ngôn ngữ chọn trong app cho mọi Context. Máy cũ hơn thì AppCompat chỉ áp cho Activity,
+     * nên tự tạo Context theo ngôn ngữ đã chọn (nếu biết) để thông báo đúng ngôn ngữ.
+     */
+    static Context localized(Context ctx) {
+        // LocaleManagerCompat đọc ngôn ngữ AppCompat đã lưu (autoStoreLocales), dùng được cả khi app chưa mở
+        // Activity nào (WorkManager khởi động tiến trình chỉ để chạy lời nhắc).
+        LocaleListCompat chosen = LocaleManagerCompat.getApplicationLocales(ctx);
+        if (Build.VERSION.SDK_INT >= 33 || chosen.isEmpty() || chosen.get(0) == null) {
+            return ctx;
+        }
+        Configuration c = new Configuration(ctx.getResources().getConfiguration());
+        c.setLocales(new LocaleList(chosen.get(0)));
+        return ctx.createConfigurationContext(c);
+    }
+
     /** Tạo kênh thông báo (Android 8+); gọi lại nhiều lần không sao. */
     public static void createChannel(Context context) {
         NotificationManagerCompat.from(context).createNotificationChannel(
@@ -53,7 +73,7 @@ public class ReminderWorker extends Worker {
     @NonNull
     @Override
     public Result doWork() {
-        Context ctx = getApplicationContext();
+        Context ctx = localized(getApplicationContext());
         String bookingId = getInputData().getString(Reminders.KEY_BOOKING_ID);
         String owner = getInputData().getString(Reminders.KEY_USER_ID);
         if (bookingId == null || !ReminderPlan.belongsTo(FirebaseAuth.getInstance().getUid(), owner)
@@ -64,7 +84,12 @@ public class ReminderWorker extends Worker {
         String time = ctx.getString(R.string.court_hours_range,
                 TimeUtils.formatMinute(getInputData().getInt(Reminders.KEY_START, 0)),
                 TimeUtils.formatMinute(getInputData().getInt(Reminders.KEY_END, 0)));
-        Intent open = new Intent(ctx, SplashActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        // Mở lại app như bấm biểu tượng: app đang chạy thì đưa lên trước, giữ nguyên màn đang xem.
+        Intent open = ctx.getPackageManager().getLaunchIntentForPackage(ctx.getPackageName());
+        if (open == null) {
+            open = new Intent(ctx, SplashActivity.class);
+        }
+        open.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED);
         PendingIntent tap = PendingIntent.getActivity(ctx, bookingId.hashCode(), open,
                 PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
         String body = ctx.getString(R.string.reminder_body, courtName == null ? "" : courtName, time);
