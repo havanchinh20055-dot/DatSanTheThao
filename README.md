@@ -86,7 +86,7 @@ Bản debug có nút tạo 8 sân mẫu ở Hà Nội (2 sân mỗi môn) cho ch
 
 Bấm lại lần nữa không tạo trùng: app chỉ thêm những sân mẫu còn thiếu (so theo tên). Nút này không có trong bản release.
 
-Sau khi đã có sân, bản debug còn có nút tạo **lịch sử đặt sân** cho người chơi (dùng cho tab Đã qua, và cho thống kê ở các giai đoạn sau):
+Sau khi đã có sân, bản debug còn có nút tạo **lịch sử đặt sân** cho người chơi (dùng cho tab Đã qua và màn Thống kê của chủ sân):
 
 1. Đăng nhập `player@sporthub.test` → tab **Tài khoản** → **Tạo lịch sử đặt mẫu**.
 2. App tạo 26 lượt đặt trong 13 ngày trước hôm nay (2 lượt mỗi ngày, rải đều các sân): phần lớn **Đã check-in**, một số **Không đến** và **Đã hủy**.
