@@ -42,4 +42,25 @@ public class AccountFormsTest {
         // Tài khoản cũ có thể có mật khẩu ngắn; để Firebase quyết định.
         assertTrue(AccountForms.validateLogin("a@b.vn", "1").isEmpty());
     }
+
+    @Test
+    public void changePasswordValidOnlyWhenAllRulesPass() {
+        assertTrue(AccountForms.validateChangePassword("123456", "abcdef", "abcdef").isEmpty());
+    }
+
+    @Test
+    public void changePasswordReportsEachField() {
+        Map<Field, Integer> e = AccountForms.validateChangePassword("", "abc", "abd");
+        assertEquals(Integer.valueOf(R.string.err_password_required), e.get(Field.CURRENT));
+        assertEquals(Integer.valueOf(R.string.err_password_short), e.get(Field.PASSWORD));
+        assertEquals(Integer.valueOf(R.string.err_confirm_mismatch), e.get(Field.CONFIRM));
+        assertEquals(Integer.valueOf(R.string.err_password_required),
+                AccountForms.validateChangePassword("123456", "", "").get(Field.PASSWORD));
+    }
+
+    @Test
+    public void changePasswordRejectsSamePassword() {
+        assertEquals(Integer.valueOf(R.string.err_password_same),
+                AccountForms.validateChangePassword("123456", "123456", "123456").get(Field.PASSWORD));
+    }
 }

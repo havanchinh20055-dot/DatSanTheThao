@@ -13,7 +13,7 @@ import vn.edu.hau.sporthub.util.TextNormalizer;
  * Lỗi vai trò dùng key null vì vai trò không phải ô nhập.
  */
 public final class AccountForms {
-    public enum Field { NAME, EMAIL, PHONE, PASSWORD, CONFIRM }
+    public enum Field { NAME, EMAIL, PHONE, CURRENT, PASSWORD, CONFIRM }
 
     static final int NAME_MAX = 50;
     /** Firebase Authentication yêu cầu mật khẩu tối thiểu 6 ký tự. */
@@ -71,6 +71,25 @@ public final class AccountForms {
         checkName(errors, name);
         checkPhone(errors, phone);
         checkRole(errors, role);
+        return errors;
+    }
+
+    /** Đổi mật khẩu: mật khẩu hiện tại (để xác thực lại), mật khẩu mới ≥ 6 ký tự và khác mật khẩu cũ, nhập lại khớp. */
+    public static Map<Field, Integer> validateChangePassword(String current, String next, String confirm) {
+        Map<Field, Integer> errors = new LinkedHashMap<>();
+        if (current == null || current.isEmpty()) {
+            errors.put(Field.CURRENT, R.string.err_password_required);
+        }
+        if (next == null || next.isEmpty()) {
+            errors.put(Field.PASSWORD, R.string.err_password_required);
+        } else if (next.length() < PASSWORD_MIN) {
+            errors.put(Field.PASSWORD, R.string.err_password_short);
+        } else if (next.equals(current)) {
+            errors.put(Field.PASSWORD, R.string.err_password_same);
+        }
+        if (confirm == null || !confirm.equals(next)) {
+            errors.put(Field.CONFIRM, R.string.err_confirm_mismatch);
+        }
         return errors;
     }
 

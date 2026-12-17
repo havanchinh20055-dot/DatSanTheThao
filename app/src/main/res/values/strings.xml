@@ -246,4 +246,7 @@
     <string name="action_done">Xong</string>
     <string name="booking_check_in">Check-in</string>
     <string name="cd_scan">Quét mã QR</string>
+
+    <!-- Giai đoạn 5 -->
+    <string name="err_password_same">Mật khẩu mới phải khác mật khẩu hiện tại</string>
 </resources>

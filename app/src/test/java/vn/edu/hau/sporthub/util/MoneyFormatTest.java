@@ -11,4 +11,13 @@ public class MoneyFormatTest {
         assertEquals("1.250.000đ", MoneyFormat.full(1_250_000));
         assertEquals("0đ", MoneyFormat.full(0));
     }
+
+    @Test
+    public void compactShortensMillionsAndThousands() {
+        assertEquals("950k", MoneyFormat.compact(950000));
+        assertEquals("1,2tr", MoneyFormat.compact(1200000));
+        assertEquals("15tr", MoneyFormat.compact(15000000));
+        assertEquals("0", MoneyFormat.compact(0));
+        assertEquals("500", MoneyFormat.compact(500));
+    }
 }
