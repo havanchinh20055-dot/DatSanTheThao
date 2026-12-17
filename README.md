@@ -3,7 +3,28 @@
 Ứng dụng Android đặt sân thể thao (bóng đá mini, cầu lông, pickleball, tennis) và check-in bằng mã QR tại sân, cập nhật theo thời gian thực. Dùng Google Firebase (Authentication, Cloud Firestore) và ML Kit.
 Đồ án môn *Lập trình cho thiết bị di động*, Trường Đại học Kiến trúc Hà Nội, nhóm 8.
 
-> **Đang làm lại theo kế hoạch mới: xong giai đoạn 5/6 (đủ chức năng).** Đã có đăng ký theo vai trò, đăng nhập, quên mật khẩu; tab Tài khoản với **sửa thông tin, đổi mật khẩu, giao diện sáng/tối, ngôn ngữ Việt/Anh**; chủ sân thêm/sửa/xóa sân, xem và chia sẻ **mã QR của sân**, xem **Lịch hôm nay** và **Thống kê 7 ngày** cập nhật tức thì; người chơi xem danh sách sân (tìm theo tên không cần dấu, lọc theo môn), chọn ngày và khung giờ trên lưới ô 30 phút cập nhật tức thì, đặt sân, xem và hủy lượt ở **Lịch của tôi**, **quét mã QR tại sân để check-in** (camera hoặc ảnh trong thư viện), nhận **thông báo nhắc 30 phút trước giờ chơi**. README đầy đủ (ảnh màn hình) sẽ có ở giai đoạn 6.
+## Tải về
+
+<img src="docs/qr-tai-apk.png" alt="Mã QR tải SportHub" width="160" align="right">
+
+**[⬇ Tải SportHub v1.0 (APK, ~31 MB)](https://github.com/havanchinh20055-dot/DatSanTheThao/releases/download/v1.0/SportHub-v1.0.apk)** – Android 7.0 trở lên. Hoặc quét mã QR bên cạnh bằng điện thoại.
+
+Cài đặt: mở file APK vừa tải, cho phép "Cài ứng dụng không rõ nguồn gốc" khi máy hỏi. Nếu máy đã có bản build từ Android Studio (bản debug) thì gỡ bản đó trước, vì hai bản khác chữ ký. Đăng nhập bằng [tài khoản demo](#tài-khoản-demo).
+
+## Chức năng
+
+- **Chung:** đăng ký theo vai trò (người chơi / chủ sân), đăng nhập, quên mật khẩu; tab Tài khoản: sửa thông tin, đổi mật khẩu, giao diện sáng / tối / theo hệ thống, ngôn ngữ Việt / Anh.
+- **Người chơi:** danh sách sân (tìm theo tên không cần dấu, lọc theo môn); lưới khung giờ 30 phút cập nhật tức thì khi người khác đặt; đặt sân không trùng (transaction); **Lịch của tôi** (Sắp tới / Đã qua, hủy trước giờ chơi hơn 1 tiếng); **quét mã QR tại sân để check-in** (camera hoặc ảnh trong thư viện); thông báo nhắc 30 phút trước giờ chơi.
+- **Chủ sân:** thêm / sửa / xóa sân; **mã QR của sân** để in và chia sẻ; **Lịch hôm nay** cập nhật tức thì khi khách check-in; **Thống kê** 7 ngày (doanh thu, lượt đặt, tỉ lệ check-in, biểu đồ cột).
+
+## Ảnh chụp màn hình
+
+| | | | |
+|:-:|:-:|:-:|:-:|
+| <img src="docs/screenshots/02-dang-nhap.png" width="180"><br>Đăng nhập | <img src="docs/screenshots/03-trang-chu.png" width="180"><br>Trang chủ | <img src="docs/screenshots/04-chi-tiet-san.png" width="180"><br>Chọn khung giờ | <img src="docs/screenshots/05-xac-nhan.png" width="180"><br>Xác nhận đặt sân |
+| <img src="docs/screenshots/06-lich-cua-toi.png" width="180"><br>Lịch của tôi | <img src="docs/screenshots/07-quet-qr.jpg" width="180"><br>Quét QR | <img src="docs/screenshots/07b-check-in-thanh-cong.jpg" width="180"><br>Check-in thành công | <img src="docs/screenshots/12-tai-khoan.png" width="180"><br>Tài khoản |
+| <img src="docs/screenshots/08-san-cua-toi.png" width="180"><br>Sân của tôi (chủ sân) | <img src="docs/screenshots/09-ma-qr-san.png" width="180"><br>Mã QR của sân | <img src="docs/screenshots/10-lich-hom-nay.png" width="180"><br>Lịch hôm nay | <img src="docs/screenshots/11-thong-ke.png" width="180"><br>Thống kê |
+| <img src="docs/screenshots/01-splash.png" width="180"><br>Màn chờ | <img src="docs/screenshots/02b-dang-ky.png" width="180"><br>Đăng ký | <img src="docs/screenshots/13-toi-trang-chu.png" width="180"><br>Giao diện tối | <img src="docs/screenshots/14-en-thong-ke.png" width="180"><br>Tiếng Anh |
 
 ## Tài liệu
 
@@ -28,6 +49,25 @@ gradlew.bat testDebugUnitTest      :: chạy unit test
 gradlew.bat lintDebug              :: kiểm tra chuỗi viết cứng, chuỗi thiếu bản tiếng Anh
 ```
 
+### Build APK release (đã ký)
+
+Keystore và mật khẩu **không** có trong repo (đã gitignore). Muốn tự build bản release đã ký:
+
+1. Tạo keystore ở thư mục gốc dự án (JDK có sẵn `keytool`):
+   ```bat
+   keytool -genkeypair -v -keystore sporthub-release.jks -alias sporthub -keyalg RSA -keysize 2048 -validity 10000
+   ```
+2. Tạo file `keystore.properties` cạnh đó:
+   ```properties
+   storeFile=sporthub-release.jks
+   storePassword=<mật khẩu keystore>
+   keyAlias=sporthub
+   keyPassword=<mật khẩu khóa>
+   ```
+3. `gradlew.bat assembleRelease` → APK ở `app\build\outputs\apk\release\app-release.apk`. Không có `keystore.properties` thì Gradle vẫn chạy nhưng ra `app-release-unsigned.apk` (chưa cài được).
+
+Bản release khác chữ ký với bản debug, nên phải **gỡ bản debug** trên máy trước khi cài bản release (và ngược lại).
+
 ## Tài khoản demo
 
 | Vai trò | Email | Mật khẩu |
@@ -46,7 +86,7 @@ Bản debug có nút tạo 8 sân mẫu ở Hà Nội (2 sân mỗi môn) cho ch
 
 Bấm lại lần nữa không tạo trùng: app chỉ thêm những sân mẫu còn thiếu (so theo tên). Nút này không có trong bản release.
 
-Sau khi đã có sân, bản debug còn có nút tạo **lịch sử đặt sân** cho người chơi (dùng cho tab Đã qua, và cho thống kê ở các giai đoạn sau):
+Sau khi đã có sân, bản debug còn có nút tạo **lịch sử đặt sân** cho người chơi (dùng cho tab Đã qua và màn Thống kê của chủ sân):
 
 1. Đăng nhập `player@sporthub.test` → tab **Tài khoản** → **Tạo lịch sử đặt mẫu**.
 2. App tạo 26 lượt đặt trong 13 ngày trước hôm nay (2 lượt mỗi ngày, rải đều các sân): phần lớn **Đã check-in**, một số **Không đến** và **Đã hủy**.
