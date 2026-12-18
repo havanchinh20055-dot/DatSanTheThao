@@ -69,12 +69,33 @@ Bản release khác chữ ký với bản debug, nên phải **gỡ bản debug*
 
 ## Tài khoản demo
 
-| Vai trò | Email | Mật khẩu |
-|---|---|---|
-| Người chơi | `player@sporthub.test` | `123456` |
-| Chủ sân | `owner@sporthub.test` | `123456` |
+Mọi tài khoản dưới đây dùng mật khẩu **`123456`**. Dữ liệu đã có sẵn: 23 sân của 8 chủ sân và hơn 140 lượt đặt trong 3 tuần qua và tuần tới (đã check-in, không đến, đã hủy, sắp tới), nên Lịch của tôi, Lịch hôm nay và Thống kê đều có số liệu ngay.
 
-Email đuôi `.test` không nhận được thư. Muốn thử **Quên mật khẩu** thật thì đăng ký thêm một tài khoản bằng email thật của bạn.
+**Người chơi**
+
+| Họ tên | Email |
+|---|---|
+| Hà Văn Chính | `chinh@sporthub.test` |
+| Nguyễn Minh Hiếu | `hieu@sporthub.test` |
+| Tạ Trần Đại Dương | `duong@sporthub.test` |
+| Đỗ Thị Quỳnh Hương | `huong@sporthub.test` |
+
+**Chủ sân** (mỗi người một địa điểm, 2–3 sân)
+
+| Họ tên | Email | Địa điểm | Môn | Địa chỉ |
+|---|---|---|---|---|
+| Nguyễn Văn Hùng | `hung@sporthub.test` | Sân bóng Hùng Phát | Bóng đá | 25 Trần Duy Hưng, Cầu Giấy |
+| Trần Quốc Tuấn | `tuan@sporthub.test` | Sân bóng Tuấn Anh | Bóng đá | 128 Nguyễn Xiển, Thanh Xuân |
+| Lê Thị Mai | `mai@sporthub.test` | Cầu lông Hoàng Mai | Cầu lông | 66 Tam Trinh, Hoàng Mai |
+| Phạm Đức Anh | `ducanh@sporthub.test` | Cầu lông Đức Anh | Cầu lông | 15 Phạm Văn Đồng, Bắc Từ Liêm |
+| Vũ Minh Khoa | `khoa@sporthub.test` | Pickleball Hồ Tây | Pickleball | 80 Âu Cơ, Tây Hồ |
+| Đặng Thu Hà | `ha@sporthub.test` | Pickleball Bồ Đề | Pickleball | 210 Nguyễn Văn Cừ, Long Biên |
+| Bùi Thanh Sơn | `son@sporthub.test` | Tennis Thanh Sơn | Tennis | 9 Hoàng Quốc Việt, Cầu Giấy |
+| Hoàng Ngọc Lan | `lan@sporthub.test` | Tennis Ngọc Lan | Tennis | 36 Lê Văn Lương, Thanh Xuân |
+
+Ngoài ra vẫn còn hai tài khoản thử chung `player@sporthub.test` (người chơi) và `owner@sporthub.test` (chủ sân), cùng mật khẩu.
+
+Cả nhóm dùng chung các tài khoản này trên cùng một cơ sở dữ liệu: muốn thử đổi mật khẩu hay sửa hồ sơ thì tự đăng ký tài khoản riêng. Email đuôi `.test` không nhận được thư; muốn thử **Quên mật khẩu** thì đăng ký bằng email thật.
 
 ## Dữ liệu mẫu
 
