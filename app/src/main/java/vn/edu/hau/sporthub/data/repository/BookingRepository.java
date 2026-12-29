@@ -26,7 +26,7 @@ import vn.edu.hau.sporthub.util.DateText;
  * Đặt sân, hủy sân và lịch đặt (collection bookings và slots).
  *
  * Chống đặt trùng (Kế hoạch mục 7.2): client Android không chạy được query bên trong transaction, nên
- * mỗi ô 30 phút có một tài liệu "khóa" slots/{courtId}_{date}_{minute}. Đặt sân = trong một transaction,
+ * mỗi khung giờ (1 tiếng) có một tài liệu "khóa" slots/{courtId}_{date}_{minute}. Đặt sân = trong một transaction,
  * đọc mọi ô cần giữ; còn trống hết thì tạo lượt đặt và tạo các ô. Nếu hai người cùng bấm, Firestore
  * phát hiện tài liệu đã đọc bị người kia ghi trước và chạy lại hàm của người sau: lần chạy lại thấy ô đã
  * tồn tại nên báo "vừa có người đặt". Vì vậy không thể có hai lượt cùng giữ một ô.
@@ -152,6 +152,20 @@ public class BookingRepository {
                 .update("status", BookingStatus.CHECKED_IN.name(), "checkedInAt", FieldValue.serverTimestamp())
                 .addOnSuccessListener(once::onSuccess)
                 .addOnFailureListener(once::onError);
+    }
+
+    /**
+     * Một lượt đặt, cập nhật realtime (màn chi tiết lượt đặt): check-in hay hủy ở màn khác thì màn chi tiết
+     * đổi ngay. null nếu lượt không tồn tại. Luật chỉ cho người đặt và chủ sân đọc.
+     */
+    public ListenerRegistration listen(String bookingId, ResultCallback<Booking> cb) {
+        return bookings.document(bookingId).addSnapshotListener((snap, e) -> {
+            if (e != null) {
+                cb.onError(e);
+            } else {
+                cb.onSuccess(snap != null && snap.exists() ? snap.toObject(Booking.class) : null);
+            }
+        });
     }
 
     /** Mọi lượt đặt của một người chơi, cập nhật realtime (Lịch của tôi). Sắp xếp phía client. */

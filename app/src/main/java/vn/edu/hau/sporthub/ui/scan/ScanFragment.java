@@ -1,6 +1,8 @@
 package vn.edu.hau.sporthub.ui.scan;
 
 import android.Manifest;
+import android.content.ClipboardManager;
+import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.drawable.Animatable;
@@ -11,6 +13,7 @@ import android.provider.Settings;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.inputmethod.EditorInfo;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.PickVisualMediaRequest;
@@ -18,6 +21,7 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.OptIn;
+import androidx.appcompat.app.AlertDialog;
 import androidx.camera.core.CameraSelector;
 import androidx.camera.core.ExperimentalGetImage;
 import androidx.camera.core.ImageAnalysis;
@@ -29,6 +33,7 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.fragment.NavHostFragment;
 
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.snackbar.Snackbar;
 import com.google.common.util.concurrent.ListenableFuture;
 import com.google.mlkit.vision.barcode.BarcodeScanner;
@@ -38,6 +43,7 @@ import com.google.mlkit.vision.barcode.common.Barcode;
 import com.google.mlkit.vision.common.InputImage;
 
 import java.io.IOException;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -45,8 +51,12 @@ import java.util.concurrent.atomic.AtomicBoolean;
 
 import vn.edu.hau.sporthub.R;
 import vn.edu.hau.sporthub.data.model.Booking;
+import vn.edu.hau.sporthub.databinding.DialogCheckinCodeBinding;
 import vn.edu.hau.sporthub.databinding.FragmentScanBinding;
+import vn.edu.hau.sporthub.ui.common.CheckInText;
+import vn.edu.hau.sporthub.ui.common.SimpleTextWatcher;
 import vn.edu.hau.sporthub.ui.common.SystemBarInsets;
+import vn.edu.hau.sporthub.util.CheckInCode;
 import vn.edu.hau.sporthub.util.TimeUtils;
 
 /**
@@ -101,6 +111,7 @@ public class ScanFragment extends Fragment {
         binding.pickImageButton.setOnClickListener(v -> pickImage.launch(new PickVisualMediaRequest.Builder()
                 .setMediaType(ActivityResultContracts.PickVisualMedia.ImageOnly.INSTANCE)
                 .build()));
+        binding.manualCodeButton.setOnClickListener(v -> showCodeDialog());
         viewModel.outcome().observe(getViewLifecycleOwner(), this::render);
 
         if (!hasCameraPermission() && !viewModel.permissionAsked()) {
@@ -278,6 +289,63 @@ public class ScanFragment extends Fragment {
                 .addOnFailureListener(e -> snack(R.string.scan_no_code_in_image));
     }
 
+    /**
+     * Hộp nhập mã check-in. Nút Check-in chỉ đóng hộp khi mã đúng định dạng (6 ký tự); sai thì báo ngay dưới ô,
+     * không gửi lên mạng. Nút Dán ở cuối ô lấy chữ đang có trong bộ nhớ tạm.
+     */
+    private void showCodeDialog() {
+        if (!viewModel.isIdle()) {
+            return;
+        }
+        DialogCheckinCodeBinding d = DialogCheckinCodeBinding.inflate(getLayoutInflater());
+        d.codeLayout.setEndIconOnClickListener(v -> {
+            CharSequence clip = clipboardText();
+            if (clip != null) {
+                d.codeInput.setText(clip.toString().trim());
+                d.codeInput.setSelection(d.codeInput.length());
+            }
+        });
+        AlertDialog dialog = new MaterialAlertDialogBuilder(requireContext())
+                .setTitle(R.string.checkin_code_title)
+                .setView(d.getRoot())
+                .setNegativeButton(R.string.action_cancel, null)
+                .setPositiveButton(R.string.booking_check_in, null)
+                .create();
+        Runnable submit = () -> {
+            String code = d.codeInput.getText() == null ? "" : d.codeInput.getText().toString();
+            if (CheckInCode.normalize(code) == null) {
+                d.codeLayout.setError(getString(R.string.checkin_code_invalid));
+                return;
+            }
+            dialog.dismiss();
+            handled.set(true);
+            setAnalyzing(false);
+            viewModel.onManualCode(code);
+        };
+        d.codeInput.setOnEditorActionListener((v, actionId, event) -> {
+            if (actionId == EditorInfo.IME_ACTION_DONE) {
+                submit.run();
+                return true;
+            }
+            return false;
+        });
+        d.codeInput.addTextChangedListener(new SimpleTextWatcher(() -> d.codeLayout.setError(null)));
+        dialog.setOnShowListener(x -> dialog.getButton(AlertDialog.BUTTON_POSITIVE)
+                .setOnClickListener(v -> submit.run()));
+        dialog.show();
+        d.codeInput.requestFocus();
+    }
+
+    @Nullable
+    private CharSequence clipboardText() {
+        ClipboardManager cm = (ClipboardManager) requireContext().getSystemService(Context.CLIPBOARD_SERVICE);
+        if (cm == null || !cm.hasPrimaryClip() || cm.getPrimaryClip() == null
+                || cm.getPrimaryClip().getItemCount() == 0) {
+            return null;
+        }
+        return cm.getPrimaryClip().getItemAt(0).coerceToText(requireContext());
+    }
+
     @Nullable
     private static String firstValue(List<Barcode> codes) {
         for (Barcode b : codes) {
@@ -331,12 +399,21 @@ public class ScanFragment extends Fragment {
             case WRONG_COURT:
                 return getString(R.string.checkin_wrong_court, o.booking == null ? "" : o.booking.courtName);
             case TOO_EARLY:
-                return getString(R.string.checkin_too_early, o.opensAt == null ? ""
-                        : TimeUtils.formatMinute(o.opensAt.getHour() * 60 + o.opensAt.getMinute()));
+                if (o.opensAt == null) {
+                    return getString(R.string.checkin_too_early, "");
+                }
+                return getString(R.string.checkin_too_early,
+                        CheckInText.opensAt(requireContext(), o.opensAt, LocalDate.now()));
             case ALREADY:
                 return getString(R.string.checkin_already);
             case NONE:
                 return getString(R.string.checkin_none);
+            case WRONG_CODE:
+                return getString(R.string.checkin_wrong_code);
+            case CANCELLED:
+                return getString(R.string.checkin_cancelled);
+            case ENDED:
+                return getString(R.string.checkin_ended);
             default:
                 return getString(R.string.checkin_invalid);
         }

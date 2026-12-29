@@ -46,7 +46,8 @@ public class CourtDetailFragment extends Fragment {
     public static final String KEY_BOOKED = "booked";
     private static final String PREFS = "sporthub";
     private static final String KEY_NOTIF_ASKED = "notif_asked";
-    private static final int GRID_COLUMNS = 4;
+    /** Mỗi ô ghi cả giờ bắt đầu và kết thúc ("06:00 – 07:00") nên xếp 3 cột. */
+    private static final int GRID_COLUMNS = 3;
 
     private FragmentCourtDetailBinding binding;
     private CourtDetailViewModel viewModel;
@@ -211,7 +212,6 @@ public class CourtDetailFragment extends Fragment {
         binding.selectionText.setText(getString(R.string.slot_selection_summary, range,
                 DurationText.format(requireContext(), s.end - s.start)));
         binding.selectionTotal.setText(MoneyFormat.full(s.total));
-        binding.selectionHint.setVisibility(s.canContinue ? View.GONE : View.VISIBLE);
         binding.continueButton.setEnabled(s.canContinue);
     }
 

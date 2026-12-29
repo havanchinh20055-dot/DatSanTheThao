@@ -407,6 +407,38 @@
         <item name="android:letterSpacing">0</item>
     </style>
 
+    <!-- Nút nhỏ nền nhạt trong thẻ (Sao chép mã check-in) -->
+    <style name="Widget.SportHub.Button.Small.Tonal" parent="Widget.Material3.Button.TonalButton">
+        <item name="android:minHeight">40dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">14dp</item>
+        <item name="cornerRadius">12dp</item>
+        <item name="iconSize">18dp</item>
+        <item name="iconPadding">6dp</item>
+        <item name="backgroundTint">@color/sh_card</item>
+        <item name="android:textColor">@color/sh_text</item>
+        <item name="iconTint">@color/sh_accent_strong</item>
+        <item name="android:textAppearance">@style/TextAppearance.SportHub.LabelMedium</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <!-- Nút Hủy nhỏ, viền đỏ, trong thẻ lượt đặt (cao bằng nút Check-in bên cạnh) -->
+    <style name="Widget.SportHub.Button.Small.DangerOutlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">40dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="cornerRadius">12dp</item>
+        <item name="android:textAppearance">@style/TextAppearance.SportHub.LabelMedium</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textColor">@color/sh_bad_fg</item>
+        <item name="strokeColor">@color/sh_bad_fg</item>
+        <item name="rippleColor">@color/sh_bad_bg</item>
+    </style>
+
     <!-- Tab chữ có gạch chân (Lịch đặt của tôi) -->
     <style name="Widget.SportHub.UnderlineTabs" parent="Widget.Material3.TabLayout">
         <item name="android:background">@android:color/transparent</item>
@@ -435,6 +467,28 @@
         <item name="android:paddingTop">3dp</item>
         <item name="android:paddingBottom">3dp</item>
         <item name="android:textAppearance">@style/TextAppearance.SportHub.LabelSmall</item>
+    </style>
+
+    <!-- Một ô số liệu ở thẻ hồ sơ người chơi: số lớn ở trên, nhãn nhỏ ở dưới -->
+    <style name="Widget.SportHub.SummaryCell" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:gravity">center_horizontal</item>
+        <item name="android:orientation">vertical</item>
+    </style>
+    <style name="Widget.SportHub.SummaryValue" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textAppearance">@style/TextAppearance.SportHub.TitleLarge</item>
+        <item name="android:textColor">@color/sh_text</item>
+    </style>
+    <style name="Widget.SportHub.SummaryLabel" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">2dp</item>
+        <item name="android:textAppearance">@style/TextAppearance.SportHub.BodySmall</item>
+        <item name="android:textColor">@color/sh_text_secondary</item>
     </style>
 
     <!-- Một dòng bấm được trong màn Tài khoản (Sửa thông tin, Đổi mật khẩu) -->

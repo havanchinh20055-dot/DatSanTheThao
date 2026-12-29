@@ -1,5 +1,6 @@
 package vn.edu.hau.sporthub.util;
 
+import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
@@ -70,8 +71,34 @@ public class BookingRulesTest {
 
     @Test
     public void slotIdsCoverHalfOpenRange() {
-        assertEquals(Arrays.asList(1080, 1110, 1140), BookingRules.slotMinutes(1080, 1170));
+        assertEquals(Arrays.asList(1080, 1140, 1200), BookingRules.slotMinutes(1080, 1260));
         assertEquals("c1_2026-12-18_1080", BookingRules.slotId("c1", "2026-12-18", 1080));
+    }
+
+    @Test
+    public void gridSkipsPartialFramesOfLegacyHours() {
+        assertEquals(Arrays.asList(360, 420), BookingRules.gridMinutes(330, 500)); // 05:30 – 08:20
+        assertEquals(Arrays.asList(1200, 1260), BookingRules.gridMinutes(1200, 1320));
+        assertTrue(BookingRules.gridMinutes(400, 430).isEmpty());
+    }
+
+    @Test
+    public void openHoursMustBeWholeHoursInsideSixToTwentyTwo() {
+        assertTrue(BookingRules.validOpenHours(360, 1320));
+        assertTrue(BookingRules.validOpenHours(540, 1020));
+        assertFalse(BookingRules.validOpenHours(300, 1320));
+        assertFalse(BookingRules.validOpenHours(360, 1380));
+        assertFalse(BookingRules.validOpenHours(390, 1320));
+        assertFalse(BookingRules.validOpenHours(600, 600));
+    }
+
+    @Test
+    public void legacyHoursAreNormalized() {
+        assertArrayEquals(new int[]{360, 1320}, BookingRules.normalizeOpenHours(330, 1380)); // 05:30 – 23:00
+        assertArrayEquals(new int[]{360, 1260}, BookingRules.normalizeOpenHours(360, 1290)); // 06:00 – 21:30
+        assertArrayEquals(new int[]{420, 1320}, BookingRules.normalizeOpenHours(390, 1350)); // 06:30 – 22:30
+        assertArrayEquals(new int[]{480, 1020}, BookingRules.normalizeOpenHours(480, 1020));
+        assertArrayEquals(new int[]{360, 1320}, BookingRules.normalizeOpenHours(1350, 1400)); // không còn khung nào
     }
 
     @Test
@@ -80,13 +107,13 @@ public class BookingRulesTest {
     }
 
     @Test
-    public void checkInWindowOpensFifteenMinutesEarlyUntilEnd() {
-        Booking b = booking(D, 1050, 1110, "BOOKED"); // 17:30–18:30
-        assertTrue(BookingRules.canCheckIn(b, D.atTime(17, 15)));
-        assertFalse(BookingRules.canCheckIn(b, D.atTime(17, 14)));
-        assertTrue(BookingRules.canCheckIn(b, D.atTime(18, 29)));
-        assertFalse(BookingRules.canCheckIn(b, D.atTime(18, 30)));
-        assertEquals(D.atTime(17, 15), BookingRules.checkInOpensAt(b));
+    public void checkInWindowOpensOneHourEarlyUntilEnd() {
+        Booking b = booking(D, 1080, 1140, "BOOKED"); // 18:00–19:00
+        assertTrue(BookingRules.canCheckIn(b, D.atTime(17, 0)));
+        assertFalse(BookingRules.canCheckIn(b, D.atTime(16, 59)));
+        assertTrue(BookingRules.canCheckIn(b, D.atTime(18, 59)));
+        assertFalse(BookingRules.canCheckIn(b, D.atTime(19, 0)));
+        assertEquals(D.atTime(17, 0), BookingRules.checkInOpensAt(b));
     }
 
     @Test

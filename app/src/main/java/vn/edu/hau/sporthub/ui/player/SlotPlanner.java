@@ -13,7 +13,8 @@ import java.util.TreeSet;
 import vn.edu.hau.sporthub.util.BookingRules;
 
 /**
- * Trạng thái lưới ô 30 phút của một sân trong một ngày và quy tắc chọn ô (chỉ chọn ô trống, liền nhau).
+ * Trạng thái lưới khung giờ (mỗi khung 1 tiếng, tròn giờ) của một sân trong một ngày và quy tắc chọn
+ * khung: chỉ chọn khung trống, nhiều khung thì phải liền nhau (07:00 – 08:00 rồi 08:00 – 09:00).
  * Lớp thuần Java để kiểm thử; ViewModel gọi load() mỗi khi sân, ngày hoặc các ô đã giữ thay đổi.
  */
 public class SlotPlanner {
@@ -40,7 +41,7 @@ public class SlotPlanner {
         date = d;
         minutes.clear();
         base.clear();
-        for (int m : BookingRules.slotMinutes(open, close)) {
+        for (int m : BookingRules.gridMinutes(open, close)) {
             minutes.add(m);
             State s;
             if (BookingRules.isPast(d, m, now)) {
@@ -120,7 +121,7 @@ public class SlotPlanner {
         return selected.size() * BookingRules.SLOT_MINUTES;
     }
 
-    /** Đủ tối thiểu 60 phút (2 ô) để sang màn xác nhận. */
+    /** Chọn ít nhất một khung là sang được màn xác nhận. */
     public boolean canContinue() {
         return selectedMinutes() >= BookingRules.MIN_BOOKING_MINUTES;
     }

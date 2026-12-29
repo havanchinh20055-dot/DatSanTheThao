@@ -15,9 +15,10 @@ import java.util.function.IntConsumer;
 
 import vn.edu.hau.sporthub.R;
 import vn.edu.hau.sporthub.databinding.ItemSlotBinding;
+import vn.edu.hau.sporthub.util.BookingRules;
 import vn.edu.hau.sporthub.util.TimeUtils;
 
-/** Lưới ô 30 phút của một ngày. Bấm ô nào thì báo phút của ô đó cho ViewModel. */
+/** Lưới khung giờ 1 tiếng của một ngày ("06:00 – 07:00"). Bấm khung nào thì báo phút bắt đầu của khung đó. */
 public class SlotAdapter extends ListAdapter<SlotAdapter.Cell, SlotAdapter.Holder> {
     /** Một ô trên lưới: phút bắt đầu và trạng thái tô màu. */
     public static final class Cell {
@@ -46,7 +47,8 @@ public class SlotAdapter extends ListAdapter<SlotAdapter.Cell, SlotAdapter.Holde
     @Override
     public void onBindViewHolder(@NonNull Holder h, int position) {
         Cell c = getItem(position);
-        h.b.cell.setText(TimeUtils.formatMinute(c.minute));
+        h.b.cell.setText(h.b.cell.getContext().getString(R.string.court_hours_range,
+                TimeUtils.formatMinute(c.minute), TimeUtils.formatMinute(c.minute + BookingRules.SLOT_MINUTES)));
         h.b.cell.setBackgroundResource(background(c.state));
         h.b.cell.setTextColor(ContextCompat.getColor(h.b.cell.getContext(), textColor(c.state)));
         boolean clickable = c.state == SlotPlanner.State.FREE || c.state == SlotPlanner.State.SELECTED;

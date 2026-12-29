@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Chi tiết sân: bìa lớn, thông tin sân, thanh 7 ngày, lưới ô 30 phút realtime và thanh "Tiếp tục".
+<!-- Chi tiết sân: bìa lớn, thông tin sân, thanh 7 ngày, lưới khung giờ 1 tiếng realtime và thanh "Tiếp tục".
      Nút quay lại nổi ở góc trên, luôn hiện ở mọi trạng thái (đang tải, lỗi, sân không còn). -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -222,7 +222,7 @@
             app:icon="@drawable/ic_arrow_back" />
     </FrameLayout>
 
-    <!-- Thanh chọn giờ: chỉ hiện khi đã chọn ít nhất một ô -->
+    <!-- Thanh chọn giờ: chỉ hiện khi đã chọn ít nhất một khung -->
     <LinearLayout
         android:id="@+id/selectionBar"
         android:layout_width="match_parent"
@@ -247,7 +247,7 @@
                 android:layout_height="wrap_content"
                 android:textAppearance="@style/TextAppearance.SportHub.BodySmall"
                 android:textColor="@color/sh_text_secondary"
-                tools:text="18:00 – 19:30 · 1 giờ 30 phút" />
+                tools:text="18:00 – 20:00 · 2 giờ" />
 
             <TextView
                 android:id="@+id/selectionTotal"
@@ -257,14 +257,6 @@
                 android:textAppearance="@style/TextAppearance.SportHub.TitleMedium"
                 android:textColor="@color/sh_accent_strong"
                 tools:text="750.000đ" />
-
-            <TextView
-                android:id="@+id/selectionHint"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/slot_min_hint"
-                android:textAppearance="@style/TextAppearance.SportHub.BodySmall"
-                android:textColor="@color/sh_wait_fg" />
         </LinearLayout>
 
         <com.google.android.material.button.MaterialButton

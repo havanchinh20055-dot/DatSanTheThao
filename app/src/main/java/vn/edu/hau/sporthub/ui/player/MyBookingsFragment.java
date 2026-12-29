@@ -21,6 +21,7 @@ import java.util.List;
 import vn.edu.hau.sporthub.R;
 import vn.edu.hau.sporthub.data.model.Booking;
 import vn.edu.hau.sporthub.databinding.FragmentMyBookingsBinding;
+import vn.edu.hau.sporthub.ui.common.ListMotion;
 import vn.edu.hau.sporthub.ui.common.SafeNav;
 import vn.edu.hau.sporthub.ui.common.UiState;
 
@@ -29,6 +30,7 @@ public class MyBookingsFragment extends Fragment {
     private FragmentMyBookingsBinding binding;
     private MyBookingsViewModel viewModel;
     private BookingAdapter adapter;
+    private ListMotion motion;
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
@@ -41,16 +43,18 @@ public class MyBookingsFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         viewModel = new ViewModelProvider(this).get(MyBookingsViewModel.class);
-        adapter = new BookingAdapter(this::confirmCancel,
+        adapter = new BookingAdapter(this::openDetail, this::confirmCancel,
                 () -> SafeNav.navigate(this, R.id.myBookingsFragment, R.id.toScan, null));
         binding.list.setLayoutManager(new LinearLayoutManager(requireContext()));
         binding.list.setAdapter(adapter);
+        motion = new ListMotion(binding.list);
 
         TabLayout tabs = binding.tabs;
         tabs.selectTab(tabs.getTabAt(viewModel.tab().getValue()));
         tabs.addOnTabSelectedListener(new TabLayout.OnTabSelectedListener() {
             @Override
             public void onTabSelected(TabLayout.Tab tab) {
+                motion.replayNext(); // đổi tab: các thẻ của tab mới hiện lần lượt
                 viewModel.selectTab(tab.getPosition());
             }
 
@@ -65,6 +69,7 @@ public class MyBookingsFragment extends Fragment {
 
         viewModel.rows().observe(getViewLifecycleOwner(), this::render);
         viewModel.cancelState().observe(getViewLifecycleOwner(), this::renderCancel);
+        viewModel.counts().observe(getViewLifecycleOwner(), this::renderCounts);
     }
 
     @Override
@@ -86,7 +91,7 @@ public class MyBookingsFragment extends Fragment {
             binding.empty.setVisibility(View.GONE);
             return;
         }
-        adapter.submitList(state.data);
+        motion.submit(adapter, state.data);
         boolean empty = state.data == null || state.data.isEmpty();
         binding.empty.setVisibility(empty ? View.VISIBLE : View.GONE);
         if (!empty) {
@@ -100,6 +105,24 @@ public class MyBookingsFragment extends Fragment {
             binding.empty.set(R.drawable.ic_calendar, R.string.bookings_empty_past_title,
                     R.string.bookings_empty_past_body);
             binding.empty.setAction(0, null);
+        }
+    }
+
+    private void openDetail(Booking b) {
+        Bundle args = new Bundle();
+        args.putString(BookingDetailFragment.ARG_BOOKING_ID, b.id);
+        SafeNav.navigate(this, R.id.myBookingsFragment, R.id.toBookingDetail, args);
+    }
+
+    /** "Sắp tới (2)": chỉ ghi số khi tab có lượt. */
+    private void renderCounts(@Nullable int[] n) {
+        int[] labels = {R.string.bookings_tab_upcoming, R.string.bookings_tab_past};
+        for (int i = 0; i < labels.length; i++) {
+            TabLayout.Tab t = binding.tabs.getTabAt(i);
+            if (t != null) {
+                t.setText(n == null || n[i] == 0 ? getString(labels[i])
+                        : getString(R.string.bookings_tab_count, getString(labels[i]), n[i]));
+            }
         }
     }
 

@@ -27,7 +27,7 @@ public class Booking {
     public String userName;
     /** "yyyy-MM-dd" theo giờ máy (Việt Nam). */
     public String date;
-    /** Khoảng [startMinute, endMinute) tính bằng phút trong ngày, bội số của 30. */
+    /** Khoảng [startMinute, endMinute) tính bằng phút trong ngày, tròn giờ (bội số của 60). */
     public int startMinute;
     public int endMinute;
     public long totalPrice;

@@ -14,8 +14,8 @@ Cài đặt: mở file APK vừa tải, cho phép "Cài ứng dụng không rõ 
 ## Chức năng
 
 - **Chung:** đăng ký theo vai trò (người chơi / chủ sân), đăng nhập, quên mật khẩu; tab Tài khoản: sửa thông tin, đổi mật khẩu, giao diện sáng / tối / theo hệ thống, ngôn ngữ Việt / Anh.
-- **Người chơi:** danh sách sân (tìm theo tên không cần dấu, lọc theo môn); lưới khung giờ 30 phút cập nhật tức thì khi người khác đặt; đặt sân không trùng (transaction); **Lịch của tôi** (Sắp tới / Đã qua, hủy trước giờ chơi hơn 1 tiếng); **quét mã QR tại sân để check-in** (camera hoặc ảnh trong thư viện); thông báo nhắc 30 phút trước giờ chơi.
-- **Chủ sân:** thêm / sửa / xóa sân; **mã QR của sân** để in và chia sẻ; **Lịch hôm nay** cập nhật tức thì khi khách check-in; **Thống kê** 7 ngày (doanh thu, lượt đặt, tỉ lệ check-in, biểu đồ cột).
+- **Người chơi:** danh sách sân (tìm theo tên không cần dấu, lọc theo môn); lưới khung giờ 1 tiếng (06:00 – 07:00, 07:00 – 08:00…) cập nhật tức thì khi người khác đặt; đặt sân không trùng (transaction); **Lịch của tôi** (Sắp tới / Đã qua, hủy trước giờ chơi hơn 1 tiếng); bấm vào lượt đặt để **xem lịch** và **mã check-in**; **check-in** bằng quét mã QR tại sân (camera hoặc ảnh trong thư viện) hoặc nhập mã check-in; thông báo nhắc 30 phút trước giờ chơi.
+- **Chủ sân:** thêm / sửa / xóa sân (giờ mở cửa tròn giờ, trong khoảng 06:00 – 22:00); **mã QR của sân** để in và chia sẻ; **Lịch hôm nay** cập nhật tức thì khi khách check-in; **Thống kê** 7 ngày (doanh thu, lượt đặt, tỉ lệ check-in, biểu đồ cột).
 
 ## Ảnh chụp màn hình
 
@@ -69,7 +69,7 @@ Bản release khác chữ ký với bản debug, nên phải **gỡ bản debug*
 
 ## Tài khoản demo
 
-Mọi tài khoản dưới đây dùng mật khẩu **`123456`**. Dữ liệu đã có sẵn: 23 sân của 8 chủ sân và hơn 140 lượt đặt trong 3 tuần qua và tuần tới (đã check-in, không đến, đã hủy, sắp tới), nên Lịch của tôi, Lịch hôm nay và Thống kê đều có số liệu ngay.
+Mọi tài khoản dưới đây dùng mật khẩu **`123456`**. Dữ liệu đã có sẵn: 23 sân của 8 chủ sân và hơn 100 lượt đặt trong 3 tuần qua và tuần tới (đã check-in, không đến, đã hủy, sắp tới), nên Lịch của tôi, Lịch hôm nay và Thống kê đều có số liệu ngay.
 
 **Người chơi**
 
@@ -93,22 +93,20 @@ Mọi tài khoản dưới đây dùng mật khẩu **`123456`**. Dữ liệu đ
 | Bùi Thanh Sơn | `son@sporthub.test` | Tennis Thanh Sơn | Tennis | 9 Hoàng Quốc Việt, Cầu Giấy |
 | Hoàng Ngọc Lan | `lan@sporthub.test` | Tennis Ngọc Lan | Tennis | 36 Lê Văn Lương, Thanh Xuân |
 
-Ngoài ra vẫn còn hai tài khoản thử chung `player@sporthub.test` (người chơi) và `owner@sporthub.test` (chủ sân), cùng mật khẩu.
-
 Cả nhóm dùng chung các tài khoản này trên cùng một cơ sở dữ liệu: muốn thử đổi mật khẩu hay sửa hồ sơ thì tự đăng ký tài khoản riêng. Email đuôi `.test` không nhận được thư; muốn thử **Quên mật khẩu** thì đăng ký bằng email thật.
 
 ## Dữ liệu mẫu
 
-Bản debug có nút tạo 8 sân mẫu ở Hà Nội (2 sân mỗi môn) cho chủ sân `owner@sporthub.test`:
+Bản debug có nút tạo 8 sân mẫu ở Hà Nội (2 sân mỗi môn) cho tài khoản chủ sân đang đăng nhập. Nên dùng một tài khoản chủ sân tự đăng ký, để không lẫn với 8 chủ sân demo ở trên:
 
-1. Đăng nhập `owner@sporthub.test` → tab **Tài khoản** → **Tạo dữ liệu mẫu**.
+1. Đăng nhập tài khoản chủ sân đó → tab **Tài khoản** → **Tạo dữ liệu mẫu**.
 2. Sân hiện ngay ở tab **Sân của tôi** của chủ sân và ở **Trang chủ** của người chơi.
 
 Bấm lại lần nữa không tạo trùng: app chỉ thêm những sân mẫu còn thiếu (so theo tên). Nút này không có trong bản release.
 
 Sau khi đã có sân, bản debug còn có nút tạo **lịch sử đặt sân** cho người chơi (dùng cho tab Đã qua và màn Thống kê của chủ sân):
 
-1. Đăng nhập `player@sporthub.test` → tab **Tài khoản** → **Tạo lịch sử đặt mẫu**.
+1. Đăng nhập một tài khoản người chơi tự đăng ký → tab **Tài khoản** → **Tạo lịch sử đặt mẫu**.
 2. App tạo 26 lượt đặt trong 13 ngày trước hôm nay (2 lượt mỗi ngày, rải đều các sân): phần lớn **Đã check-in**, một số **Không đến** và **Đã hủy**.
 
 Các lượt mẫu đi qua đúng transaction giữ ô như đặt thật và có id cố định, nên bấm lại không tạo trùng.
@@ -116,7 +114,8 @@ Các lượt mẫu đi qua đúng transaction giữ ô như đặt thật và c�
 ## Check-in bằng mã QR
 
 - **Chủ sân:** ở **Sân của tôi**, bấm biểu tượng QR trên thẻ sân để mở **Mã QR của sân** (nội dung `SPORTHUB:COURT:{id sân}`). Bấm **Chia sẻ** để gửi ảnh PNG (lưu, in, gửi qua tin nhắn). Tab **Hôm nay** liệt kê lượt đặt trong ngày theo từng sân, kèm tên và số điện thoại người đặt; người chơi check-in là nhãn đổi thành **Đã check-in** ngay.
-- **Người chơi:** bấm nút QR ở **Trang chủ**, hoặc nút **Check-in** trên lượt hôm nay ở **Lịch của tôi**, rồi đưa mã vào khung (hoặc **Chọn ảnh QR từ thư viện**). Check-in được từ **15 phút trước giờ bắt đầu đến lúc kết thúc**. App báo rõ khi mã không phải của SportHub, khi bạn đang ở sai sân, khi chưa đến giờ (kèm giờ check-in được), khi đã check-in rồi, hoặc khi không có lượt nào. Quét lại trong giờ chơi chỉ báo "đã check-in", không check-in nhầm lượt kế tiếp.
+- **Người chơi:** ở **Lịch của tôi**, bấm **Check-in** trên lượt đặt rồi đưa mã vào khung (hoặc **Chọn ảnh QR từ thư viện**). Check-in được từ **1 tiếng trước giờ bắt đầu đến lúc kết thúc**. App báo rõ khi mã không phải của SportHub, khi bạn đang ở sai sân, khi chưa đến giờ (kèm giờ hệ thống mở check-in, kể cả khi đến nhầm ngày), khi đã check-in rồi, hoặc khi không có lượt nào.
+- **Mã check-in:** bấm vào một lượt ở **Lịch của tôi** để mở màn xem lịch (ngày, giờ, thời lượng, địa điểm, tổng tiền). Dưới cùng là mã check-in 6 ký tự (ví dụ `WMA-USJ`) và nút **Sao chép**. Không muốn quét QR thì sao chép mã, quay lại bấm **Check-in** → **Nhập mã check-in** → dán mã. Mã gắn với đúng lượt đặt đó và vẫn chỉ dùng được trong giờ check-in; không cần đứng ở sân. Quét lại trong giờ chơi chỉ báo "đã check-in", không check-in nhầm lượt kế tiếp.
 - Mất mạng: app đọc lượt đặt trong bộ đệm, báo "Không có kết nối mạng" sau tối đa 15 giây; lệnh check-in đã gửi tự đồng bộ khi có mạng lại, không bị ghi hai lần.
 
 ### Thử check-in trên máy ảo
@@ -128,7 +127,7 @@ Máy ảo không cầm được mã giấy, nên dùng ảnh trong thư viện:
    adb push qr.png /sdcard/Pictures/qr.png
    adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Pictures/qr.png
    ```
-2. Đăng nhập người chơi, đặt một lượt ở sân đó bắt đầu trong vòng 15 phút tới (hoặc đang diễn ra).
+2. Đăng nhập người chơi, đặt một lượt ở sân đó bắt đầu trong vòng 1 tiếng tới (hoặc đang diễn ra).
 3. Mở màn quét → **Chọn ảnh QR từ thư viện** → chọn ảnh → "Check-in thành công".
 
 Camera của máy ảo hiện cảnh 3D ảo (virtual scene), đủ để thấy màn quét hoạt động; trên điện thoại thật thì quét thẳng mã in.
@@ -150,15 +149,15 @@ App dùng project Firebase `sporthub-97e05` (file `app/google-services.json` đ�
 Luật hiện có:
 
 - `users`: mỗi người chỉ tạo/sửa hồ sơ của mình; hồ sơ chỉ có các trường họ tên (1–50 ký tự), email, số điện thoại (10 số, bắt đầu bằng 0), vai trò, ngày tạo; không đổi được vai trò, email, ngày tạo.
-- `courts`: mọi người đã đăng nhập xem được sân; chỉ tài khoản **chủ sân** tạo được sân của chính mình, chỉ chủ của sân sửa được sân đó và không đổi được chủ. Không ai xóa hẳn sân: "Xóa sân" trong app chỉ đặt `active = false` để giữ lịch sử đặt sân.
+- `courts`: mọi người đã đăng nhập xem được sân; giờ mở cửa phải tròn giờ, trong khoảng 06:00 – 22:00, mở ít nhất 1 tiếng; chỉ tài khoản **chủ sân** tạo được sân của chính mình, chỉ chủ của sân sửa được sân đó và không đổi được chủ. Không ai xóa hẳn sân: "Xóa sân" trong app chỉ đặt `active = false` để giữ lịch sử đặt sân.
 - `bookings`: chỉ người đặt và chủ sân đọc được lượt đặt. Người chơi chỉ đặt được cho chính mình, ở sân đang mở, đúng chủ và đúng tên sân, trong giờ mở cửa, tổng tiền đúng bằng giá × số phút / 60, trạng thái ban đầu `BOOKED`, và phải giữ ô cùng lúc. Chỉ người đặt đổi được trạng thái, và chỉ từ `BOOKED` sang `CANCELLED` hoặc `CHECKED_IN`; không sửa được giá, giờ hay sân. Không ai xóa lượt đặt.
-- `slots`: mỗi ô 30 phút của một sân trong một ngày là một tài liệu có id `{courtId}_{ngày}_{phút}`. Chỉ tạo được ô trỏ tới lượt đặt của chính mình, đúng sân, đúng ngày, nằm trong khung giờ của lượt đó, và lượt đặt phải giữ đủ mọi ô từ đầu đến cuối (không bỏ được ô giữa). Không sửa được ô. Chỉ người đặt xóa được ô, và chỉ khi lượt đặt được hủy trong cùng lần ghi.
+- `slots`: mỗi khung 1 tiếng của một sân trong một ngày là một tài liệu có id `{courtId}_{ngày}_{phút}`. Chỉ tạo được ô trỏ tới lượt đặt của chính mình, đúng sân, đúng ngày, nằm trong khung giờ của lượt đó, và lượt đặt phải giữ đủ mọi ô từ đầu đến cuối (không bỏ được ô giữa). Không sửa được ô. Chỉ người đặt xóa được ô, và chỉ khi lượt đặt được hủy trong cùng lần ghi.
 
 > Giai đoạn 3 thêm luật cho `bookings` và `slots`; giai đoạn 5 siết thêm `users` và `bookings` (phải đăng lại). Nếu lưới giờ báo "Không tải được lịch giờ" hoặc Lịch của tôi báo lỗi quyền truy cập thì là chưa đăng lại luật.
 
 ### Chống đặt trùng giờ
 
-Đặt sân chạy trong một **transaction** của Firestore: đọc sân (còn mở, đúng giờ mở cửa), đọc các ô 30 phút cần giữ, thấy ô nào đã có thì dừng và báo "Khung giờ vừa có người đặt"; nếu trống thì ghi lượt đặt và tất cả các ô cùng lúc. Hai người bấm xác nhận cùng một ô cùng lúc thì Firestore chỉ cho một transaction thành công, transaction kia chạy lại, thấy ô đã có và báo lỗi. Vì id ô là duy nhất theo sân, ngày và phút, luật bảo mật cũng không cho tạo ô đã có. Hủy lượt đặt thì xóa các ô trong cùng transaction nên ô trống lại ngay trên máy người khác.
+Đặt sân chạy trong một **transaction** của Firestore: đọc sân (còn mở, đúng giờ mở cửa), đọc các khung 1 tiếng cần giữ, thấy ô nào đã có thì dừng và báo "Khung giờ vừa có người đặt"; nếu trống thì ghi lượt đặt và tất cả các ô cùng lúc. Hai người bấm xác nhận cùng một ô cùng lúc thì Firestore chỉ cho một transaction thành công, transaction kia chạy lại, thấy ô đã có và báo lỗi. Vì id ô là duy nhất theo sân, ngày và phút, luật bảo mật cũng không cho tạo ô đã có. Hủy lượt đặt thì xóa các ô trong cùng transaction nên ô trống lại ngay trên máy người khác.
 
 Id lượt đặt được tạo trên máy trước khi gửi và dùng lại khi bấm xác nhận lần nữa (ví dụ sau khi mất mạng), nên bấm lại không sinh lượt thứ hai.
 

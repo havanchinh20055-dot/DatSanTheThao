@@ -16,6 +16,7 @@ import vn.edu.hau.sporthub.data.repository.ResultCallback;
 import vn.edu.hau.sporthub.ui.auth.AuthErrors;
 import vn.edu.hau.sporthub.ui.common.PendingId;
 import vn.edu.hau.sporthub.ui.common.UiState;
+import vn.edu.hau.sporthub.util.BookingRules;
 import vn.edu.hau.sporthub.util.ServiceLocator;
 
 /**
@@ -29,7 +30,7 @@ public class CourtEditViewModel extends ViewModel {
     private final MutableLiveData<UiState<Court>> original = new MutableLiveData<>();
     private final MutableLiveData<Map<CourtForm.Field, Integer>> fieldErrors =
             new MutableLiveData<>(Collections.emptyMap());
-    private final MutableLiveData<int[]> hours = new MutableLiveData<>(new int[]{360, 1320});
+    private final MutableLiveData<int[]> hours = new MutableLiveData<>(new int[]{BookingRules.OPEN_EARLIEST, BookingRules.CLOSE_LATEST});
 
     private final CourtRepository repo = ServiceLocator.courts();
     @Nullable
@@ -54,7 +55,8 @@ public class CourtEditViewModel extends ViewModel {
         original.setValue(UiState.loading());
         repo.get(courtId, ResultCallback.of(c -> {
             if (c != null && c.active) {
-                hours.setValue(new int[]{c.openMinute, c.closeMinute});
+                // Sân tạo từ trước khi có quy định tròn giờ: gợi ý giờ hợp lệ gần nhất, lưu lại là xong.
+                hours.setValue(BookingRules.normalizeOpenHours(c.openMinute, c.closeMinute));
                 original.setValue(UiState.success(c));
             } else {
                 original.setValue(UiState.success(null));

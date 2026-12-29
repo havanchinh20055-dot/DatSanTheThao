@@ -7,6 +7,7 @@ import java.util.Map;
 
 import vn.edu.hau.sporthub.R;
 import vn.edu.hau.sporthub.data.model.Sport;
+import vn.edu.hau.sporthub.util.BookingRules;
 
 /** Kiểm tra form thêm/sửa sân. Lớp thuần Java, có unit test. Kết quả: ô → id chuỗi lỗi, theo thứ tự trên form. */
 public final class CourtForm {
@@ -21,10 +22,6 @@ public final class CourtForm {
     public static final int IMAGE_URL_MAX = 1000;
     /** Giá tối đa một giờ: 10.000.000đ (chặn gõ thừa số 0). */
     public static final long PRICE_MAX = 10_000_000L;
-    /** Ô giờ 30 phút; đặt tối thiểu 60 phút, nên sân phải mở ít nhất 60 phút. */
-    static final int SLOT = 30;
-    static final int MIN_OPEN = 60;
-    static final int DAY = 1440;
 
     private CourtForm() {
     }
@@ -61,8 +58,9 @@ public final class CourtForm {
         return e;
     }
 
+    /** Tròn giờ, trong khung 06:00 – 22:00 của hệ thống (BookingRules.validOpenHours, khớp firestore.rules). */
     private static boolean validHours(int open, int close) {
-        return open >= 0 && close <= DAY && open % SLOT == 0 && close % SLOT == 0 && close - open >= MIN_OPEN;
+        return BookingRules.validOpenHours(open, close);
     }
 
     /** "250.000", "250 000đ", "1,500,000" → số; null nếu rỗng, có ký tự lạ hoặc quá dài. */

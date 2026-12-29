@@ -44,11 +44,17 @@ public class CheckInResolverTest {
 
     @Test
     public void tooEarlyGivesOpeningTime() {
-        Booking b = at("c1", D, 1080, 1140, "BOOKED");
+        Booking b = at("c1", D, 1140, 1200, "BOOKED"); // 19:00, mở check-in 18:00
         Result r = CheckInResolver.resolve("c1", true, Collections.singletonList(b), NOW);
         assertEquals(Kind.TOO_EARLY, r.kind);
         assertSame(b, r.booking);
-        assertEquals(D.atTime(17, 45), r.opensAt);
+        assertEquals(D.atTime(18, 0), r.opensAt);
+    }
+
+    @Test
+    public void oneHourBeforeStartCanCheckIn() {
+        Booking b = at("c1", D, 1080, 1140, "BOOKED"); // 18:00, lúc 17:10 đã mở check-in
+        assertEquals(Kind.SUCCESS, CheckInResolver.resolve("c1", true, Collections.singletonList(b), NOW).kind);
     }
 
     @Test
@@ -100,10 +106,32 @@ public class CheckInResolverTest {
     }
 
     @Test
-    public void tomorrowsLaterBookingIsNotTooEarlyToday() {
+    public void tomorrowsBookingAtThisCourtIsTooEarlyWithItsTime() {
+        // Đến nhầm ngày: báo "chưa đến giờ" kèm ngày giờ mở check-in thay vì "không có lượt nào"
         Booking tomorrow = at("c1", D.plusDays(1), 600, 660, "BOOKED");
-        assertEquals(Kind.NONE,
-                CheckInResolver.resolve("c1", true, Collections.singletonList(tomorrow), NOW).kind);
+        Result r = CheckInResolver.resolve("c1", true, Collections.singletonList(tomorrow), NOW);
+        assertEquals(Kind.TOO_EARLY, r.kind);
+        assertEquals(D.plusDays(1).atTime(9, 0), r.opensAt);
+    }
+
+    @Test
+    public void wrongDayStillScansAndGivesTheRightDay() {
+        Booking later = at("c1", D.plusDays(4), 1080, 1140, "BOOKED");
+        Booking sooner = at("c1", D.plusDays(2), 480, 540, "BOOKED");
+        Booking past = at("c1", D.minusDays(1), 1080, 1140, "BOOKED");
+        Result r = CheckInResolver.resolve("c1", true, Arrays.asList(later, past, sooner), NOW);
+        assertEquals(Kind.TOO_EARLY, r.kind);
+        assertSame(sooner, r.booking);
+        assertEquals(D.plusDays(2).atTime(7, 0), r.opensAt);
+    }
+
+    @Test
+    public void validBookingTodayBeatsAFutureOneAtTheSameCourt() {
+        Booking now = at("c1", D, 1020, 1080, "BOOKED");
+        Booking later = at("c1", D.plusDays(3), 1020, 1080, "BOOKED");
+        Result r = CheckInResolver.resolve("c1", true, Arrays.asList(later, now), NOW);
+        assertEquals(Kind.SUCCESS, r.kind);
+        assertSame(now, r.booking);
     }
 
     @Test

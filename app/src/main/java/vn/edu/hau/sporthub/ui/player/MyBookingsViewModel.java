@@ -32,6 +32,8 @@ public class MyBookingsViewModel extends ViewModel {
     private final MediatorLiveData<UiState<List<BookingAdapter.Row>>> rows = new MediatorLiveData<>();
     /** Kết quả hủy, dùng một lần: id chuỗi thông báo. Màn hình gọi cancelShown() sau khi hiện. */
     private final MutableLiveData<UiState<Integer>> cancelState = new MutableLiveData<>();
+    /** Số lượt của hai tab {Sắp tới, Đã qua}, để ghi lên tab; null khi chưa tải xong. */
+    private final MutableLiveData<int[]> counts = new MutableLiveData<>();
     private ListenerRegistration registration;
 
     public MyBookingsViewModel() {
@@ -42,6 +44,10 @@ public class MyBookingsViewModel extends ViewModel {
 
     public LiveData<UiState<List<BookingAdapter.Row>>> rows() {
         return rows;
+    }
+
+    public LiveData<int[]> counts() {
+        return counts;
     }
 
     public LiveData<Integer> tab() {
@@ -115,12 +121,12 @@ public class MyBookingsViewModel extends ViewModel {
         LocalDateTime now = LocalDateTime.now();
         LocalDate today = now.toLocalDate();
         BookingTabs tabs = BookingTabs.split(s.data, now);
+        counts.setValue(new int[]{tabs.upcoming.size(), tabs.past.size()});
         boolean upcoming = tab.getValue() == TAB_UPCOMING;
         List<BookingAdapter.Row> list = new ArrayList<>();
         for (Booking b : upcoming ? tabs.upcoming : tabs.past) {
-            boolean checkInToday = upcoming && today.equals(b.localDate()) && !BookingRules.hasEnded(b, now);
             list.add(new BookingAdapter.Row(b, b.display(now), upcoming && BookingRules.canCancel(b, now),
-                    checkInToday, today));
+                    upcoming, today));
         }
         rows.setValue(UiState.success(list));
     }

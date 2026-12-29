@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Màn quét QR: camera toàn màn hình, lớp phủ khung quét, nút chọn ảnh, thẻ kết quả ở nửa dưới. -->
+<!-- Màn quét QR: camera toàn màn hình, lớp phủ khung quét, nút chọn ảnh và nhập mã, thẻ kết quả ở nửa dưới. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -113,6 +113,18 @@
             app:icon="@drawable/ic_image"
             app:iconTint="@android:color/white"
             app:strokeColor="@android:color/white" />
+
+        <!-- Không quét được QR: nhập (dán) mã check-in lấy từ chi tiết lượt đặt -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/manualCodeButton"
+            style="@style/Widget.SportHub.Button.Text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="@string/scan_enter_code"
+            android:textColor="@android:color/white"
+            app:icon="@drawable/ic_keyboard"
+            app:iconTint="@android:color/white" />
     </LinearLayout>
 
     <!-- Kết quả: trượt lên từ dưới, camera dừng phân tích phía sau. -->

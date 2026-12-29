@@ -12,12 +12,10 @@
         <action
             android:id="@+id/toCourtDetail"
             app:destination="@id/courtDetailFragment" />
-        <action
-            android:id="@+id/toScan"
-            app:destination="@id/scanFragment" />
     </fragment>
 
-    <!-- Quét mã QR tại sân để check-in; lượt được chọn theo mã nên không cần tham số. -->
+    <!-- Check-in: quét mã QR tại sân hoặc nhập mã check-in; lượt được chọn theo mã nên không cần tham số.
+         Mở từ nút Check-in ở Lịch của tôi và ở chi tiết lượt đặt. -->
     <fragment
         android:id="@+id/scanFragment"
         android:name="vn.edu.hau.sporthub.ui.scan.ScanFragment"
@@ -57,6 +55,21 @@
         android:id="@+id/myBookingsFragment"
         android:name="vn.edu.hau.sporthub.ui.player.MyBookingsFragment"
         android:label="@string/nav_my_bookings">
+        <action
+            android:id="@+id/toScan"
+            app:destination="@id/scanFragment" />
+        <action
+            android:id="@+id/toBookingDetail"
+            app:destination="@id/bookingDetailFragment" />
+    </fragment>
+
+    <!-- Chi tiết một lượt đặt: ngày giờ, địa điểm, mã check-in (sao chép được) -->
+    <fragment
+        android:id="@+id/bookingDetailFragment"
+        android:name="vn.edu.hau.sporthub.ui.player.BookingDetailFragment">
+        <argument
+            android:name="bookingId"
+            app:argType="string" />
         <action
             android:id="@+id/toScan"
             app:destination="@id/scanFragment" />

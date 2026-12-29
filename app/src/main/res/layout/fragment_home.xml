@@ -2,6 +2,7 @@
 <!-- Trang chủ người chơi: lời chào, ô tìm kiếm, chip môn, danh sách sân. -->
 <androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="?android:colorBackground">
@@ -49,16 +50,23 @@
                     android:textColor="@color/sh_text" />
             </LinearLayout>
 
-            <!-- Quét mã QR tại sân để check-in -->
-            <ImageButton
-                android:id="@+id/scanButton"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
+            <!-- Chữ cái đầu của tên; bấm để mở tab Tài khoản -->
+            <TextView
+                android:id="@+id/avatar"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
                 android:layout_marginStart="12dp"
-                android:background="@drawable/bg_soft_circle"
-                android:contentDescription="@string/cd_scan"
-                android:src="@drawable/ic_qr_scan"
-                app:tint="@color/sh_accent_strong" />
+                android:background="@drawable/bg_avatar"
+                android:foreground="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:contentDescription="@string/nav_account"
+                android:focusable="true"
+                android:gravity="center"
+                android:textAppearance="@style/TextAppearance.SportHub.TitleMedium"
+                android:textColor="@color/sh_accent_strong"
+                android:visibility="invisible"
+                tools:text="D"
+                tools:visibility="visible" />
         </LinearLayout>
 
         <!-- Ô tìm kiếm và chip môn luôn ghim ở trên -->
@@ -107,6 +115,19 @@
                 app:singleLine="true"
                 app:singleSelection="true" />
         </HorizontalScrollView>
+
+        <!-- Số sân khớp bộ lọc hiện tại -->
+        <TextView
+            android:id="@+id/resultCount"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:paddingHorizontal="@dimen/screen_padding"
+            android:textAppearance="@style/TextAppearance.SportHub.LabelMedium"
+            android:textColor="@color/sh_text_tertiary"
+            android:visibility="gone"
+            tools:text="23 sân"
+            tools:visibility="visible" />
     </com.google.android.material.appbar.AppBarLayout>
 
     <FrameLayout

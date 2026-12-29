@@ -39,7 +39,8 @@ public final class SeedBookings {
 
     static final int DAYS = 13;
     static final int PER_DAY = 2;
-    private static final int[] DURATIONS = {60, 90, 120};
+    /** Số phút của mỗi lượt mẫu: 1 hoặc 2 khung giờ. */
+    private static final int[] DURATIONS = {60, 120, 60};
 
     private SeedBookings() {
     }

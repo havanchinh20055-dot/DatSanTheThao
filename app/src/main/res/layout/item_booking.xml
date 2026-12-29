@@ -1,60 +1,122 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Một lượt đặt trong "Lịch của tôi" -->
+<!-- Một lượt đặt trong "Lịch của tôi", dạng vé: khối ngày bên trái, sân và giờ bên phải, đường cắt vé,
+     tổng tiền và hai nút Hủy / Check-in. Bấm vào thẻ (ngoài hai nút) để xem chi tiết và mã check-in. -->
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/card"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginHorizontal="@dimen/screen_padding"
-    android:layout_marginBottom="12dp">
+    android:layout_marginBottom="12dp"
+    android:clickable="true"
+    android:focusable="true"
+    android:stateListAnimator="@animator/card_press">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:paddingHorizontal="16dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="14dp">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="center_vertical"
+            android:baselineAligned="false"
             android:orientation="horizontal">
 
-            <TextView
-                android:id="@+id/courtName"
+            <!-- Khối ngày: thứ ở trên, ngày/tháng ở dưới -->
+            <LinearLayout
+                android:id="@+id/dateBlock"
+                android:layout_width="58dp"
+                android:layout_height="62dp"
+                android:background="@drawable/bg_square_soft"
+                android:gravity="center"
+                android:importantForAccessibility="no"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/weekday"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:maxLines="1"
+                    android:textAppearance="@style/TextAppearance.SportHub.LabelSmall"
+                    android:textColor="@color/sh_accent_strong"
+                    tools:text="T4" />
+
+                <TextView
+                    android:id="@+id/dayMonth"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:maxLines="1"
+                    android:textAppearance="@style/TextAppearance.SportHub.TitleSmall"
+                    android:textColor="@color/sh_text"
+                    tools:text="30/12" />
+            </LinearLayout>
+
+            <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
                 android:layout_weight="1"
-                android:ellipsize="end"
-                android:maxLines="2"
-                android:textAppearance="@style/TextAppearance.SportHub.TitleMedium"
-                android:textColor="@color/sh_text"
-                tools:text="Sân bóng Mỹ Đình" />
+                android:orientation="vertical">
 
-            <TextView
-                android:id="@+id/status"
-                style="@style/Widget.SportHub.StatusPill"
-                android:layout_marginStart="8dp"
-                tools:text="Đã đặt" />
+                <!-- Không căn theo baseline: nhãn trạng thái bám mép trên, không bị đẩy xuống và cắt mất đáy -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/courtName"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:ellipsize="end"
+                        android:maxLines="2"
+                        android:textAppearance="@style/TextAppearance.SportHub.TitleMedium"
+                        android:textColor="@color/sh_text"
+                        tools:text="Cầu lông Hoàng Mai · Sân 1" />
+
+                    <TextView
+                        android:id="@+id/status"
+                        style="@style/Widget.SportHub.StatusPill"
+                        android:layout_marginStart="8dp"
+                        android:layout_marginTop="1dp"
+                        tools:text="Đã đặt" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/when"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:drawablePadding="6dp"
+                    android:gravity="center_vertical"
+                    android:textAppearance="@style/TextAppearance.SportHub.BodyMedium"
+                    android:textColor="@color/sh_text_secondary"
+                    app:drawableStartCompat="@drawable/ic_schedule_small"
+                    app:drawableTint="@color/sh_text_tertiary"
+                    tools:text="Ngày mai · 06:00 – 08:00" />
+            </LinearLayout>
         </LinearLayout>
 
-        <TextView
-            android:id="@+id/when"
+        <!-- Đường cắt vé; nét đứt cần vẽ bằng phần mềm mới hiện trên mọi máy -->
+        <View
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:drawablePadding="6dp"
-            android:gravity="center_vertical"
-            android:textAppearance="@style/TextAppearance.SportHub.BodyMedium"
-            android:textColor="@color/sh_text_secondary"
-            app:drawableStartCompat="@drawable/ic_schedule_small"
-            app:drawableTint="@color/sh_text_tertiary"
-            tools:text="Ngày mai · 18:00 – 19:30" />
+            android:layout_height="2dp"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_dash_line"
+            android:layerType="software" />
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="12dp"
             android:gravity="center_vertical"
             android:minHeight="40dp"
             android:orientation="horizontal">
@@ -66,27 +128,27 @@
                 android:layout_weight="1"
                 android:textAppearance="@style/TextAppearance.SportHub.TitleMedium"
                 android:textColor="@color/sh_accent_strong"
-                tools:text="750.000đ" />
+                tools:text="180.000đ" />
 
-            <!-- Lượt hôm nay chưa kết thúc: mở màn quét QR để check-in -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/cancelButton"
+                style="@style/Widget.SportHub.Button.Small.DangerOutlined"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/booking_cancel"
+                android:visibility="gone"
+                tools:visibility="visible" />
+
+            <!-- Lượt sắp tới: mở màn check-in (quét QR tại sân hoặc nhập mã) -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/checkInButton"
+                style="@style/Widget.SportHub.Button.Small"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
                 android:text="@string/booking_check_in"
                 android:visibility="gone"
-                app:icon="@drawable/ic_qr_scan"
-                app:iconSize="18dp" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/cancelButton"
-                style="@style/Widget.SportHub.Button.DangerOutlined"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:text="@string/booking_cancel"
-                android:visibility="gone" />
+                tools:visibility="visible" />
         </LinearLayout>
 
         <TextView

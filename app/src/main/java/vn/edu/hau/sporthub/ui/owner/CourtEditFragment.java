@@ -16,11 +16,8 @@ import androidx.navigation.fragment.NavHostFragment;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.textfield.TextInputLayout;
-import com.google.android.material.timepicker.MaterialTimePicker;
-import com.google.android.material.timepicker.TimeFormat;
 
 import java.util.Map;
-import java.util.function.IntConsumer;
 
 import vn.edu.hau.sporthub.R;
 import vn.edu.hau.sporthub.data.model.Court;
@@ -29,14 +26,13 @@ import vn.edu.hau.sporthub.databinding.FragmentCourtEditBinding;
 import vn.edu.hau.sporthub.ui.common.LoadingButton;
 import vn.edu.hau.sporthub.ui.common.SystemBarInsets;
 import vn.edu.hau.sporthub.ui.common.UiState;
+import vn.edu.hau.sporthub.util.BookingRules;
 import vn.edu.hau.sporthub.util.TimeUtils;
 
 /** Thêm sân (courtId rỗng) hoặc sửa/xóa sân. */
 public class CourtEditFragment extends Fragment {
     /** Trùng tên argument trong owner_nav_graph.xml. */
     static final String ARG_COURT_ID = "courtId";
-    private static final String TAG_OPEN = "openPicker";
-    private static final String TAG_CLOSE = "closePicker";
 
     private FragmentCourtEditBinding binding;
     private CourtEditViewModel viewModel;
@@ -72,9 +68,8 @@ public class CourtEditFragment extends Fragment {
             }
         });
         binding.priceInput.addTextChangedListener(new GroupDigitsWatcher());
-        binding.openButton.setOnClickListener(v -> pickTime(TAG_OPEN, viewModel.hours().getValue()[0]));
-        binding.closeButton.setOnClickListener(v -> pickTime(TAG_CLOSE, viewModel.hours().getValue()[1]));
-        reattachPickers();
+        binding.openButton.setOnClickListener(v -> pickHour(true));
+        binding.closeButton.setOnClickListener(v -> pickHour(false));
         binding.saveButton.setOnClickListener(v -> save());
         binding.deleteButton.setOnClickListener(v -> confirmDelete());
 
@@ -160,32 +155,38 @@ public class CourtEditFragment extends Fragment {
         Snackbar.make(host, message, Snackbar.LENGTH_SHORT).setAnchorView(R.id.bottomNav).show();
     }
 
-    private void pickTime(String tag, int minute) {
-        int m = Math.min(minute, 1439);
-        MaterialTimePicker picker = new MaterialTimePicker.Builder()
-                .setTimeFormat(TimeFormat.CLOCK_24H)
-                .setHour(m / 60)
-                .setMinute(m % 60)
-                .setTitleText(tag.equals(TAG_OPEN) ? R.string.court_open_at : R.string.court_close_at)
-                .build();
-        listen(picker, tag);
-        picker.show(getChildFragmentManager(), tag);
-    }
-
-    /** Sau khi xoay, hộp chọn giờ được hệ thống tạo lại nhưng mất listener: gắn lại. */
-    private void reattachPickers() {
-        for (String tag : new String[]{TAG_OPEN, TAG_CLOSE}) {
-            Fragment f = getChildFragmentManager().findFragmentByTag(tag);
-            if (f instanceof MaterialTimePicker) {
-                listen((MaterialTimePicker) f, tag);
+    /**
+     * Chọn giờ mở/đóng cửa: chỉ tròn giờ và trong khung 06:00 – 22:00 của hệ thống, nên chủ sân không thể
+     * chọn giờ lẻ. Giờ mở từ 06:00 đến 21:00, giờ đóng từ 07:00 đến 22:00.
+     */
+    private void pickHour(boolean open) {
+        int[] h = viewModel.hours().getValue();
+        int step = BookingRules.SLOT_MINUTES;
+        int from = open ? BookingRules.OPEN_EARLIEST : BookingRules.OPEN_EARLIEST + step;
+        int to = open ? BookingRules.CLOSE_LATEST - step : BookingRules.CLOSE_LATEST;
+        int count = (to - from) / step + 1;
+        String[] labels = new String[count];
+        int checked = -1;
+        for (int i = 0; i < count; i++) {
+            int m = from + i * step;
+            labels[i] = TimeUtils.formatMinute(m);
+            if (m == (open ? h[0] : h[1])) {
+                checked = i;
             }
         }
-    }
-
-    private void listen(MaterialTimePicker picker, String tag) {
-        IntConsumer set = tag.equals(TAG_OPEN) ? viewModel::setOpen : viewModel::setClose;
-        picker.addOnPositiveButtonClickListener(v ->
-                set.accept(TimeUtils.roundToHalfHour(picker.getHour() * 60 + picker.getMinute())));
+        new MaterialAlertDialogBuilder(requireContext())
+                .setTitle(open ? R.string.court_open_at : R.string.court_close_at)
+                .setSingleChoiceItems(labels, checked, (d, which) -> {
+                    int m = from + which * step;
+                    if (open) {
+                        viewModel.setOpen(m);
+                    } else {
+                        viewModel.setClose(m);
+                    }
+                    d.dismiss();
+                })
+                .setNegativeButton(R.string.action_cancel, null)
+                .show();
     }
 
     @Nullable

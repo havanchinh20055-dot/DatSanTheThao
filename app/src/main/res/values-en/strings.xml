@@ -79,7 +79,7 @@
     <string name="err_sport_required">Choose a sport</string>
     <string name="err_address_required">Enter the address</string>
     <string name="err_price_invalid">Price must be 1 to 10,000,000 VND</string>
-    <string name="err_hours_invalid">Closing time must be at least 1 hour after opening</string>
+    <string name="err_hours_invalid">Closing time must be at least 1 hour after opening, between 06:00 and 22:00</string>
     <string name="err_image_url_invalid">Image link must start with http:// or https://</string>
 
     <!-- Court management -->
@@ -119,6 +119,10 @@
     <string name="home_greeting">Hello, %1$s</string>
     <string name="home_greeting_anonymous">Hello!</string>
     <string name="home_question">What would you like to play today?</string>
+    <plurals name="home_court_count">
+        <item quantity="one">%d court</item>
+        <item quantity="other">%d courts</item>
+    </plurals>
     <string name="home_search_hint">Search courts by name</string>
     <string name="home_empty_title">No courts yet</string>
     <string name="home_empty_body">Courts will appear here once owners add them.</string>
@@ -158,7 +162,6 @@
     <string name="slot_legend_taken">Booked</string>
     <string name="slot_legend_past">Past</string>
     <string name="slot_legend_selected">Selected</string>
-    <string name="slot_min_hint">Pick at least 1 hour (2 adjacent slots)</string>
     <string name="slot_not_contiguous">You can only pick adjacent slots</string>
     <string name="slot_selection_lost">Someone just booked the time you picked</string>
     <string name="slot_selection_unavailable">The time you picked is no longer available</string>
@@ -236,13 +239,32 @@
     <string name="checkin_success">Checked in!</string>
     <string name="checkin_invalid">This isn\'t a SportHub court code</string>
     <string name="checkin_wrong_court">You\'re at the wrong court. Your booking is at %1$s</string>
-    <string name="checkin_too_early">Too early to check in. You can check in from %1$s</string>
+    <string name="checkin_too_early">Too early. Check-in opens at %1$s</string>
+    <string name="checkin_at_today">%1$s today</string>
+    <string name="checkin_at_tomorrow">%1$s tomorrow</string>
+    <string name="checkin_at_day">%1$s, %2$s %3$s</string>
     <string name="checkin_already">You\'ve already checked in for this booking</string>
     <string name="checkin_none">You have no booking at this court right now</string>
+    <string name="scan_enter_code">Enter check-in code</string>
+    <string name="checkin_code_title">Check in with a code</string>
+    <string name="checkin_code_help">Open the booking in My bookings, copy its check-in code and paste it here.</string>
+    <string name="checkin_code_hint">Check-in code</string>
+    <string name="checkin_code_invalid">The code has 6 characters, e.g. K7Q-M2P</string>
+    <string name="action_paste">Paste</string>
+    <string name="checkin_wrong_code">Wrong check-in code. Check the code in My bookings.</string>
+    <string name="checkin_cancelled">This booking was cancelled</string>
+    <string name="checkin_ended">This booking has already ended</string>
     <string name="action_rescan">Scan again</string>
     <string name="action_done">Done</string>
     <string name="booking_check_in">Check in</string>
-    <string name="cd_scan">Scan QR code</string>
+    <string name="booking_checked_in_at">Checked in at</string>
+    <string name="checkin_code_label">Check-in code</string>
+    <string name="action_copy">Copy</string>
+    <string name="checkin_code_copied">Check-in code copied</string>
+    <string name="checkin_code_note">Check-in opens at %1$s. If you can\'t scan the QR code at the court, tap Check-in, choose Enter check-in code and paste this code.</string>
+    <string name="checkin_code_note_open">Check-in is open. If you can\'t scan the QR code at the court, tap Check-in, choose Enter check-in code and paste this code.</string>
+    <string name="booking_gone_title">Booking not found</string>
+    <string name="booking_gone_body">This booking no longer exists, or isn\'t yours.</string>
 
     <!-- Giai đoạn 5 -->
     <string name="err_password_same">The new password must be different from the current one</string>
@@ -268,6 +290,9 @@
     <string name="reminder_body">%1$s · %2$s. Remember to scan the court\'s QR code to check in.</string>
 
     <!-- Giai đoạn 5: tài khoản -->
+    <string name="account_stat_upcoming">Upcoming</string>
+    <string name="account_stat_checked_in">Checked in</string>
+    <string name="account_stat_hours">Hours played</string>
     <string name="account_edit_profile">Edit profile</string>
     <string name="account_change_password">Change password</string>
     <string name="account_language">Language</string>

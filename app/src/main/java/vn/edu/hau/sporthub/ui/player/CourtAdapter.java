@@ -1,10 +1,15 @@
 package vn.edu.hau.sporthub.ui.player;
 
 import android.content.Context;
+import android.text.SpannableString;
+import android.text.Spanned;
+import android.text.style.ForegroundColorSpan;
+import android.text.style.RelativeSizeSpan;
 import android.view.LayoutInflater;
 import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -43,10 +48,32 @@ public class CourtAdapter extends ListAdapter<Court, CourtAdapter.Holder> {
         h.b.sport.setText(sport == null ? "" : ctx.getString(sport.labelRes));
         h.b.name.setText(c.name);
         h.b.address.setText(c.address);
-        h.b.price.setText(ctx.getString(R.string.court_price_per_hour, MoneyFormat.full(c.pricePerHour)));
+        h.b.price.setText(priceText(ctx, c.pricePerHour));
         h.b.hours.setText(ctx.getString(R.string.court_hours_range,
                 TimeUtils.formatMinute(c.openMinute), TimeUtils.formatMinute(c.closeMinute)));
         h.b.card.setOnClickListener(v -> onClick.accept(c));
+    }
+
+    /** "90.000đ/giờ": số tiền giữ màu nhấn, phần "/giờ" nhỏ và nhạt hơn để giá dễ đọc lướt. */
+    static CharSequence priceText(Context ctx, long pricePerHour) {
+        String money = MoneyFormat.full(pricePerHour);
+        String full = ctx.getString(R.string.court_price_per_hour, money);
+        int i = full.indexOf(money);
+        if (i < 0) {
+            return full;
+        }
+        SpannableString s = new SpannableString(full);
+        int color = ContextCompat.getColor(ctx, R.color.sh_text_tertiary);
+        if (i > 0) {
+            s.setSpan(new ForegroundColorSpan(color), 0, i, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            s.setSpan(new RelativeSizeSpan(0.85f), 0, i, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        }
+        int end = i + money.length();
+        if (end < full.length()) {
+            s.setSpan(new ForegroundColorSpan(color), end, full.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            s.setSpan(new RelativeSizeSpan(0.85f), end, full.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        }
+        return s;
     }
 
     static class Holder extends RecyclerView.ViewHolder {

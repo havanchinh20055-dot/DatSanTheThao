@@ -79,7 +79,7 @@
     <string name="err_sport_required">Chọn môn</string>
     <string name="err_address_required">Nhập địa chỉ</string>
     <string name="err_price_invalid">Giá từ 1đ đến 10.000.000đ</string>
-    <string name="err_hours_invalid">Giờ đóng cửa phải sau giờ mở cửa ít nhất 1 tiếng</string>
+    <string name="err_hours_invalid">Giờ đóng cửa phải sau giờ mở cửa ít nhất 1 tiếng, trong khoảng 06:00 – 22:00</string>
     <string name="err_image_url_invalid">Đường dẫn ảnh phải bắt đầu bằng http:// hoặc https://</string>
 
     <!-- Quản lý sân -->
@@ -120,6 +120,9 @@
     <string name="home_greeting">Xin chào, %1$s</string>
     <string name="home_greeting_anonymous">Xin chào!</string>
     <string name="home_question">Hôm nay bạn muốn chơi gì?</string>
+    <plurals name="home_court_count">
+        <item quantity="other">%d sân</item>
+    </plurals>
     <string name="home_search_hint">Tìm sân theo tên</string>
     <string name="home_empty_title">Chưa có sân nào</string>
     <string name="home_empty_body">Các sân sẽ hiện ở đây khi chủ sân đăng lên.</string>
@@ -159,8 +162,7 @@
     <string name="slot_legend_taken">Đã đặt</string>
     <string name="slot_legend_past">Đã qua</string>
     <string name="slot_legend_selected">Đang chọn</string>
-    <string name="slot_min_hint">Chọn ít nhất 1 tiếng (2 ô liền nhau)</string>
-    <string name="slot_not_contiguous">Chỉ chọn được các ô liền nhau</string>
+    <string name="slot_not_contiguous">Chỉ chọn được các khung giờ liền nhau</string>
     <string name="slot_selection_lost">Khung giờ bạn chọn vừa có người đặt</string>
     <string name="slot_selection_unavailable">Khung giờ bạn chọn không còn đặt được</string>
     <string name="slot_none_today">Hôm nay sân đã hết giờ mở cửa</string>
@@ -187,6 +189,7 @@
     <!-- Lịch của tôi (giai đoạn 3) -->
     <string name="bookings_tab_upcoming">Sắp tới</string>
     <string name="bookings_tab_past">Đã qua</string>
+    <string name="bookings_tab_count" translatable="false">%1$s (%2$d)</string>
     <string name="status_booked">Đã đặt</string>
     <string name="status_checked_in">Đã check-in</string>
     <string name="status_cancelled">Đã hủy</string>
@@ -239,13 +242,33 @@
     <string name="checkin_success">Check-in thành công</string>
     <string name="checkin_invalid">Mã QR không phải của sân SportHub</string>
     <string name="checkin_wrong_court">Bạn đang ở sai sân. Lượt đặt của bạn ở %1$s</string>
-    <string name="checkin_too_early">Chưa đến giờ check-in. Bạn check-in được từ %1$s</string>
+    <string name="checkin_too_early">Chưa đến giờ, hệ thống mở check-in vào %1$s</string>
+    <!-- Giờ mở check-in: "05:00 hôm nay", "05:00 ngày mai", "05:00, Thứ Năm 31/12" -->
+    <string name="checkin_at_today">%1$s hôm nay</string>
+    <string name="checkin_at_tomorrow">%1$s ngày mai</string>
+    <string name="checkin_at_day">%1$s, %2$s %3$s</string>
     <string name="checkin_already">Bạn đã check-in lượt này rồi</string>
     <string name="checkin_none">Bạn không có lượt đặt nào ở sân này lúc này</string>
+    <string name="scan_enter_code">Nhập mã check-in</string>
+    <string name="checkin_code_title">Check-in bằng mã</string>
+    <string name="checkin_code_help">Mở lượt đặt trong Lịch của tôi, sao chép mã check-in rồi dán vào đây.</string>
+    <string name="checkin_code_hint">Mã check-in</string>
+    <string name="checkin_code_invalid">Mã gồm 6 ký tự, ví dụ K7Q-M2P</string>
+    <string name="action_paste">Dán</string>
+    <string name="checkin_wrong_code">Mã check-in không đúng. Kiểm tra lại mã trong Lịch của tôi.</string>
+    <string name="checkin_cancelled">Lượt đặt này đã hủy</string>
+    <string name="checkin_ended">Lượt đặt này đã hết giờ chơi</string>
     <string name="action_rescan">Quét lại</string>
     <string name="action_done">Xong</string>
     <string name="booking_check_in">Check-in</string>
-    <string name="cd_scan">Quét mã QR</string>
+    <string name="booking_checked_in_at">Check-in lúc</string>
+    <string name="checkin_code_label">Mã check-in</string>
+    <string name="action_copy">Sao chép</string>
+    <string name="checkin_code_copied">Đã sao chép mã check-in</string>
+    <string name="checkin_code_note">Hệ thống mở check-in vào %1$s. Không quét được QR tại sân thì bấm Check-in, chọn Nhập mã check-in rồi dán mã này.</string>
+    <string name="checkin_code_note_open">Đã đến giờ check-in. Không quét được QR tại sân thì bấm Check-in, chọn Nhập mã check-in rồi dán mã này.</string>
+    <string name="booking_gone_title">Không tìm thấy lượt đặt</string>
+    <string name="booking_gone_body">Lượt đặt này không còn, hoặc không phải của bạn.</string>
 
     <!-- Giai đoạn 5 -->
     <string name="err_password_same">Mật khẩu mới phải khác mật khẩu hiện tại</string>
@@ -271,6 +294,10 @@
     <string name="reminder_body">%1$s · %2$s. Nhớ quét mã QR tại sân để check-in.</string>
 
     <!-- Giai đoạn 5: tài khoản -->
+    <string name="account_stat_upcoming">Sắp tới</string>
+    <string name="account_stat_checked_in">Đã check-in</string>
+    <string name="account_stat_hours">Giờ đã chơi</string>
+    <string name="app_version" translatable="false">SportHub %1$s</string>
     <string name="account_edit_profile">Sửa thông tin</string>
     <string name="account_change_password">Đổi mật khẩu</string>
     <string name="account_language">Ngôn ngữ</string>

@@ -18,6 +18,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.tabs.TabLayout;
 
+import java.text.DecimalFormatSymbols;
 import java.util.Locale;
 
 import vn.edu.hau.sporthub.BuildConfig;
@@ -33,7 +34,7 @@ import vn.edu.hau.sporthub.ui.owner.OwnerActivity;
 import vn.edu.hau.sporthub.ui.player.PlayerActivity;
 import vn.edu.hau.sporthub.util.ThemeManager;
 
-/** Tab Tài khoản dùng chung cho người chơi và chủ sân: hồ sơ, chọn giao diện, đăng xuất. */
+/** Tab Tài khoản dùng chung cho người chơi và chủ sân: hồ sơ (người chơi có thêm 3 con số), giao diện, đăng xuất. */
 public class AccountFragment extends Fragment {
 
     /** Chờ hiệu ứng trượt của tab chạy xong rồi mới đổi giao diện (Activity sẽ được tạo lại). */
@@ -62,6 +63,12 @@ public class AccountFragment extends Fragment {
         binding.profileError.setAction(R.string.action_retry, v -> viewModel.load());
         viewModel.profile().observe(getViewLifecycleOwner(), this::renderProfile);
         binding.signOutButton.setOnClickListener(v -> confirmSignOut());
+        binding.versionText.setText(getString(R.string.app_version, BuildConfig.VERSION_NAME));
+
+        if (requireActivity() instanceof PlayerActivity) {
+            viewModel.startPlayerSummary();
+            viewModel.summary().observe(getViewLifecycleOwner(), this::renderSummary);
+        }
 
         // Nút tạo 8 sân mẫu: chỉ bản debug, chỉ chủ sân (Kế hoạch mục 6.2)
         if (BuildConfig.DEBUG && requireActivity() instanceof OwnerActivity) {
@@ -74,6 +81,19 @@ public class AccountFragment extends Fragment {
             binding.seedBookingsButton.setOnClickListener(v -> viewModel.seedBookings());
             viewModel.seedBookingsState().observe(getViewLifecycleOwner(), this::renderSeedBookings);
         }
+    }
+
+    /** Ba con số của người chơi; lỗi tải thì ẩn cả dải, không làm phiền thẻ hồ sơ. */
+    private void renderSummary(@Nullable PlayerSummary s) {
+        binding.summary.setVisibility(s == null ? View.GONE : View.VISIBLE);
+        if (s == null) {
+            return;
+        }
+        binding.summaryUpcoming.setText(String.valueOf(s.upcoming));
+        binding.summaryCheckedIn.setText(String.valueOf(s.checkedIn));
+        char sep = DecimalFormatSymbols.getInstance(getResources().getConfiguration().getLocales().get(0))
+                .getDecimalSeparator();
+        binding.summaryHours.setText(s.hoursText(sep));
     }
 
     private void renderSeed(@Nullable UiState<Integer> state) {
@@ -146,6 +166,7 @@ public class AccountFragment extends Fragment {
     @Override
     public void onResume() {
         super.onResume();
+        viewModel.refreshSummary(); // lượt "sắp tới" có thể đã thành "đã qua" khi quay lại tab
         int message = AccountMessage.take(this);
         if (message != 0) {
             Snackbar.make(binding.getRoot(), message, Snackbar.LENGTH_LONG).setAnchorView(R.id.bottomNav).show();

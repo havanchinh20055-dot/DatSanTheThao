@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Tab Tài khoản: hồ sơ, chọn giao diện, đăng xuất. Giai đoạn 5 thêm sửa hồ sơ, đổi mật khẩu, ngôn ngữ. -->
+<!-- Tab Tài khoản: hồ sơ (người chơi có thêm 3 con số), sửa hồ sơ, đổi mật khẩu, giao diện, ngôn ngữ, đăng xuất. -->
 <androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -54,65 +54,132 @@
                     android:id="@+id/profileContent"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
+                    android:orientation="vertical"
                     android:visibility="gone">
 
-                    <TextView
-                        android:id="@+id/avatar"
-                        android:layout_width="56dp"
-                        android:layout_height="56dp"
-                        android:background="@drawable/bg_avatar"
-                        android:gravity="center"
-                        android:importantForAccessibility="no"
-                        android:textAppearance="@style/TextAppearance.SportHub.TitleLarge"
-                        android:textColor="@color/sh_accent_strong" />
-
                     <LinearLayout
-                        android:layout_width="0dp"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="14dp"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
 
                         <TextView
-                            android:id="@+id/fullName"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:ellipsize="end"
-                            android:maxLines="2"
-                            android:textAppearance="@style/TextAppearance.SportHub.TitleMedium"
-                            android:textColor="@color/sh_text" />
-
-                        <TextView
-                            android:id="@+id/email"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
-                            android:ellipsize="middle"
-                            android:singleLine="true"
-                            android:textAppearance="@style/TextAppearance.SportHub.BodyMedium"
-                            android:textColor="@color/sh_text_secondary" />
-
-                        <TextView
-                            android:id="@+id/phone"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:textAppearance="@style/TextAppearance.SportHub.BodyMedium"
-                            android:textColor="@color/sh_text_secondary" />
-
-                        <TextView
-                            android:id="@+id/roleBadge"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="6dp"
-                            android:background="@drawable/bg_pill"
-                            android:paddingStart="10dp"
-                            android:paddingTop="2dp"
-                            android:paddingEnd="10dp"
-                            android:paddingBottom="2dp"
-                            android:textAppearance="@style/TextAppearance.SportHub.LabelMedium"
+                            android:id="@+id/avatar"
+                            android:layout_width="64dp"
+                            android:layout_height="64dp"
+                            android:background="@drawable/bg_avatar"
+                            android:gravity="center"
+                            android:importantForAccessibility="no"
+                            android:textAppearance="@style/TextAppearance.SportHub.HeadlineSmall"
                             android:textColor="@color/sh_accent_strong" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="16dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/fullName"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:ellipsize="end"
+                                android:maxLines="2"
+                                android:textAppearance="@style/TextAppearance.SportHub.TitleLarge"
+                                android:textColor="@color/sh_text" />
+
+                            <TextView
+                                android:id="@+id/roleBadge"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="6dp"
+                                android:background="@drawable/bg_pill"
+                                android:backgroundTint="@color/sh_accent_soft"
+                                android:paddingStart="10dp"
+                                android:paddingTop="2dp"
+                                android:paddingEnd="10dp"
+                                android:paddingBottom="2dp"
+                                android:textAppearance="@style/TextAppearance.SportHub.LabelMedium"
+                                android:textColor="@color/sh_accent_strong" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/email"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:ellipsize="middle"
+                        android:singleLine="true"
+                        android:textAppearance="@style/TextAppearance.SportHub.BodyMedium"
+                        android:textColor="@color/sh_text_secondary" />
+
+                    <TextView
+                        android:id="@+id/phone"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:textAppearance="@style/TextAppearance.SportHub.BodyMedium"
+                        android:textColor="@color/sh_text_secondary" />
+
+                    <!-- Chỉ người chơi: sắp tới · đã check-in · giờ đã chơi (đếm từ lượt đặt, realtime) -->
+                    <LinearLayout
+                        android:id="@+id/summary"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:background="@drawable/bg_square_soft"
+                        android:backgroundTint="@color/sh_segment_bg"
+                        android:baselineAligned="false"
+                        android:orientation="horizontal"
+                        android:paddingVertical="12dp"
+                        android:visibility="gone">
+
+                        <LinearLayout style="@style/Widget.SportHub.SummaryCell">
+
+                            <TextView
+                                android:id="@+id/summaryUpcoming"
+                                style="@style/Widget.SportHub.SummaryValue" />
+
+                            <TextView
+                                style="@style/Widget.SportHub.SummaryLabel"
+                                android:text="@string/account_stat_upcoming" />
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="1dp"
+                            android:layout_height="match_parent"
+                            android:layout_marginVertical="4dp"
+                            android:background="@color/sh_divider" />
+
+                        <LinearLayout style="@style/Widget.SportHub.SummaryCell">
+
+                            <TextView
+                                android:id="@+id/summaryCheckedIn"
+                                style="@style/Widget.SportHub.SummaryValue" />
+
+                            <TextView
+                                style="@style/Widget.SportHub.SummaryLabel"
+                                android:text="@string/account_stat_checked_in" />
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="1dp"
+                            android:layout_height="match_parent"
+                            android:layout_marginVertical="4dp"
+                            android:background="@color/sh_divider" />
+
+                        <LinearLayout style="@style/Widget.SportHub.SummaryCell">
+
+                            <TextView
+                                android:id="@+id/summaryHours"
+                                style="@style/Widget.SportHub.SummaryValue" />
+
+                            <TextView
+                                style="@style/Widget.SportHub.SummaryLabel"
+                                android:text="@string/account_stat_hours" />
+                        </LinearLayout>
                     </LinearLayout>
                 </LinearLayout>
             </FrameLayout>
@@ -291,5 +358,17 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/seedCourtsButton" />
+
+        <TextView
+            android:id="@+id/versionText"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:gravity="center_horizontal"
+            android:textAppearance="@style/TextAppearance.SportHub.BodySmall"
+            android:textColor="@color/sh_text_tertiary"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/seedBookingsButton" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 </androidx.core.widget.NestedScrollView>

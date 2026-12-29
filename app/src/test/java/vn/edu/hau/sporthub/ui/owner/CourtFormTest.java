@@ -38,10 +38,15 @@ public class CourtFormTest {
     }
 
     @Test
-    public void hoursMustBeHalfHourAlignedAndOrdered() {
+    public void hoursMustBeWholeHoursInsideSixToTwentyTwo() {
         assertTrue(CourtForm.validate("A", Sport.TENNIS, "x", "1", 1320, 360, "").containsKey(Field.HOURS));
-        assertTrue(CourtForm.validate("A", Sport.TENNIS, "x", "1", 365, 1320, "").containsKey(Field.HOURS));
-        assertFalse(CourtForm.validate("A", Sport.TENNIS, "x", "1", 0, 1440, "").containsKey(Field.HOURS));
+        assertTrue(CourtForm.validate("A", Sport.TENNIS, "x", "1", 390, 1320, "").containsKey(Field.HOURS));
+        assertTrue(CourtForm.validate("A", Sport.TENNIS, "x", "1", 300, 1320, "").containsKey(Field.HOURS));
+        assertTrue(CourtForm.validate("A", Sport.TENNIS, "x", "1", 360, 1380, "").containsKey(Field.HOURS));
+        assertTrue(CourtForm.validate("A", Sport.TENNIS, "x", "1", 0, 1440, "").containsKey(Field.HOURS));
+        assertFalse(CourtForm.validate("A", Sport.TENNIS, "x", "1", 360, 1320, "").containsKey(Field.HOURS));
+        assertFalse(CourtForm.validate("A", Sport.TENNIS, "x", "1", 480, 1020, "").containsKey(Field.HOURS));
+        assertFalse(CourtForm.validate("A", Sport.TENNIS, "x", "1", 1260, 1320, "").containsKey(Field.HOURS));
     }
 
     @Test

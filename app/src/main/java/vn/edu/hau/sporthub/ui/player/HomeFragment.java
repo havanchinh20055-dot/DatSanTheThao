@@ -16,14 +16,17 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.chip.Chip;
 
 import java.util.List;
+import java.util.Locale;
 
 import vn.edu.hau.sporthub.R;
 import vn.edu.hau.sporthub.data.model.Court;
 import vn.edu.hau.sporthub.data.model.Sport;
 import vn.edu.hau.sporthub.databinding.FragmentHomeBinding;
+import vn.edu.hau.sporthub.ui.common.ListMotion;
 import vn.edu.hau.sporthub.ui.common.SafeNav;
 import vn.edu.hau.sporthub.ui.common.UiState;
 
@@ -31,6 +34,7 @@ import vn.edu.hau.sporthub.ui.common.UiState;
 public class HomeFragment extends Fragment {
     private FragmentHomeBinding binding;
     private HomeViewModel viewModel;
+    private ListMotion motion;
     /** Chip thứ i ứng với SPORTS[i]; phần tử 0 (null) là "Tất cả". */
     private static final Sport[] SPORTS = {null, Sport.FOOTBALL, Sport.BADMINTON, Sport.PICKLEBALL, Sport.TENNIS};
     private final int[] chipIds = new int[SPORTS.length];
@@ -50,6 +54,8 @@ public class HomeFragment extends Fragment {
         CourtAdapter adapter = new CourtAdapter(c -> openDetail(c.id));
         binding.list.setLayoutManager(new LinearLayoutManager(requireContext()));
         binding.list.setAdapter(adapter);
+        motion = new ListMotion(binding.list);
+        binding.avatar.setOnClickListener(v -> selectBottomTab(R.id.playerAccountFragment));
 
         buildChips();
         binding.searchInput.setText(viewModel.query());
@@ -75,11 +81,12 @@ public class HomeFragment extends Fragment {
             return false;
         });
 
-        binding.scanButton.setOnClickListener(v ->
-                SafeNav.navigate(this, R.id.playerHomeFragment, R.id.toScan, null));
-
-        viewModel.userName().observe(getViewLifecycleOwner(), name -> binding.greeting.setText(
-                name.isEmpty() ? getString(R.string.home_greeting_anonymous) : getString(R.string.home_greeting, name)));
+        viewModel.userName().observe(getViewLifecycleOwner(), name -> {
+            binding.greeting.setText(name.isEmpty() ? getString(R.string.home_greeting_anonymous)
+                    : getString(R.string.home_greeting, name));
+            binding.avatar.setText(initial(name));
+            binding.avatar.setVisibility(name.isEmpty() ? View.INVISIBLE : View.VISIBLE);
+        });
         viewModel.courts().observe(getViewLifecycleOwner(), state -> render(state, adapter));
     }
 
@@ -99,7 +106,8 @@ public class HomeFragment extends Fragment {
                 return;
             }
             for (int i = 0; i < SPORTS.length; i++) {
-                if (chipIds[i] == ids.get(0)) {
+                if (chipIds[i] == ids.get(0) && SPORTS[i] != viewModel.sport()) {
+                    motion.replayNext(); // đổi môn: các thẻ mới hiện lần lượt
                     viewModel.setSport(SPORTS[i]);
                 }
             }
@@ -118,15 +126,22 @@ public class HomeFragment extends Fragment {
         binding.loading.setVisibility(state.status == UiState.Status.LOADING ? View.VISIBLE : View.GONE);
         if (state.status == UiState.Status.ERROR) {
             adapter.submitList(null);
+            binding.resultCount.setVisibility(View.GONE);
             binding.empty.setVisibility(View.VISIBLE);
             binding.empty.set(R.drawable.ic_error_outline, R.string.list_error_title, state.messageRes);
             binding.empty.setAction(R.string.action_retry, v -> viewModel.retry());
             return;
         }
         List<Court> list = state.data;
-        adapter.submitList(list);
+        motion.submit(adapter, list);
         boolean empty = state.status == UiState.Status.SUCCESS && (list == null || list.isEmpty());
         binding.empty.setVisibility(empty ? View.VISIBLE : View.GONE);
+        boolean counted = state.status == UiState.Status.SUCCESS && !empty;
+        binding.resultCount.setVisibility(counted ? View.VISIBLE : View.GONE);
+        if (counted) {
+            binding.resultCount.setText(getResources().getQuantityString(R.plurals.home_court_count,
+                    list.size(), list.size()));
+        }
         if (!empty) {
             return;
         }
@@ -136,6 +151,23 @@ public class HomeFragment extends Fragment {
         } else {
             binding.empty.set(R.drawable.ic_place, R.string.home_empty_title, R.string.home_empty_body);
             binding.empty.setAction(0, null);
+        }
+    }
+
+    /** Chữ cái đầu của tên gọi (từ cuối trong họ tên Việt): "Tạ Trần Đại Dương" → "D". */
+    static String initial(String fullName) {
+        String n = fullName == null ? "" : fullName.trim();
+        if (n.isEmpty()) {
+            return "";
+        }
+        String last = n.substring(n.lastIndexOf(' ') + 1);
+        return last.substring(0, 1).toUpperCase(Locale.ROOT);
+    }
+
+    private void selectBottomTab(int itemId) {
+        BottomNavigationView bar = requireActivity().findViewById(R.id.bottomNav);
+        if (bar != null) {
+            bar.setSelectedItemId(itemId);
         }
     }
 

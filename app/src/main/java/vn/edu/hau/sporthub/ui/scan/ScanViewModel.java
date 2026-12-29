@@ -6,9 +6,7 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.Arrays;
 import java.util.List;
 
 import vn.edu.hau.sporthub.R;
@@ -16,7 +14,6 @@ import vn.edu.hau.sporthub.data.model.Booking;
 import vn.edu.hau.sporthub.data.repository.ResultCallback;
 import vn.edu.hau.sporthub.data.repository.TimeoutCallback;
 import vn.edu.hau.sporthub.ui.auth.AuthErrors;
-import vn.edu.hau.sporthub.util.DateText;
 import vn.edu.hau.sporthub.util.ServiceLocator;
 
 /**
@@ -94,6 +91,20 @@ public class ScanViewModel extends ViewModel {
      * bỏ qua cho tới khi người dùng bấm Quét lại.
      */
     public void onCode(String raw) {
+        run((steps, done) -> CheckInFlow.run(raw, steps, LocalDateTime::now, done));
+    }
+
+    /** Người chơi nhập (dán) mã check-in của lượt đặt thay vì quét QR. */
+    public void onManualCode(String code) {
+        run((steps, done) -> CheckInFlow.runCode(code, steps, LocalDateTime::now, done));
+    }
+
+    /** Một luồng check-in: nhận các bước truy cập Firestore và hạn chót chung. */
+    private interface Flow {
+        void start(CheckInFlow.Steps steps, TimeoutCallback<CheckInResolver.Result> done);
+    }
+
+    private void run(Flow flow) {
         if (!isIdle()) {
             return;
         }
@@ -107,24 +118,22 @@ public class ScanViewModel extends ViewModel {
         TimeoutCallback<CheckInResolver.Result> done = TimeoutCallback.schedule(ResultCallback.of(
                 r -> outcome.setValue(Outcome.of(r)),
                 e -> outcome.setValue(Outcome.error(AuthErrors.messageFor(e)))));
-        CheckInFlow.run(raw, new CheckInFlow.Steps() {
+        flow.start(new CheckInFlow.Steps() {
             @Override
             public void courtExists(String courtId, ResultCallback<Boolean> cb) {
                 ServiceLocator.courts().get(courtId, ResultCallback.of(c -> cb.onSuccess(c != null), cb::onError));
             }
 
             @Override
-            public void mine(ResultCallback<List<Booking>> cb) {
-                LocalDate today = LocalDate.now();
-                ServiceLocator.bookings().getMineOn(uid,
-                        Arrays.asList(DateText.iso(today), DateText.iso(today.plusDays(1))), cb);
+            public void allMine(ResultCallback<List<Booking>> cb) {
+                ServiceLocator.bookings().getMine(uid, cb);
             }
 
             @Override
             public void checkIn(String bookingId, ResultCallback<Void> cb) {
                 ServiceLocator.bookings().markCheckedIn(bookingId, cb);
             }
-        }, LocalDateTime::now, done);
+        }, done);
     }
 
     /** Xóa kết quả để quét tiếp. */
