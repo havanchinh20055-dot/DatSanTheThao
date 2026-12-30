@@ -19,3 +19,6 @@ replay_pid*.log
 
 # Tài liệu thiết kế và kế hoạch làm việc chỉ giữ trên máy, không đưa lên Git
 /docs/superpowers/
+
+# APK xuất ra ở gốc repo để gửi cho nhóm, không commit
+/SportHub*.apk
