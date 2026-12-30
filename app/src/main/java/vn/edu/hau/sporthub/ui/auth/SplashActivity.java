@@ -10,13 +10,14 @@ import androidx.lifecycle.ViewModelProvider;
 
 import vn.edu.hau.sporthub.R;
 import vn.edu.hau.sporthub.databinding.ActivitySplashBinding;
+import vn.edu.hau.sporthub.ui.common.AccessRoute;
 import vn.edu.hau.sporthub.ui.common.HomeRouter;
 import vn.edu.hau.sporthub.ui.common.SystemBarInsets;
 import vn.edu.hau.sporthub.ui.common.UiState;
 
 /**
  * Màn khởi động: giữ màn chờ (logo) trong lúc kiểm tra đăng nhập và đọc hồ sơ,
- * rồi mở đúng nơi: Đăng nhập, Hoàn tất hồ sơ, giao diện người chơi hoặc chủ sân.
+ * rồi mở đúng nơi: Đăng nhập, Hoàn tất hồ sơ, giao diện người chơi / chủ sân / Admin, hoặc màn trạng thái.
  * Nếu lỗi (thường do mất mạng) thì hiện nút Thử lại và Đăng xuất.
  */
 public class SplashActivity extends AppCompatActivity {
@@ -35,7 +36,7 @@ public class SplashActivity extends AppCompatActivity {
         viewModel = new ViewModelProvider(this).get(SplashViewModel.class);
         // Giữ logo trên màn hình chừng nào chưa có lỗi để hiện (đang tải hoặc sắp chuyển màn)
         splash.setKeepOnScreenCondition(() -> {
-            UiState<SplashViewModel.Route> s = viewModel.state().getValue();
+            UiState<AccessRoute.Destination> s = viewModel.state().getValue();
             return s == null || s.status != UiState.Status.ERROR;
         });
 
@@ -53,16 +54,7 @@ public class SplashActivity extends AppCompatActivity {
         });
     }
 
-    private void open(SplashViewModel.Route route) {
-        switch (route.kind) {
-            case HOME:
-                HomeRouter.open(this, route.role);
-                break;
-            case NEEDS_PROFILE:
-                HomeRouter.openCompleteProfile(this);
-                break;
-            default:
-                HomeRouter.openAuth(this);
-        }
+    private void open(AccessRoute.Destination destination) {
+        HomeRouter.open(this, destination);
     }
 }

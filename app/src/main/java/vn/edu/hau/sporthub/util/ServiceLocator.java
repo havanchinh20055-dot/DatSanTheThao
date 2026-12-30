@@ -3,6 +3,8 @@ package vn.edu.hau.sporthub.util;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.FirebaseFirestore;
 
+import vn.edu.hau.sporthub.data.repository.ActivityRepository;
+import vn.edu.hau.sporthub.data.repository.AdminRepository;
 import vn.edu.hau.sporthub.data.repository.AuthRepository;
 import vn.edu.hau.sporthub.data.repository.BookingRepository;
 import vn.edu.hau.sporthub.data.repository.CourtRepository;
@@ -17,6 +19,8 @@ public final class ServiceLocator {
     private static UserRepository users;
     private static CourtRepository courts;
     private static BookingRepository bookings;
+    private static ActivityRepository activities;
+    private static AdminRepository admin;
 
     private ServiceLocator() {
     }
@@ -47,5 +51,19 @@ public final class ServiceLocator {
             bookings = new BookingRepository(FirebaseFirestore.getInstance());
         }
         return bookings;
+    }
+
+    public static ActivityRepository activities() {
+        if (activities == null) {
+            activities = new ActivityRepository(FirebaseFirestore.getInstance(), auth());
+        }
+        return activities;
+    }
+
+    public static AdminRepository admin() {
+        if (admin == null) {
+            admin = new AdminRepository(FirebaseFirestore.getInstance(), auth(), courts(), activities());
+        }
+        return admin;
     }
 }

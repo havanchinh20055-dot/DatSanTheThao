@@ -41,6 +41,15 @@
             android:name=".ui.owner.OwnerActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ui.admin.AdminActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <!-- Bị khoá / hồ sơ chủ sân chờ duyệt / bị từ chối -->
+        <activity
+            android:name=".ui.auth.AccountStatusActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
 
         <!-- Android < 13: AppCompat tự lưu ngôn ngữ chọn trong app và áp lại khi mở app -->
         <service

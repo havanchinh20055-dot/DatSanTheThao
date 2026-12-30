@@ -12,7 +12,9 @@ import vn.edu.hau.sporthub.R;
 import vn.edu.hau.sporthub.data.repository.ResultCallback;
 import vn.edu.hau.sporthub.databinding.ActivityPlayerBinding;
 import vn.edu.hau.sporthub.notify.Reminders;
+import vn.edu.hau.sporthub.ui.common.AccessRoute;
 import vn.edu.hau.sporthub.ui.common.BottomNavVisibility;
+import vn.edu.hau.sporthub.ui.common.SessionGate;
 import vn.edu.hau.sporthub.ui.common.SystemBarInsets;
 import vn.edu.hau.sporthub.util.ServiceLocator;
 
@@ -34,6 +36,9 @@ public class PlayerActivity extends AppCompatActivity {
         NavController navController = host.getNavController();
         NavigationUI.setupWithNavController(binding.bottomNav, navController);
         BottomNavVisibility.bind(navController, binding.bottomNav);
+
+        // Bị Admin khoá (hoặc thu hồi duyệt) trong lúc đang dùng app: chuyển ngay sang màn trạng thái.
+        SessionGate.watch(this, d -> d == AccessRoute.Destination.PLAYER);
 
         // Mở app mới (hoặc lần đồng bộ trước chưa thành công, kể cả sau khi hệ thống tắt app rồi khôi phục).
         if (savedInstanceState == null || Reminders.needsSync()) {

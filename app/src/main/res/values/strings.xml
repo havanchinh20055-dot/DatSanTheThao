@@ -104,7 +104,7 @@
     <string name="my_courts_empty_title">Chưa có sân nào</string>
     <string name="my_courts_empty_body">Thêm sân đầu tiên để người chơi đặt được.</string>
     <string name="list_error_title">Không tải được dữ liệu</string>
-    <string name="seed_courts">Tạo dữ liệu mẫu (bản debug)</string>
+    <string name="seed_courts">Tạo dữ liệu mẫu</string>
     <string name="seed_courts_none">Đã có đủ 8 sân mẫu</string>
     <string name="court_gone_title">Sân không còn nhận đặt</string>
     <string name="court_gone_body">Chủ sân đã xóa sân này.</string>
@@ -206,7 +206,7 @@
     <string name="bookings_find_court">Tìm sân</string>
     <string name="bookings_empty_past_title">Chưa có lượt đặt đã qua</string>
     <string name="bookings_empty_past_body">Các lượt đã chơi, đã hủy sẽ hiện ở đây.</string>
-    <string name="seed_bookings">Tạo lịch sử đặt mẫu (bản debug)</string>
+    <string name="seed_bookings">Tạo lịch sử đặt mẫu</string>
     <plurals name="seed_bookings_created">
         <item quantity="other">Đã tạo %d lượt đặt mẫu</item>
     </plurals>
@@ -311,4 +311,127 @@
     <string name="action_save">Lưu</string>
     <string name="language_vi" translatable="false">Tiếng Việt</string>
     <string name="language_en" translatable="false">English</string>
+    <!-- Vai trò Admin: đăng ký chủ sân, màn trạng thái tài khoản -->
+    <string name="register_venue_section">Thông tin cụm sân</string>
+    <string name="register_venue_name">Tên cụm sân</string>
+    <string name="register_venue_address">Địa chỉ</string>
+    <string name="register_venue_phone">Số điện thoại cụm sân</string>
+    <string name="register_owner_note">Hồ sơ chủ sân cần Quản trị viên duyệt trước khi sử dụng.</string>
+    <string name="register_send_profile">Gửi hồ sơ</string>
+    <string name="err_venue_name_required">Nhập tên cụm sân</string>
+    <string name="err_venue_name_too_long">Tên cụm sân tối đa 80 ký tự</string>
+    <string name="err_venue_address_required">Nhập địa chỉ cụm sân</string>
+    <string name="err_venue_address_too_long">Địa chỉ tối đa 200 ký tự</string>
+    <string name="role_admin">Admin</string>
+    <string name="account_active_chip">Hoạt động</string>
+    <string name="account_locked_chip">Bị khoá</string>
+    <string name="owner_status_pending">Chờ duyệt</string>
+    <string name="owner_status_approved">Đã duyệt</string>
+    <string name="owner_status_rejected">Từ chối</string>
+    <string name="court_visible">Đang hiện</string>
+    <string name="court_hidden_admin">Admin đã ẩn</string>
+    <string name="court_hidden_system">Tạm ẩn</string>
+    <string name="status_locked_title">Tài khoản đã bị khoá</string>
+    <string name="status_locked_body_owner">Bạn không thể đăng nhập và các sân của bạn đang bị ẩn. Liên hệ Quản trị viên để biết thêm chi tiết.</string>
+    <string name="status_locked_body">Bạn không thể đặt sân hay check-in. Liên hệ Quản trị viên để biết thêm chi tiết.</string>
+    <string name="status_pending_title">Hồ sơ đang chờ duyệt</string>
+    <string name="status_pending_body">Quản trị viên sẽ xem xét hồ sơ của bạn. Màn hình tự cập nhật khi có kết quả.</string>
+    <string name="status_submitted_on">Gửi ngày %1$s</string>
+    <string name="status_rejected_title">Hồ sơ bị từ chối</string>
+    <string name="status_rejected_body">Sửa lại thông tin theo lý do bên dưới rồi gửi lại.</string>
+    <string name="status_resubmit">Sửa và gửi lại</string>
+    <string name="status_resubmit_send">Gửi lại hồ sơ</string>
+    <string name="status_resubmitted">Đã gửi lại hồ sơ, đang chờ duyệt</string>
+    <string name="reject_reason_line">Lý do: %1$s</string>
+    <!-- Vai trò Admin: thanh tab, Tổng quan -->
+    <string name="nav_admin_overview">Tổng quan</string>
+    <string name="nav_admin_approvals">Duyệt</string>
+    <string name="nav_admin_users">Người dùng</string>
+    <string name="admin_greeting">Xin chào,</string>
+    <string name="admin_title">Quản trị viên</string>
+    <string name="admin_stat_users">Người dùng</string>
+    <string name="admin_stat_pending">Chủ sân chờ duyệt</string>
+    <string name="admin_stat_courts">Sân đang hiện</string>
+    <string name="admin_stat_today">Lượt đặt hôm nay</string>
+    <string name="admin_revenue_7d">Doanh thu 7 ngày</string>
+    <string name="admin_recent_activity">Hoạt động gần đây</string>
+    <string name="admin_activity_empty">Chưa có hoạt động nào.</string>
+    <!-- Admin: Duyệt chủ sân, Người dùng -->
+    <string name="admin_approvals_title">Duyệt chủ sân</string>
+    <string name="admin_filter_pending_count">Chờ duyệt (%1$d)</string>
+    <string name="admin_approvals_empty_title">Không có hồ sơ nào ở mục này</string>
+    <string name="admin_approvals_empty_pending">Hồ sơ chủ sân mới đăng ký sẽ hiện ở đây.</string>
+    <string name="admin_users_title">Người dùng</string>
+    <string name="admin_users_search_hint">Tìm theo tên hoặc email</string>
+    <string name="admin_filter_all">Tất cả</string>
+    <string name="admin_users_empty_title">Không tìm thấy người dùng</string>
+    <string name="admin_users_empty_body">Thử từ khoá khác hoặc bỏ bộ lọc.</string>
+    <string name="admin_contact_line">%1$s · %2$s</string>
+    <string name="admin_address_line">%1$s · Gửi %2$s</string>
+    <string name="admin_open_user">Mở chi tiết %1$s</string>
+    <!-- Admin: Chi tiết người dùng -->
+    <string name="admin_user_detail_title">Chi tiết người dùng</string>
+    <string name="admin_joined">Ngày tham gia</string>
+    <string name="admin_booking_count">Lượt đặt sân</string>
+    <string name="admin_owner_profile">Hồ sơ chủ sân</string>
+    <string name="admin_owner_courts">Sân của chủ sân (%1$d)</string>
+    <string name="admin_courts_locked_hint">Sân đang tạm ẩn vì tài khoản bị khoá hoặc chưa được duyệt.</string>
+    <string name="admin_courts_empty">Chủ sân chưa có sân nào.</string>
+    <string name="admin_court_switch">Hiện sân %1$s</string>
+    <string name="admin_user_gone">Không tìm thấy tài khoản này.</string>
+    <string name="admin_action_approve">Duyệt</string>
+    <string name="admin_action_reapprove">Duyệt lại</string>
+    <string name="admin_action_reject">Từ chối</string>
+    <string name="admin_action_revoke">Thu hồi duyệt</string>
+    <string name="admin_action_revoke_short">Thu hồi</string>
+    <string name="admin_action_lock">Khoá tài khoản</string>
+    <string name="admin_action_lock_short">Khoá</string>
+    <string name="admin_action_unlock">Mở khoá tài khoản</string>
+    <string name="admin_action_unlock_short">Mở khoá</string>
+    <!-- Admin: xác nhận thao tác -->
+    <string name="admin_reason_hint">Lý do (bắt buộc)</string>
+    <string name="admin_reason_required">Nhập lý do để chủ sân biết cần sửa gì</string>
+    <string name="admin_confirm_approve_title">Duyệt hồ sơ chủ sân?</string>
+    <string name="admin_confirm_approve_body">%1$s sẽ vào được giao diện chủ sân và tạo sân ngay. Sân đang tạm ẩn sẽ hiện lại.</string>
+    <string name="admin_confirm_reject_title">Từ chối hồ sơ?</string>
+    <string name="admin_confirm_reject_body">%1$s sẽ thấy lý do và có thể sửa rồi gửi lại.</string>
+    <string name="admin_confirm_revoke_title">Thu hồi duyệt?</string>
+    <string name="admin_confirm_revoke_body">%1$s sẽ không quản lý sân được nữa. Mọi sân đang hiện sẽ bị ẩn cho tới khi được duyệt lại.</string>
+    <string name="admin_confirm_lock_title">Khoá tài khoản?</string>
+    <string name="admin_confirm_lock_body">%1$s sẽ không đăng nhập, đặt sân hay check-in được nữa.</string>
+    <string name="admin_confirm_lock_body_owner">%1$s sẽ không đăng nhập được. Mọi sân đang hiện sẽ bị ẩn.</string>
+    <string name="admin_confirm_unlock_title">Mở khoá tài khoản?</string>
+    <string name="admin_confirm_unlock_body">%1$s sẽ dùng lại được app.</string>
+    <string name="admin_confirm_unlock_body_owner">%1$s sẽ dùng lại được app. Sân tạm ẩn hiện lại nếu hồ sơ đã duyệt; sân Admin đã ẩn vẫn giữ ẩn.</string>
+    <string name="admin_done_approved">Đã duyệt hồ sơ</string>
+    <string name="admin_done_rejected">Đã từ chối hồ sơ</string>
+    <string name="admin_done_revoked">Đã thu hồi duyệt</string>
+    <string name="admin_done_locked">Đã khoá tài khoản</string>
+    <string name="admin_done_unlocked">Đã mở khoá tài khoản</string>
+    <string name="admin_done_court_shown">Đã hiện sân</string>
+    <string name="admin_done_court_hidden">Đã ẩn sân</string>
+    <string name="admin_err_not_allowed">Thao tác không còn hợp lệ, trạng thái vừa thay đổi</string>
+    <!-- Admin: Hoạt động gần đây -->
+    <string name="activity_player_registered">%1$s tạo tài khoản người chơi</string>
+    <string name="activity_owner_submitted">%1$s gửi hồ sơ chủ sân</string>
+    <string name="activity_owner_resubmitted">%1$s gửi lại hồ sơ chủ sân</string>
+    <string name="activity_owner_approved">Đã duyệt %1$s</string>
+    <string name="activity_owner_rejected">Đã từ chối %1$s</string>
+    <string name="activity_owner_revoked">Đã thu hồi duyệt %1$s</string>
+    <string name="activity_user_locked">Đã khoá %1$s</string>
+    <string name="activity_user_unlocked">Đã mở khoá %1$s</string>
+    <string name="activity_court_hidden">Đã ẩn sân %1$s</string>
+    <string name="activity_court_shown">Đã hiện lại sân %1$s</string>
+    <string name="activity_court_created">Sân mới: %1$s</string>
+    <string name="activity_booking_created">%1$s đặt sân</string>
+    <string name="activity_just_now">Vừa xong</string>
+    <string name="activity_minutes_ago">%1$d phút trước</string>
+    <string name="activity_yesterday_at">Hôm qua, %1$s</string>
+    <!-- Admin: xác nhận ẩn / hiện sân -->
+    <string name="admin_confirm_hide_court_title">Ẩn sân này?</string>
+    <string name="admin_confirm_hide_court_body">%1$s sẽ không còn hiện với người chơi. Sân giữ ẩn cho tới khi Admin bật lại, kể cả khi duyệt lại hay mở khoá.</string>
+    <string name="admin_confirm_show_court_title">Hiện lại sân?</string>
+    <string name="admin_confirm_show_court_body">%1$s sẽ hiện lại với người chơi và đặt được ngay.</string>
+    <string name="admin_action_hide_court">Ẩn sân</string>
+    <string name="admin_action_show_court">Hiện sân</string>
 </resources>

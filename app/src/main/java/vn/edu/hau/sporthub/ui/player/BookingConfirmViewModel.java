@@ -11,6 +11,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 import vn.edu.hau.sporthub.R;
+import vn.edu.hau.sporthub.data.model.ActivityType;
 import vn.edu.hau.sporthub.data.model.Booking;
 import vn.edu.hau.sporthub.data.model.Court;
 import vn.edu.hau.sporthub.data.repository.BookingRepository;
@@ -153,6 +154,9 @@ public class BookingConfirmViewModel extends ViewModel {
         String id = pendingId.get(bookings::newBookingId);
         bookings.book(id, draft, ResultCallback.of(created -> {
             remind(id, draft);
+            if (Boolean.TRUE.equals(created)) { // false = lần bấm trước đã ghi (và đã ghi nhật ký)
+                ServiceLocator.activities().log(ActivityType.BOOKING_CREATED, userName + " · " + draft.courtName);
+            }
             result.setValue(UiState.success(true));
         }, this::onError));
     }

@@ -63,4 +63,15 @@ public class AccountFormsTest {
         assertEquals(Integer.valueOf(R.string.err_password_same),
                 AccountForms.validateChangePassword("123456", "123456", "123456").get(Field.PASSWORD));
     }
+
+    @Test
+    public void venueNeedsNameAddressAndPhone() {
+        Map<Field, Integer> ok = AccountForms.validateVenue(new java.util.LinkedHashMap<>(),
+                "Sân bóng Cầu Giấy", "12 Trần Thái Tông", "0912 345 678");
+        assertTrue(ok.isEmpty());
+        Map<Field, Integer> e = AccountForms.validateVenue(new java.util.LinkedHashMap<>(), " ", "", "123");
+        assertEquals(Integer.valueOf(R.string.err_venue_name_required), e.get(Field.VENUE_NAME));
+        assertEquals(Integer.valueOf(R.string.err_venue_address_required), e.get(Field.VENUE_ADDRESS));
+        assertEquals(Integer.valueOf(R.string.err_phone_invalid), e.get(Field.VENUE_PHONE));
+    }
 }

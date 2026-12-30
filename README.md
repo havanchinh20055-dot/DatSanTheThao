@@ -13,9 +13,10 @@ Cài đặt: mở file APK vừa tải, cho phép "Cài ứng dụng không rõ 
 
 ## Chức năng
 
-- **Chung:** đăng ký theo vai trò (người chơi / chủ sân), đăng nhập, quên mật khẩu; tab Tài khoản: sửa thông tin, đổi mật khẩu, giao diện sáng / tối / theo hệ thống, ngôn ngữ Việt / Anh.
+- **Chung:** đăng ký theo vai trò (người chơi / chủ sân; chủ sân gửi kèm thông tin cụm sân và chờ Quản trị viên duyệt), đăng nhập, quên mật khẩu; tab Tài khoản: sửa thông tin, đổi mật khẩu, giao diện sáng / tối / theo hệ thống, ngôn ngữ Việt / Anh.
 - **Người chơi:** danh sách sân (tìm theo tên không cần dấu, lọc theo môn); lưới khung giờ 1 tiếng (06:00 – 07:00, 07:00 – 08:00…) cập nhật tức thì khi người khác đặt; đặt sân không trùng (transaction); **Lịch của tôi** (Sắp tới / Đã qua, hủy trước giờ chơi hơn 1 tiếng); bấm vào lượt đặt để **xem lịch** và **mã check-in**; **check-in** bằng quét mã QR tại sân (camera hoặc ảnh trong thư viện) hoặc nhập mã check-in; thông báo nhắc 30 phút trước giờ chơi.
-- **Chủ sân:** thêm / sửa / xóa sân (giờ mở cửa tròn giờ, trong khoảng 06:00 – 22:00); **mã QR của sân** để in và chia sẻ; **Lịch hôm nay** cập nhật tức thì khi khách check-in; **Thống kê** 7 ngày (doanh thu, lượt đặt, tỉ lệ check-in, biểu đồ cột).
+- **Chủ sân:** thêm / sửa / xóa sân (giờ mở cửa tròn giờ, trong khoảng 06:00 – 22:00); **mã QR của sân** để in và chia sẻ; **Lịch hôm nay** cập nhật tức thì khi khách check-in; **Thống kê** 7 ngày (doanh thu, lượt đặt, tỉ lệ check-in, biểu đồ cột). Chỉ chủ sân đã được duyệt mới vào được giao diện này.
+- **Quản trị viên (Admin):** **Tổng quan** (số người dùng, chủ sân chờ duyệt, sân đang hiện, lượt đặt hôm nay, doanh thu 7 ngày toàn hệ thống, hoạt động gần đây realtime); **Duyệt chủ sân** (duyệt / từ chối có lý do / thu hồi duyệt); **Người dùng** (tìm, lọc, khoá / mở khoá, ẩn / hiện từng sân). Người bị khoá, chủ sân chờ duyệt hoặc bị từ chối thấy màn hình trạng thái riêng, đổi ngay khi Admin thao tác.
 
 ## Ảnh chụp màn hình
 
@@ -93,6 +94,10 @@ Mọi tài khoản dưới đây dùng mật khẩu **`123456`**. Dữ liệu đ
 | Bùi Thanh Sơn | `son@sporthub.test` | Tennis Thanh Sơn | Tennis | 9 Hoàng Quốc Việt, Cầu Giấy |
 | Hoàng Ngọc Lan | `lan@sporthub.test` | Tennis Ngọc Lan | Tennis | 36 Lê Văn Lương, Thanh Xuân |
 
+**Quản trị viên:** `admin@sporthub.test`. Hai chủ sân để thử luồng duyệt: `test.owner1@sporthub.test`, `test.owner2@sporthub.test` (kịch bản ở mục 9.1 của [kế hoạch](docs/SportHub_KeHoach.md)).
+
+Tạo thêm một tài khoản Admin: đăng ký trong app như **người chơi**, rồi vào [Firebase Console](https://console.firebase.google.com) → **Firestore Database** → `users` → tài liệu của tài khoản đó → sửa trường `role` thành `admin`. Máy đang đăng nhập tài khoản đó tự chuyển sang giao diện Admin. App không cho đăng ký Admin, và luật bảo mật không cho ai tự đổi vai trò.
+
 Cả nhóm dùng chung các tài khoản này trên cùng một cơ sở dữ liệu: muốn thử đổi mật khẩu hay sửa hồ sơ thì tự đăng ký tài khoản riêng. Email đuôi `.test` không nhận được thư; muốn thử **Quên mật khẩu** thì đăng ký bằng email thật.
 
 ## Dữ liệu mẫu
@@ -148,12 +153,13 @@ App dùng project Firebase `sporthub-97e05` (file `app/google-services.json` đ�
 
 Luật hiện có:
 
-- `users`: mỗi người chỉ tạo/sửa hồ sơ của mình; hồ sơ chỉ có các trường họ tên (1–50 ký tự), email, số điện thoại (10 số, bắt đầu bằng 0), vai trò, ngày tạo; không đổi được vai trò, email, ngày tạo.
-- `courts`: mọi người đã đăng nhập xem được sân; giờ mở cửa phải tròn giờ, trong khoảng 06:00 – 22:00, mở ít nhất 1 tiếng; chỉ tài khoản **chủ sân** tạo được sân của chính mình, chỉ chủ của sân sửa được sân đó và không đổi được chủ. Không ai xóa hẳn sân: "Xóa sân" trong app chỉ đặt `active = false` để giữ lịch sử đặt sân.
-- `bookings`: chỉ người đặt và chủ sân đọc được lượt đặt. Người chơi chỉ đặt được cho chính mình, ở sân đang mở, đúng chủ và đúng tên sân, trong giờ mở cửa, tổng tiền đúng bằng giá × số phút / 60, trạng thái ban đầu `BOOKED`, và phải giữ ô cùng lúc. Chỉ người đặt đổi được trạng thái, và chỉ từ `BOOKED` sang `CANCELLED` hoặc `CHECKED_IN`; không sửa được giá, giờ hay sân. Không ai xóa lượt đặt.
+- `users`: mỗi người chỉ tạo/sửa hồ sơ của mình; họ tên 1–50 ký tự, số điện thoại 10 số bắt đầu bằng 0; không đổi được vai trò, email, ngày tạo, trạng thái khoá hay kết quả duyệt. Chủ sân đăng ký phải ở trạng thái **Chờ duyệt** kèm thông tin cụm sân; bị từ chối thì chỉ được gửi lại (về Chờ duyệt). Chỉ **Admin** liệt kê được mọi người dùng, và chỉ đổi được trạng thái khoá / duyệt của người khác (không phải Admin); từ chối phải có lý do. Không ai đăng ký được vai trò Admin.
+- `courts`: mọi người đã đăng nhập xem được sân; giờ mở cửa phải tròn giờ, trong khoảng 06:00 – 22:00, mở ít nhất 1 tiếng; chỉ **chủ sân đã duyệt, không bị khoá** tạo được sân của chính mình, chỉ chủ của sân sửa được sân đó và không đổi được chủ. Ẩn / hiện sân (`active`, `hiddenBy`) chỉ Admin đổi được; người chơi chỉ thấy sân đang hiện. Không ai xóa hẳn sân: "Xóa sân" trong app chỉ đặt `active = false` để giữ lịch sử đặt sân.
+- `bookings`: chỉ người đặt, chủ sân và Admin (chỉ đọc, để tính số liệu) đọc được lượt đặt. Tài khoản bị khoá không đặt sân, không check-in được. Người chơi chỉ đặt được cho chính mình, ở sân đang mở, đúng chủ và đúng tên sân, trong giờ mở cửa, tổng tiền đúng bằng giá × số phút / 60, trạng thái ban đầu `BOOKED`, và phải giữ ô cùng lúc. Chỉ người đặt đổi được trạng thái, và chỉ từ `BOOKED` sang `CANCELLED` hoặc `CHECKED_IN`; không sửa được giá, giờ hay sân. Không ai xóa lượt đặt.
 - `slots`: mỗi khung 1 tiếng của một sân trong một ngày là một tài liệu có id `{courtId}_{ngày}_{phút}`. Chỉ tạo được ô trỏ tới lượt đặt của chính mình, đúng sân, đúng ngày, nằm trong khung giờ của lượt đó, và lượt đặt phải giữ đủ mọi ô từ đầu đến cuối (không bỏ được ô giữa). Không sửa được ô. Chỉ người đặt xóa được ô, và chỉ khi lượt đặt được hủy trong cùng lần ghi.
+- `activities`: nhật ký cho Admin. Ai đăng nhập cũng ghi được dòng của chính mình (đăng ký, gửi hồ sơ, đặt sân, thêm sân); chỉ Admin đọc; không sửa, không xóa.
 
-> Giai đoạn 3 thêm luật cho `bookings` và `slots`; giai đoạn 5 siết thêm `users` và `bookings` (phải đăng lại). Nếu lưới giờ báo "Không tải được lịch giờ" hoặc Lịch của tôi báo lỗi quyền truy cập thì là chưa đăng lại luật.
+> Giai đoạn 3 thêm luật cho `bookings` và `slots`; giai đoạn 5 siết thêm `users` và `bookings`; bản 1.3 thêm vai trò Admin và `activities` (phải đăng lại). Nếu lưới giờ báo "Không tải được lịch giờ" hoặc Lịch của tôi báo lỗi quyền truy cập thì là chưa đăng lại luật.
 
 ### Chống đặt trùng giờ
 

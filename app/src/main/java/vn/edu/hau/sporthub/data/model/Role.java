@@ -2,10 +2,14 @@ package vn.edu.hau.sporthub.data.model;
 
 import androidx.annotation.Nullable;
 
-/** Vai trò của tài khoản. Trên Firestore lưu bằng key chữ thường ("player" / "owner"). */
+/**
+ * Vai trò của tài khoản. Trên Firestore lưu bằng key chữ thường ("player" / "owner" / "admin").
+ * Admin không đăng ký được từ app: đăng ký như người chơi rồi sửa role = "admin" trên Firebase Console.
+ */
 public enum Role {
     PLAYER("player"),
-    OWNER("owner");
+    OWNER("owner"),
+    ADMIN("admin");
 
     private final String key;
 

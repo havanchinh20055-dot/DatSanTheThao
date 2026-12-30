@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Các tab của Quản trị viên. Chi tiết người dùng là màn con (thanh tab dưới được ẩn). -->
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/admin_nav_graph"
+    app:startDestination="@id/adminOverviewFragment">
+
+    <!-- Mở Chi tiết người dùng từ tab Duyệt hoặc tab Người dùng -->
+    <action
+        android:id="@+id/toUserDetail"
+        app:destination="@id/userDetailFragment" />
+
+    <fragment
+        android:id="@+id/adminOverviewFragment"
+        android:name="vn.edu.hau.sporthub.ui.admin.AdminOverviewFragment"
+        android:label="@string/nav_admin_overview" />
+
+    <fragment
+        android:id="@+id/adminApprovalsFragment"
+        android:name="vn.edu.hau.sporthub.ui.admin.ApprovalsFragment"
+        android:label="@string/nav_admin_approvals" />
+
+    <fragment
+        android:id="@+id/adminUsersFragment"
+        android:name="vn.edu.hau.sporthub.ui.admin.UsersFragment"
+        android:label="@string/nav_admin_users" />
+
+    <fragment
+        android:id="@+id/userDetailFragment"
+        android:name="vn.edu.hau.sporthub.ui.admin.UserDetailFragment"
+        android:label="@string/admin_user_detail_title">
+        <argument
+            android:name="uid"
+            app:argType="string" />
+    </fragment>
+
+    <!-- Dùng lại tab Tài khoản của người dùng: hồ sơ, đổi mật khẩu, giao diện, ngôn ngữ, đăng xuất -->
+    <fragment
+        android:id="@+id/adminAccountFragment"
+        android:name="vn.edu.hau.sporthub.ui.settings.AccountFragment"
+        android:label="@string/nav_account">
+        <action
+            android:id="@+id/toEditProfile"
+            app:destination="@id/adminEditProfileFragment" />
+        <action
+            android:id="@+id/toChangePassword"
+            app:destination="@id/adminChangePasswordFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/adminEditProfileFragment"
+        android:name="vn.edu.hau.sporthub.ui.settings.EditProfileFragment"
+        android:label="@string/account_edit_profile" />
+
+    <fragment
+        android:id="@+id/adminChangePasswordFragment"
+        android:name="vn.edu.hau.sporthub.ui.settings.ChangePasswordFragment"
+        android:label="@string/account_change_password" />
+</navigation>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- id của mỗi mục trùng id đích trong admin_nav_graph.xml để NavigationUI tự chuyển tab -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/adminOverviewFragment" android:icon="@drawable/ic_dashboard" android:title="@string/nav_admin_overview" />
+    <item android:id="@+id/adminApprovalsFragment" android:icon="@drawable/ic_verified" android:title="@string/nav_admin_approvals" />
+    <item android:id="@+id/adminUsersFragment" android:icon="@drawable/ic_group" android:title="@string/nav_admin_users" />
+    <item android:id="@+id/adminAccountFragment" android:icon="@drawable/ic_person" android:title="@string/nav_account" />
+</menu>

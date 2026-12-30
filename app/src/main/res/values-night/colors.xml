@@ -28,6 +28,9 @@
     <color name="sh_ok_bg">#2A3312</color>
     <color name="sh_bad_fg">#F87171</color>
     <color name="sh_bad_bg">#3B1717</color>
+    <!-- Vai trò Chủ sân (chip xanh dương ở màn Admin) -->
+    <color name="sh_info_fg">#7CC0FF</color>
+    <color name="sh_info_bg">#16263A</color>
 
     <color name="cover_football_start">#1F3B2A</color>
     <color name="cover_football_end">#0F1F16</color>

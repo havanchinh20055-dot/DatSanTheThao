@@ -10,7 +10,9 @@ import androidx.navigation.ui.NavigationUI;
 
 import vn.edu.hau.sporthub.R;
 import vn.edu.hau.sporthub.databinding.ActivityOwnerBinding;
+import vn.edu.hau.sporthub.ui.common.AccessRoute;
 import vn.edu.hau.sporthub.ui.common.BottomNavVisibility;
+import vn.edu.hau.sporthub.ui.common.SessionGate;
 import vn.edu.hau.sporthub.ui.common.SystemBarInsets;
 
 /** Màn chính của chủ sân: chứa NavHostFragment và thanh điều hướng dưới. */
@@ -31,5 +33,8 @@ public class OwnerActivity extends AppCompatActivity {
         NavController navController = host.getNavController();
         NavigationUI.setupWithNavController(binding.bottomNav, navController);
         BottomNavVisibility.bind(navController, binding.bottomNav);
+
+        // Bị Admin khoá (hoặc thu hồi duyệt) trong lúc đang dùng app: chuyển ngay sang màn trạng thái.
+        SessionGate.watch(this, d -> d == AccessRoute.Destination.OWNER);
     }
 }

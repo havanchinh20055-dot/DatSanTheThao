@@ -6,4 +6,6 @@
     <dimen name="bottom_nav_height">72dp</dimen>
     <dimen name="segment_height">44dp</dimen>
     <dimen name="launcher_legacy_corner">10dp</dimen>
+    <!-- Viền vàng của thẻ "Chủ sân chờ duyệt" khi có hồ sơ chờ -->
+    <dimen name="admin_hot_stroke">2dp</dimen>
 </resources>

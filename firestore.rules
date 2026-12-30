@@ -2,14 +2,28 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
-    function isOwnerRole() {
-      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'owner';
+    // Hồ sơ của người đang gửi yêu cầu. Gọi get() nhiều lần cùng một tài liệu chỉ tính một lần đọc.
+    function me() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data; }
+    function isOwnerRole() { return me().role == 'owner'; }
+    // Vai trò admin chỉ đặt được bằng tay trên Firebase Console (app không tạo được, xem users.create).
+    function isAdmin() { return signedIn() && me().role == 'admin'; }
+    // Hồ sơ tạo trước khi có Admin không có accountStatus / ownerStatus: coi như ACTIVE / APPROVED.
+    function notLocked() { return me().get('accountStatus', 'ACTIVE') != 'LOCKED'; }
+    function isActiveApprovedOwner() {
+      let u = me();
+      return u.role == 'owner' && u.get('ownerStatus', 'APPROVED') == 'APPROVED'
+        && u.get('accountStatus', 'ACTIVE') == 'ACTIVE';
     }
-    // Sân hợp lệ: đúng các trường của Kế hoạch, giá hợp lý, giờ mở cửa tròn giờ trong khung 06:00 – 22:00
-    // của hệ thống (khớp CourtForm và BookingRules.validOpenHours trong app).
+    // Các trường không đổi trong lần sửa này (kể cả trường chưa từng có).
+    function unchanged(keys) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(keys);
+    }
+
+    // Sân hợp lệ: đúng các trường của Kế hoạch (thêm hiddenBy), giá hợp lý, giờ mở cửa tròn giờ trong khung
+    // 06:00 – 22:00 của hệ thống (khớp CourtForm và BookingRules.validOpenHours trong app).
     function validCourt(d) {
       return d.keys().hasOnly(['name', 'sport', 'address', 'pricePerHour', 'openMinute', 'closeMinute',
-                               'imageUrl', 'ownerId', 'active'])
+                               'imageUrl', 'ownerId', 'active', 'hiddenBy'])
         && d.name is string && d.name.size() > 0 && d.name.size() <= 60
         && d.sport in ['football', 'badminton', 'pickleball', 'tennis']
         && d.address is string && d.address.size() > 0
@@ -18,37 +32,106 @@ service cloud.firestore {
         && d.openMinute >= 360 && d.closeMinute <= 1320 && d.closeMinute - d.openMinute >= 60
         && d.openMinute % 60 == 0 && d.closeMinute % 60 == 0
         && d.address.size() <= 200
-        && d.imageUrl is string && d.imageUrl.size() <= 1000 && d.active is bool;
+        && d.imageUrl is string && d.imageUrl.size() <= 1000 && d.active is bool
+        && d.get('hiddenBy', null) in [null, 'admin', 'system'];
+    }
+    // Trạng thái hiển thị hợp lệ: đang hiện thì không có hiddenBy; ẩn thì hiddenBy = admin / system
+    // (null = chủ sân đã xóa).
+    function validVisibility(d) {
+      return (d.active == true && d.get('hiddenBy', null) == null) || d.active == false;
     }
 
+    // Thông tin cụm sân của chủ sân gửi duyệt.
+    function validOwnerProfile(p) {
+      return p is map && p.keys().hasOnly(['venueName', 'address', 'phone'])
+        && p.venueName is string && p.venueName.size() > 0 && p.venueName.size() <= 80
+        && p.address is string && p.address.size() > 0 && p.address.size() <= 200
+        && p.phone is string && p.phone.matches('^0[0-9]{9}$');
+    }
     // Hồ sơ hợp lệ: đúng các trường, họ tên 1–50 ký tự, SĐT dạng 0xxxxxxxxx (khớp AccountForms trong app).
     function validProfile(d) {
-      return d.keys().hasOnly(['fullName', 'email', 'phone', 'role', 'createdAt'])
+      return d.keys().hasOnly(['fullName', 'email', 'phone', 'role', 'createdAt', 'accountStatus', 'ownerStatus',
+                               'ownerProfile', 'rejectReason', 'reviewedBy', 'reviewedAt', 'submittedAt'])
         && d.fullName is string && d.fullName.size() > 0 && d.fullName.size() <= 50
         && d.phone is string && d.phone.matches('^0[0-9]{9}$');
     }
-    // Hồ sơ người dùng: ai đăng nhập cũng đọc được (chủ sân cần tên/SĐT người đặt),
-    // nhưng chỉ chính chủ được tạo/sửa, và không được đổi vai trò, email, ngày tạo.
+    // Người dùng tự sửa hồ sơ: không đổi vai trò, email, ngày tạo, trạng thái tài khoản, kết quả duyệt.
+    // Ngoại lệ duy nhất: chủ sân bị từ chối sửa thông tin cụm sân rồi gửi lại (REJECTED → PENDING).
+    function selfUpdate(uid) {
+      let d = request.resource.data;
+      return request.auth.uid == uid && validProfile(d)
+        && unchanged(['role', 'email', 'createdAt', 'accountStatus', 'rejectReason', 'reviewedBy', 'reviewedAt'])
+        && (unchanged(['ownerStatus', 'ownerProfile', 'submittedAt'])
+            || (resource.data.role == 'owner' && resource.data.get('ownerStatus', '') == 'REJECTED'
+                && d.ownerStatus == 'PENDING' && validOwnerProfile(d.ownerProfile) && d.submittedAt == request.time));
+    }
+    // Admin sửa người khác (không phải Admin): chỉ trạng thái tài khoản và kết quả duyệt chủ sân.
+    // Không tự khoá chính mình; từ chối phải kèm lý do; duyệt thì xoá lý do cũ; mỗi lần duyệt ghi người duyệt và giờ.
+    function adminUpdate(uid) {
+      let d = request.resource.data;
+      let changed = d.diff(resource.data).affectedKeys();
+      return isAdmin() && request.auth.uid != uid && resource.data.role != 'admin'
+        && changed.hasOnly(['accountStatus', 'ownerStatus', 'rejectReason', 'reviewedBy', 'reviewedAt'])
+        && d.get('accountStatus', 'ACTIVE') in ['ACTIVE', 'LOCKED']
+        && (!changed.hasAny(['ownerStatus', 'rejectReason', 'reviewedBy', 'reviewedAt'])
+            || (resource.data.role == 'owner' && d.ownerStatus in ['APPROVED', 'REJECTED']
+                && d.reviewedBy == request.auth.uid && d.reviewedAt == request.time
+                && (d.ownerStatus == 'APPROVED' ? !('rejectReason' in d)
+                    : (d.rejectReason is string && d.rejectReason.size() > 0 && d.rejectReason.size() <= 300))));
+    }
+    // Hồ sơ người dùng:
+    // - Đọc một hồ sơ: chính mình, Admin, hoặc chủ sân (Lịch hôm nay cần tên/SĐT người đặt).
+    // - Truy vấn cả danh sách: chỉ Admin.
+    // - Tạo: chỉ chính chủ, vai trò người chơi hoặc chủ sân (không tự tạo Admin); chủ sân phải ở trạng thái
+    //   PENDING kèm thông tin cụm sân. Bản app cũ tạo người chơi không có accountStatus vẫn được (coi như ACTIVE).
     match /users/{uid} {
-      allow read: if signedIn();
+      allow get: if signedIn() && (request.auth.uid == uid || isAdmin() || isOwnerRole());
+      allow list: if isAdmin();
       allow create: if signedIn() && request.auth.uid == uid && validProfile(request.resource.data)
-        && request.resource.data.role in ['player', 'owner']
-        && request.resource.data.createdAt == request.time;
-      allow update: if signedIn() && request.auth.uid == uid && validProfile(request.resource.data)
-        && request.resource.data.role == resource.data.role
-        && request.resource.data.email == resource.data.email
-        && request.resource.data.createdAt == resource.data.createdAt;
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.get('accountStatus', 'ACTIVE') == 'ACTIVE'
+        && !request.resource.data.keys().hasAny(['rejectReason', 'reviewedBy', 'reviewedAt'])
+        && ((request.resource.data.role == 'player'
+             && !request.resource.data.keys().hasAny(['ownerStatus', 'ownerProfile', 'submittedAt']))
+            || (request.resource.data.role == 'owner' && request.resource.data.ownerStatus == 'PENDING'
+                && validOwnerProfile(request.resource.data.ownerProfile)
+                && request.resource.data.submittedAt == request.time));
+      allow update: if signedIn() && (selfUpdate(uid) || adminUpdate(uid));
       allow delete: if false;
     }
-    // Sân: ai đăng nhập cũng xem được; chỉ tài khoản chủ sân tạo sân đứng tên mình;
-    // chỉ chủ của sân được sửa, không đổi được chủ. Không xóa hẳn: xóa = đặt active = false.
+    // Sân: ai đăng nhập cũng xem được.
+    // - Tạo: chủ sân đã duyệt và không bị khoá, sân đứng tên mình, đang hiện.
+    // - Chủ sân sửa: như trên, không đổi chủ; không tự đổi active/hiddenBy, trừ khi xóa sân (active = false,
+    //   bỏ hiddenBy). Nhờ vậy chủ sân không tự hiện lại được sân Admin đã ẩn.
+    // - Admin sửa: chỉ active và hiddenBy (ẩn / hiện), không hồi sinh sân chủ sân đã xóa.
+    // Không xóa hẳn: xóa = đặt active = false.
     match /courts/{courtId} {
       allow read: if signedIn();
       allow create: if signedIn() && request.resource.data.ownerId == request.auth.uid
-        && isOwnerRole() && validCourt(request.resource.data);
-      allow update: if signedIn() && resource.data.ownerId == request.auth.uid
-        && request.resource.data.ownerId == resource.data.ownerId && validCourt(request.resource.data);
+        && isActiveApprovedOwner() && validCourt(request.resource.data)
+        && request.resource.data.active == true && request.resource.data.get('hiddenBy', null) == null;
+      allow update: if signedIn() && (
+        (resource.data.ownerId == request.auth.uid && request.resource.data.ownerId == resource.data.ownerId
+          && isActiveApprovedOwner() && validCourt(request.resource.data)
+          && (unchanged(['active', 'hiddenBy'])
+              || (request.resource.data.active == false && request.resource.data.get('hiddenBy', null) == null)))
+        || (isAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['active', 'hiddenBy'])
+          && validCourt(request.resource.data) && validVisibility(request.resource.data)
+          && (resource.data.active == true || resource.data.get('hiddenBy', null) != null)));
       allow delete: if false;
+    }
+
+    // Nhật ký "Hoạt động gần đây": ai đăng nhập cũng ghi được sự kiện của chính mình (không sửa, không xóa);
+    // chỉ Admin đọc.
+    match /activities/{activityId} {
+      allow read: if isAdmin();
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['type', 'message', 'userId', 'createdAt'])
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.type is string && request.resource.data.type.size() <= 40
+        && request.resource.data.message is string && request.resource.data.message.size() <= 200
+        && request.resource.data.createdAt == request.time;
+      allow update, delete: if false;
     }
 
     function courtDoc(id) { return get(/databases/$(database)/documents/courts/$(id)).data; }
@@ -66,16 +149,17 @@ service cloud.firestore {
         && d.startMinute >= 0 && d.endMinute <= 1440 && d.endMinute - d.startMinute >= 60
         && d.totalPrice is int && d.totalPrice >= 0;
     }
-    // Lượt đặt: người đặt và chủ sân đọc được; người khác không.
+    // Lượt đặt: người đặt, chủ sân và Admin (chỉ đọc, để tính số liệu Tổng quan) đọc được; người khác không.
     match /bookings/{bookingId} {
       // resource == null: transaction đặt sân đọc thử id chưa tồn tại để biết lượt đã ghi chưa.
       allow read: if signedIn() && (resource == null || resource.data.userId == request.auth.uid
-                                    || resource.data.ownerId == request.auth.uid);
+                                    || resource.data.ownerId == request.auth.uid || isAdmin());
       // Tạo: đứng tên mình, BOOKED, đúng chủ và đúng tên của sân đang hoạt động, trong giờ mở cửa, tổng tiền
       // đúng giá × số phút / 60 (khớp BookingRules.totalPrice), và khung đầu, khung cuối đã được giữ cho chính lượt này
       // trong cùng transaction (chặn lượt đặt không giữ ô). Các lần gọi courtDoc cùng một tài liệu chỉ tính một lần đọc.
+      // Tài khoản bị khoá không đặt được (kể cả khi dùng bản app cũ không có màn "đã bị khoá").
       allow create: if signedIn() && validBooking(request.resource.data)
-        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.userId == request.auth.uid && notLocked()
         && request.resource.data.status == 'BOOKED' && request.resource.data.checkedInAt == null
         && request.resource.data.createdAt == request.time
         && courtDoc(request.resource.data.courtId).active == true
@@ -90,10 +174,12 @@ service cloud.firestore {
         && getAfter(slotPath(request.resource.data.courtId, request.resource.data.date,
                              request.resource.data.endMinute - 60)).data.bookingId == bookingId;
       // Sửa: chỉ người đặt, chỉ từ BOOKED sang CANCELLED hoặc CHECKED_IN (kèm giờ check-in).
+      // Tài khoản bị khoá không check-in được; hủy thì vẫn cho (trả lại khung giờ cho người khác).
       allow update: if signedIn() && resource.data.userId == request.auth.uid && resource.data.status == 'BOOKED'
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'checkedInAt'])
         && ((request.resource.data.status == 'CANCELLED' && request.resource.data.checkedInAt == null)
-            || (request.resource.data.status == 'CHECKED_IN' && request.resource.data.checkedInAt == request.time));
+            || (request.resource.data.status == 'CHECKED_IN' && request.resource.data.checkedInAt == request.time
+                && notLocked()));
       allow delete: if false;
     }
     // Khung giờ 1 tiếng: "khóa" để không ai đặt trùng. Chỉ tạo khi chưa tồn tại (ghi đè = update, bị chặn),

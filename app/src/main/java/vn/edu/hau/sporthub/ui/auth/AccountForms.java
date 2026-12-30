@@ -13,9 +13,12 @@ import vn.edu.hau.sporthub.util.TextNormalizer;
  * Lỗi vai trò dùng key null vì vai trò không phải ô nhập.
  */
 public final class AccountForms {
-    public enum Field { NAME, EMAIL, PHONE, CURRENT, PASSWORD, CONFIRM }
+    public enum Field { NAME, EMAIL, PHONE, CURRENT, PASSWORD, CONFIRM, VENUE_NAME, VENUE_ADDRESS, VENUE_PHONE }
 
     static final int NAME_MAX = 50;
+    /** Khớp validOwnerProfile trong firestore.rules. */
+    static final int VENUE_NAME_MAX = 80;
+    static final int VENUE_ADDRESS_MAX = 200;
     /** Firebase Authentication yêu cầu mật khẩu tối thiểu 6 ký tự. */
     static final int PASSWORD_MIN = 6;
 
@@ -71,6 +74,30 @@ public final class AccountForms {
         checkName(errors, name);
         checkPhone(errors, phone);
         checkRole(errors, role);
+        return errors;
+    }
+
+    /**
+     * Thông tin cụm sân của chủ sân (đăng ký, hoặc sửa và gửi lại khi bị từ chối): tên 1–80 ký tự,
+     * địa chỉ 1–200 ký tự, SĐT dạng 0xxxxxxxxx. Thêm lỗi vào errors (giữ thứ tự các ô trên màn).
+     */
+    public static Map<Field, Integer> validateVenue(Map<Field, Integer> errors, String venueName, String address,
+                                                    String phone) {
+        String n = venueName == null ? "" : venueName.trim();
+        if (n.isEmpty()) {
+            errors.put(Field.VENUE_NAME, R.string.err_venue_name_required);
+        } else if (n.length() > VENUE_NAME_MAX) {
+            errors.put(Field.VENUE_NAME, R.string.err_venue_name_too_long);
+        }
+        String a = address == null ? "" : address.trim();
+        if (a.isEmpty()) {
+            errors.put(Field.VENUE_ADDRESS, R.string.err_venue_address_required);
+        } else if (a.length() > VENUE_ADDRESS_MAX) {
+            errors.put(Field.VENUE_ADDRESS, R.string.err_venue_address_too_long);
+        }
+        if (!TextNormalizer.isValidPhone(TextNormalizer.normalizePhone(phone))) {
+            errors.put(Field.VENUE_PHONE, R.string.err_phone_invalid);
+        }
         return errors;
     }
 

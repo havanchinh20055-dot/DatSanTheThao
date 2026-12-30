@@ -70,17 +70,25 @@ public class AccountFragment extends Fragment {
             viewModel.summary().observe(getViewLifecycleOwner(), this::renderSummary);
         }
 
-        // Nút tạo 8 sân mẫu: chỉ bản debug, chỉ chủ sân (Kế hoạch mục 6.2)
+        // Nút tạo dữ liệu mẫu (Kế hoạch mục 6.2): chỉ có ở bản debug và ẩn sẵn, để màn hình khi demo giống
+        // bản phát hành. Nhấn giữ dòng phiên bản ở cuối trang mới hiện nút (chủ sân: sân mẫu, người chơi: lượt đặt mẫu).
         if (BuildConfig.DEBUG && requireActivity() instanceof OwnerActivity) {
-            binding.seedCourtsButton.setVisibility(View.VISIBLE);
             binding.seedCourtsButton.setOnClickListener(v -> viewModel.seedCourts());
             viewModel.seedState().observe(getViewLifecycleOwner(), this::renderSeed);
+            revealOnLongPress(binding.seedCourtsButton);
         }
         if (BuildConfig.DEBUG && requireActivity() instanceof PlayerActivity) {
-            binding.seedBookingsButton.setVisibility(View.VISIBLE);
             binding.seedBookingsButton.setOnClickListener(v -> viewModel.seedBookings());
             viewModel.seedBookingsState().observe(getViewLifecycleOwner(), this::renderSeedBookings);
+            revealOnLongPress(binding.seedBookingsButton);
         }
+    }
+
+    private void revealOnLongPress(View button) {
+        binding.versionText.setOnLongClickListener(v -> {
+            button.setVisibility(button.getVisibility() == View.VISIBLE ? View.GONE : View.VISIBLE);
+            return true;
+        });
     }
 
     /** Ba con số của người chơi; lỗi tải thì ẩn cả dải, không làm phiền thẻ hồ sơ. */
@@ -148,7 +156,9 @@ public class AccountFragment extends Fragment {
             binding.fullName.setText(name);
             binding.email.setText(u.email);
             binding.phone.setText(u.phone);
-            binding.roleBadge.setText(u.roleEnum() == Role.OWNER ? R.string.auth_role_owner : R.string.auth_role_player);
+            Role role = u.roleEnum();
+            binding.roleBadge.setText(role == Role.ADMIN ? R.string.role_admin
+                    : role == Role.OWNER ? R.string.auth_role_owner : R.string.auth_role_player);
         }
     }
 

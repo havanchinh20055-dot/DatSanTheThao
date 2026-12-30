@@ -2,6 +2,7 @@ package vn.edu.hau.sporthub.data.repository;
 
 import com.google.firebase.firestore.CollectionReference;
 import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.firestore.FieldValue;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.ListenerRegistration;
 import com.google.firebase.firestore.Query;
@@ -9,7 +10,9 @@ import com.google.firebase.firestore.QuerySnapshot;
 import com.google.firebase.firestore.WriteBatch;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import vn.edu.hau.sporthub.data.SeedCourts;
 import vn.edu.hau.sporthub.data.model.Court;
@@ -22,6 +25,7 @@ import vn.edu.hau.sporthub.data.model.Court;
  * khi gọi ListenerRegistration.remove(), nên ViewModel phải gỡ trong onCleared() để khỏi rò rỉ.
  *
  * Không xóa hẳn sân: xóa = đặt active = false, để các lượt đặt cũ vẫn còn tên sân.
+ * Sân bị ẩn cũng có active = false nhưng kèm hiddenBy ("admin" / "system"), xem {@link Court#visibility()}.
  */
 public class CourtRepository {
     private final FirebaseFirestore db;
@@ -44,9 +48,19 @@ public class CourtRepository {
         return listenList(courts.whereEqualTo("active", true), cb);
     }
 
-    /** Sân đang hoạt động của một chủ sân. Hai điều kiện "bằng" không cần composite index. */
+    /**
+     * Mọi sân của một chủ sân, kể cả sân đang bị ẩn và sân đã xóa (nơi gọi tự lọc theo visibility()):
+     * chủ sân cần thấy sân bị Admin ẩn, Admin cần thấy mọi sân để bật/tắt.
+     */
     public ListenerRegistration listenByOwner(String ownerId, ResultCallback<List<Court>> cb) {
-        return listenList(courts.whereEqualTo("ownerId", ownerId).whereEqualTo("active", true), cb);
+        return listenList(courts.whereEqualTo("ownerId", ownerId), cb);
+    }
+
+    /** Như listenByOwner nhưng đọc một lần (Admin cần danh sách sân trước khi ẩn/hiện hàng loạt). */
+    public void getByOwner(String ownerId, ResultCallback<List<Court>> cb) {
+        courts.whereEqualTo("ownerId", ownerId).get()
+                .addOnSuccessListener(snap -> cb.onSuccess(snap.toObjects(Court.class)))
+                .addOnFailureListener(cb::onError);
     }
 
     /** Một sân; tài liệu không tồn tại thì trả null. */
@@ -83,18 +97,29 @@ public class CourtRepository {
                 .addOnFailureListener(once::onError);
     }
 
-    /** Ghi đè toàn bộ sân (court.id phải có). @DocumentId không được ghi thành trường. */
+    /**
+     * Sửa thông tin sân (court.id phải có). Chỉ ghi các ô của form, KHÔNG ghi active/hiddenBy: nếu ghi đè cả
+     * tài liệu, chủ sân sửa giá lúc Admin vừa ẩn sân sẽ vô tình hiện lại sân (luật bảo mật cũng chặn việc đó).
+     */
     public void update(Court court, ResultCallback<Void> cb) {
         TimeoutCallback<Void> once = TimeoutCallback.schedule(cb);
-        courts.document(court.id).set(court)
+        Map<String, Object> m = new HashMap<>();
+        m.put("name", court.name);
+        m.put("sport", court.sport);
+        m.put("address", court.address);
+        m.put("pricePerHour", court.pricePerHour);
+        m.put("openMinute", court.openMinute);
+        m.put("closeMinute", court.closeMinute);
+        m.put("imageUrl", court.imageUrl);
+        courts.document(court.id).update(m)
                 .addOnSuccessListener(once::onSuccess)
                 .addOnFailureListener(once::onError);
     }
 
-    /** Xóa mềm. */
+    /** Xóa mềm: active = false và bỏ hiddenBy (sân đang bị ẩn mà chủ sân xóa thì cũng thành đã xóa). */
     public void deactivate(String courtId, ResultCallback<Void> cb) {
         TimeoutCallback<Void> once = TimeoutCallback.schedule(cb);
-        courts.document(courtId).update("active", false)
+        courts.document(courtId).update("active", false, "hiddenBy", FieldValue.delete())
                 .addOnSuccessListener(once::onSuccess)
                 .addOnFailureListener(once::onError);
     }

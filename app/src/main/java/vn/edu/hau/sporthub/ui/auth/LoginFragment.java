@@ -15,6 +15,7 @@ import androidx.navigation.fragment.NavHostFragment;
 import vn.edu.hau.sporthub.R;
 import vn.edu.hau.sporthub.data.model.User;
 import vn.edu.hau.sporthub.databinding.FragmentLoginBinding;
+import vn.edu.hau.sporthub.ui.common.AccessRoute;
 import vn.edu.hau.sporthub.ui.common.HomeRouter;
 import vn.edu.hau.sporthub.ui.common.LoadingButton;
 import vn.edu.hau.sporthub.ui.common.SystemBarInsets;
@@ -81,11 +82,8 @@ public class LoginFragment extends Fragment {
         }
         User user = state.data;
         viewModel.consumed();
-        if (user == null) {
-            HomeRouter.openCompleteProfile(requireActivity());
-        } else {
-            HomeRouter.open(requireActivity(), user.roleEnum());
-        }
+        // Điều hướng theo vai trò và trạng thái: bị khoá / chờ duyệt / bị từ chối thì vào màn trạng thái
+        HomeRouter.open(requireActivity(), AccessRoute.of(user));
     }
 
     @Override

@@ -18,6 +18,7 @@ import java.util.Map;
 import vn.edu.hau.sporthub.R;
 import vn.edu.hau.sporthub.data.model.Role;
 import vn.edu.hau.sporthub.databinding.FragmentRegisterBinding;
+import vn.edu.hau.sporthub.ui.common.AccessRoute;
 import vn.edu.hau.sporthub.ui.common.HomeRouter;
 import vn.edu.hau.sporthub.ui.common.LoadingButton;
 import vn.edu.hau.sporthub.ui.common.SystemBarInsets;
@@ -74,7 +75,19 @@ public class RegisterFragment extends Fragment {
                 requireActivity().getOnBackPressedDispatcher().onBackPressed());
         binding.loginButton.setOnClickListener(v -> NavHostFragment.findNavController(this).navigateUp());
         binding.submitButton.setOnClickListener(v -> submit());
+        // Ô cuối của phần chung: chủ sân thì nhảy xuống ô Tên cụm sân, người chơi thì gửi luôn
         (completeProfile ? binding.phoneInput : binding.confirmInput).setOnEditorActionListener((v, id, e) -> {
+            if (id == EditorInfo.IME_ACTION_DONE) {
+                if (selectedRole() == Role.OWNER) {
+                    binding.venueNameInput.requestFocus();
+                } else {
+                    submit();
+                }
+                return true;
+            }
+            return false;
+        });
+        binding.venuePhoneInput.setOnEditorActionListener((v, id, e) -> {
             if (id == EditorInfo.IME_ACTION_DONE) {
                 submit();
                 return true;
@@ -85,7 +98,9 @@ public class RegisterFragment extends Fragment {
             if (isChecked) {
                 binding.roleError.setVisibility(View.GONE);
             }
+            updateOwnerSection();
         });
+        updateOwnerSection(); // sau khi xoay màn hình, nút vai trò đã chọn được khôi phục mà không gọi listener
 
         viewModel.fieldErrors().observe(getViewLifecycleOwner(), this::showFieldErrors);
         viewModel.state().observe(getViewLifecycleOwner(), this::render);
@@ -100,15 +115,34 @@ public class RegisterFragment extends Fragment {
         return id == R.id.roleOwner ? Role.OWNER : null;
     }
 
+    /**
+     * Chọn Chủ sân: hiện mục "Thông tin cụm sân" và đổi nút thành "Gửi hồ sơ" (hồ sơ chờ Quản trị viên duyệt).
+     * SĐT cụm sân để trống thì điền sẵn bằng SĐT cá nhân.
+     */
+    private void updateOwnerSection() {
+        boolean owner = selectedRole() == Role.OWNER;
+        binding.ownerGroup.setVisibility(owner ? View.VISIBLE : View.GONE);
+        if (owner) {
+            binding.submitButton.setText(R.string.register_send_profile);
+            if (AuthUi.text(binding.venuePhoneInput.getText()).isEmpty()) {
+                binding.venuePhoneInput.setText(AuthUi.text(binding.phoneInput.getText()).trim());
+            }
+        } else {
+            binding.submitButton.setText(completeProfile ? R.string.auth_complete_button : R.string.auth_register_button);
+        }
+    }
+
     private void submit() {
         String name = AuthUi.text(binding.nameInput.getText());
         String phone = AuthUi.text(binding.phoneInput.getText());
+        RegisterViewModel.Venue venue = new RegisterViewModel.Venue(AuthUi.text(binding.venueNameInput.getText()),
+                AuthUi.text(binding.venueAddressInput.getText()), AuthUi.text(binding.venuePhoneInput.getText()));
         if (completeProfile) {
-            viewModel.completeProfile(name, phone, selectedRole());
+            viewModel.completeProfile(name, phone, selectedRole(), venue);
         } else {
             viewModel.register(name, AuthUi.text(binding.emailInput.getText()), phone,
                     AuthUi.text(binding.passwordInput.getText()),
-                    AuthUi.text(binding.confirmInput.getText()), selectedRole());
+                    AuthUi.text(binding.confirmInput.getText()), selectedRole(), venue);
         }
     }
 
@@ -118,15 +152,19 @@ public class RegisterFragment extends Fragment {
         AuthUi.showError(binding.phoneLayout, errors, AccountForms.Field.PHONE);
         AuthUi.showError(binding.passwordLayout, errors, AccountForms.Field.PASSWORD);
         AuthUi.showError(binding.confirmLayout, errors, AccountForms.Field.CONFIRM);
+        AuthUi.showError(binding.venueNameLayout, errors, AccountForms.Field.VENUE_NAME);
+        AuthUi.showError(binding.venueAddressLayout, errors, AccountForms.Field.VENUE_ADDRESS);
+        AuthUi.showError(binding.venuePhoneLayout, errors, AccountForms.Field.VENUE_PHONE);
         // Lỗi vai trò dùng key null (vai trò không phải ô nhập)
         binding.roleError.setVisibility(errors.containsKey(null) ? View.VISIBLE : View.GONE);
     }
 
-    private void render(@Nullable UiState<Role> state) {
+    private void render(@Nullable UiState<AccessRoute.Destination> state) {
         boolean loading = state != null && state.status == UiState.Status.LOADING;
         LoadingButton.setLoading(binding.submitButton, loading);
         AuthUi.setEnabled(!loading, binding.rolePlayer, binding.roleOwner, binding.nameLayout,
                 binding.emailLayout, binding.phoneLayout, binding.passwordLayout, binding.confirmLayout,
+                binding.venueNameLayout, binding.venueAddressLayout, binding.venuePhoneLayout,
                 binding.backButton, binding.loginButton);
         if (state == null || loading) {
             return;
@@ -136,9 +174,9 @@ public class RegisterFragment extends Fragment {
             viewModel.consumed();
             return;
         }
-        Role role = state.data;
+        AccessRoute.Destination destination = state.data;
         viewModel.consumed();
-        HomeRouter.open(requireActivity(), role);
+        HomeRouter.open(requireActivity(), destination);
     }
 
     @Override

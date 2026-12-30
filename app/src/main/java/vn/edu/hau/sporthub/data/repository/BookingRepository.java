@@ -205,6 +205,21 @@ public class BookingRepository {
     }
 
     /**
+     * Mọi lượt đặt từ ngày fromDate ("yyyy-MM-dd") trở đi, ở mọi sân, realtime (Tổng quan của Admin: lượt đặt
+     * hôm nay, doanh thu 7 ngày). Chuỗi ngày ISO so sánh theo thứ tự chữ cũng đúng thứ tự ngày; một điều kiện
+     * khoảng trên một trường nên không cần composite index. Luật chỉ cho Admin đọc lượt của người khác.
+     */
+    public ListenerRegistration listenSince(String fromDate, ResultCallback<List<Booking>> cb) {
+        return bookings.whereGreaterThanOrEqualTo("date", fromDate).addSnapshotListener((snap, e) -> {
+            if (e != null) {
+                cb.onError(e);
+            } else {
+                cb.onSuccess(snap.toObjects(Booking.class));
+            }
+        });
+    }
+
+    /**
      * Lượt đặt của người chơi trong vài ngày cho trước, đọc một lần (màn quét check-in chỉ cần hôm nay và
      * ngày mai, không cần cả lịch sử). Mất mạng thì Firestore trả bản trong bộ đệm.
      */

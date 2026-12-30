@@ -53,8 +53,9 @@ Dùng **Firebase BoM** để quản lý phiên bản Firebase. Khai báo mọi t
 ## 5. Phân quyền và chức năng
 
 ### 5.1. Chung
-- Màn hình chờ (Splash) → kiểm tra đăng nhập → vào trang chính theo vai trò.
-- Đăng ký (họ tên, email, số điện thoại, mật khẩu, chọn vai trò: người chơi / chủ sân), đăng nhập, quên mật khẩu (gửi email đặt lại).
+- Màn hình chờ (Splash) → kiểm tra đăng nhập → vào trang chính theo **vai trò và trạng thái** tài khoản (xem bảng điều hướng ở mục 5.4).
+- Đăng ký (họ tên, email, số điện thoại, mật khẩu, chọn vai trò: người chơi / chủ sân), đăng nhập, quên mật khẩu (gửi email đặt lại). Chọn **Chủ sân** thì điền thêm **Thông tin cụm sân** (tên cụm sân, địa chỉ, SĐT), nút đổi thành **Gửi hồ sơ**; hồ sơ ở trạng thái **Chờ duyệt** cho tới khi Quản trị viên duyệt.
+- Trạng thái tài khoản được lắng nghe realtime: Admin khoá / duyệt / từ chối thì máy người đó chuyển màn hình ngay, không cần đăng nhập lại.
 - Cài đặt: xem/sửa thông tin tài khoản, đổi ngôn ngữ Việt/Anh (`AppCompatDelegate.setApplicationLocales`), chế độ sáng/tối/theo hệ thống, đăng xuất.
 
 ### 5.2. Người chơi (role `player`)
@@ -67,10 +68,44 @@ Dùng **Firebase BoM** để quản lý phiên bản Firebase. Khai báo mọi t
 7. **Thông báo:** nhắc trước giờ chơi 30 phút.
 
 ### 5.3. Chủ sân (role `owner`)
-1. **Quản lý sân:** thêm/sửa/xoá sân (tên, môn, địa chỉ, giá/giờ, giờ mở – đóng cửa, URL ảnh).
+1. **Quản lý sân:** thêm/sửa/xoá sân (tên, môn, địa chỉ, giá/giờ, giờ mở – đóng cửa, URL ảnh). Chỉ chủ sân **đã duyệt** và **không bị khoá** mới tạo/sửa được sân. Thẻ sân có chip **Đang hiện** / **Admin đã ẩn** / **Tạm ẩn** (ẩn do hồ sơ bị thu hồi hoặc tài khoản bị khoá).
 2. **Mã QR của sân:** hiển thị ảnh QR (sinh bằng ZXing) để in/dán tại sân; có nút chia sẻ ảnh.
 3. **Lịch đặt hôm nay:** danh sách lượt đặt theo sân, cập nhật realtime; khi khách check-in thì trạng thái đổi ngay.
 4. **Thống kê:** doanh thu và số lượt đặt theo 7 ngày gần nhất, tỉ lệ check-in.
+
+### 5.4. Quản trị viên (role `admin`)
+Không đăng ký được trong app: đăng ký một tài khoản người chơi bình thường, rồi vào Firebase Console sửa `users/{uid}.role` thành `"admin"`.
+
+1. **Tổng quan:** lời chào, 4 ô số liệu (người dùng, chủ sân chờ duyệt, sân đang hiện, lượt đặt hôm nay). Ô "chờ duyệt" viền vàng khi > 0, bấm vào mở tab Duyệt chủ sân với bộ lọc Chờ duyệt. Doanh thu 7 ngày toàn hệ thống (chỉ lượt đã check-in) có biểu đồ cột, cột hôm nay màu lime. 5 hoạt động gần đây, realtime.
+2. **Duyệt chủ sân:** huy hiệu đỏ trên tab = số hồ sơ chờ duyệt; chip Chờ duyệt (n) / Đã duyệt / Từ chối; mỗi thẻ có nút **Từ chối** / **Duyệt**; bấm thẻ mở chi tiết.
+3. **Người dùng:** tìm theo tên hoặc email (không dấu), chip Tất cả / Người chơi / Chủ sân / Bị khoá; mỗi dòng có chữ cái đầu, chip vai trò và chip trạng thái.
+4. **Tài khoản:** dùng lại màn Tài khoản chung, chip **Admin**.
+5. **Chi tiết người dùng** (nút quay lại, không có thanh tab): thông tin, số lượt đặt; với chủ sân có thẻ hồ sơ cụm sân và nút theo trạng thái (Chờ duyệt → Từ chối / Duyệt; Đã duyệt → Thu hồi duyệt; Từ chối → Duyệt lại), danh sách sân kèm công tắc Hiện / Ẩn; nút **Khoá tài khoản** (viền đỏ) / **Mở khoá tài khoản** (nền lime).
+
+Mọi thao tác đều mở bảng xác nhận (bottom sheet); **Từ chối** và **Thu hồi duyệt** bắt buộc nhập lý do (≤ 300 ký tự). Xong hiện Snackbar và ghi một dòng vào `activities`. Mỗi thao tác là **một WriteBatch** (user + các sân + hoạt động) nên không bao giờ ghi dở.
+
+**Quy tắc nghiệp vụ** (lớp thuần `AdminPlan`, có unit test):
+
+| Thao tác | Hồ sơ | Sân của chủ sân |
+| --- | --- | --- |
+| Duyệt | `ownerStatus = APPROVED`, xoá `rejectReason`, ghi `reviewedBy/At` | Hiện lại sân `hiddenBy = system` (nếu tài khoản không bị khoá) |
+| Từ chối / Thu hồi | `ownerStatus = REJECTED`, `rejectReason` | Ẩn mọi sân đang hiện, `hiddenBy = system` |
+| Khoá | `accountStatus = LOCKED` | Ẩn mọi sân đang hiện, `hiddenBy = system` |
+| Mở khoá | `accountStatus = ACTIVE` | Nếu đã duyệt: hiện lại sân `hiddenBy = system` |
+| Công tắc Ẩn / Hiện | – | `active = false, hiddenBy = admin` / `active = true, hiddenBy = null` |
+
+Sân **Admin đã ẩn** không tự hiện lại khi duyệt hay mở khoá. Admin không khoá được chính mình và không thao tác lên tài khoản Admin khác. Người bị khoá không đặt sân, không check-in được (vẫn hủy được lượt của mình). Người chơi chỉ thấy sân `active = true`.
+
+**Điều hướng theo vai trò và trạng thái** (`AccessRoute`, có unit test):
+
+| Tài khoản | Màn hình |
+| --- | --- |
+| Bị khoá (mọi vai trò) | Màn **Tài khoản bị khoá** (biểu tượng khoá đỏ) |
+| Admin | `AdminActivity` |
+| Chủ sân chờ duyệt | Màn **Đang chờ duyệt** (đồng hồ cát vàng, thẻ tóm tắt hồ sơ, chip Chờ duyệt) |
+| Chủ sân bị từ chối | Màn **Hồ sơ bị từ chối** (dấu X đỏ, lý do, nút **Sửa và gửi lại** → về Chờ duyệt) |
+| Chủ sân đã duyệt | `OwnerActivity` |
+| Người chơi | `PlayerActivity` |
 
 ## 6. Cơ sở dữ liệu – Cloud Firestore
 
@@ -82,8 +117,16 @@ Dùng **Firebase BoM** để quản lý phiên bản Firebase. Khai báo mọi t
 | fullName  | string    |                       |
 | email     | string    |                       |
 | phone     | string    |                       |
-| role      | string    | `player` hoặc `owner` |
+| role      | string    | `player`, `owner` hoặc `admin` (admin chỉ đặt tay trên Console) |
 | createdAt | timestamp |                       |
+| accountStatus | string | `ACTIVE` hoặc `LOCKED`. Thiếu trường = `ACTIVE` |
+| ownerStatus | string | Chỉ chủ sân: `PENDING`, `APPROVED`, `REJECTED`. Thiếu trường = `APPROVED` (chủ sân cũ) |
+| ownerProfile | map | Chỉ chủ sân: `{venueName, address, phone}` |
+| submittedAt | timestamp | Lúc gửi (hoặc gửi lại) hồ sơ chủ sân |
+| rejectReason | string | Lý do từ chối / thu hồi; xoá khi được duyệt |
+| reviewedBy, reviewedAt | string, timestamp | uid Admin và lúc duyệt / từ chối gần nhất |
+
+Dữ liệu cũ không cần chuyển đổi: thiếu `accountStatus` coi là đang hoạt động, chủ sân thiếu `ownerStatus` coi là đã duyệt.
 
 **`courts/{courtId}`**
 | Trường       | Kiểu    | Ghi chú                                          |
@@ -96,7 +139,8 @@ Dùng **Firebase BoM** để quản lý phiên bản Firebase. Khai báo mọi t
 | closeMinute  | number  | Ví dụ 1320 = 22:00                               |
 | imageUrl     | string  |                                                  |
 | ownerId      | string  | uid chủ sân                                      |
-| active       | boolean |                                                  |
+| active       | boolean | Người chơi chỉ thấy sân `active = true`          |
+| hiddenBy     | string  | `admin`, `system` hoặc không có. `active = false` mà không có `hiddenBy` = chủ sân đã xoá |
 
 **`bookings/{bookingId}`**
 | Trường                 | Kiểu      | Ghi chú                             |
@@ -120,6 +164,16 @@ Dùng **Firebase BoM** để quản lý phiên bản Firebase. Khai báo mọi t
 
 Khi hủy lượt đặt thì xoá các document slot tương ứng (trong cùng transaction hoặc batch).
 
+**`activities/{id}`** – nhật ký cho mục "Hoạt động gần đây" của Admin
+| Trường    | Kiểu      | Ghi chú |
+| --------- | --------- | ------- |
+| type      | string    | `PLAYER_REGISTERED`, `OWNER_SUBMITTED`, `OWNER_RESUBMITTED`, `OWNER_APPROVED`, `OWNER_REJECTED`, `OWNER_REVOKED`, `USER_LOCKED`, `USER_UNLOCKED`, `COURT_HIDDEN`, `COURT_SHOWN`, `COURT_CREATED`, `BOOKING_CREATED` |
+| message   | string    | Tên người / sân liên quan, ≤ 200 ký tự |
+| userId    | string    | Người tạo ra hoạt động |
+| createdAt | timestamp | `serverTimestamp()` |
+
+Không sửa, không xoá được. Chỉ Admin đọc.
+
 ### 6.2. Dữ liệu mẫu
 Tạo màn hình/nút ẩn chỉ dành cho bản debug (hoặc lớp `SeedData`) để ghi khoảng 8 sân mẫu thuộc một tài khoản chủ sân demo. Kèm hướng dẫn tạo 2 tài khoản demo: `player@sporthub.test` và `owner@sporthub.test`.
 
@@ -130,6 +184,12 @@ Không để Test mode (sau 30 ngày sẽ khoá mọi truy cập). Yêu cầu t�
 - `courts`: chỉ người có `ownerId == request.auth.uid` được tạo/sửa/xoá.
 - `bookings`: người chơi chỉ tạo booking với `userId == request.auth.uid`; người đặt được hủy hoặc check-in booking của mình; chủ sân đọc được booking có `ownerId` là mình.
 - `slots`: chỉ được tạo khi chưa tồn tại; chỉ được xoá bởi người sở hữu booking tương ứng.
+
+Bổ sung cho vai trò Admin:
+- `users`: chính chủ, Admin và chủ sân (để xem tên / SĐT người đặt) đọc được một hồ sơ; chỉ Admin **liệt kê** được tất cả. Đăng ký chủ sân bắt buộc `ownerStatus = PENDING` kèm `ownerProfile`. Chính chủ không tự đổi được `role`, `accountStatus`, `rejectReason`, `reviewedBy/At`; chỉ được chuyển `REJECTED → PENDING` khi gửi lại hồ sơ. Admin chỉ đổi được `accountStatus`, `ownerStatus`, `rejectReason`, `reviewedBy/At` của người khác (không phải Admin); từ chối bắt buộc có lý do.
+- `courts`: chỉ chủ sân **đã duyệt và không bị khoá** tạo/sửa được sân; chủ sân không đổi được `active` / `hiddenBy` (trừ xoá mềm). Admin chỉ đổi được `active` / `hiddenBy` của sân chưa bị xoá.
+- `bookings`: Admin đọc được (chỉ đọc) để tính doanh thu và số lượt; người bị khoá không tạo được lượt đặt, không check-in được.
+- `activities`: Admin đọc; người đăng nhập chỉ tạo được dòng có `userId` là mình, `createdAt = request.time`; không sửa, không xoá.
 
 Lưu file `firestore.rules` trong repo để đưa vào báo cáo.
 
@@ -184,6 +244,24 @@ Client Android không chạy được query bên trong transaction, nên dùng m
 | 10  | Lịch đặt hôm nay (realtime)             | Chủ sân    |
 | 11  | Thống kê                                | Chủ sân    |
 | 12  | Tài khoản & Cài đặt                     | Chung      |
+| 13  | Tài khoản bị khoá / Đang chờ duyệt / Hồ sơ bị từ chối (gửi lại) | Chung / Chủ sân |
+| 14  | Tổng quan (số liệu, doanh thu 7 ngày, hoạt động gần đây) | Admin |
+| 15  | Duyệt chủ sân                           | Admin      |
+| 16  | Người dùng (tìm kiếm, lọc)              | Admin      |
+| 17  | Chi tiết người dùng (duyệt, khoá, ẩn/hiện sân) | Admin |
+
+### 9.1. Kịch bản kiểm thử vai trò Admin
+Dùng 2 máy (hoặc 1 máy ảo + 1 điện thoại): máy A đăng nhập `admin@sporthub.test`, máy B dùng cho chủ sân.
+
+1. **Đăng ký chủ sân:** máy B đăng ký `test.owner1@sporthub.test`, chọn **Chủ sân**, điền Thông tin cụm sân → **Gửi hồ sơ** → vào màn **Đang chờ duyệt**.
+2. **Admin thấy hồ sơ:** máy A, tab Tổng quan: ô "Chủ sân chờ duyệt" tăng 1 và viền vàng, tab Duyệt có huy hiệu đỏ, Hoạt động gần đây có "… gửi hồ sơ chủ sân". Bấm ô số liệu → sang tab Duyệt, lọc Chờ duyệt.
+3. **Duyệt:** bấm **Duyệt** → xác nhận → Snackbar "Đã duyệt hồ sơ". Máy B tự chuyển sang giao diện chủ sân, không cần đăng nhập lại.
+4. **Chủ sân thêm 2 sân:** máy B thêm 2 sân; cả 2 có chip **Đang hiện**; người chơi thấy 2 sân ở Trang chủ.
+5. **Từ chối hồ sơ khác:** đăng ký `test.owner2@sporthub.test` là chủ sân. Máy A bấm **Từ chối** mà để trống lý do → báo lỗi bắt nhập; nhập lý do → xác nhận. Máy owner2 chuyển sang màn **Hồ sơ bị từ chối**, thấy lý do; bấm **Sửa và gửi lại** → về **Đang chờ duyệt**, hồ sơ lại xuất hiện ở tab Duyệt.
+6. **Admin ẩn 1 sân:** máy A, Người dùng → test.owner1 → tắt công tắc 1 sân → xác nhận. Máy B thấy chip **Admin đã ẩn**; người chơi không còn thấy sân đó.
+7. **Khoá chủ sân:** máy A bấm **Khoá tài khoản** → xác nhận. Máy B chuyển sang màn **Tài khoản bị khoá**; sân còn lại thành **Tạm ẩn**, người chơi không thấy sân nào của owner1. Công tắc sân trên máy A bị khoá.
+8. **Mở khoá:** máy A bấm **Mở khoá tài khoản**. Máy B vào lại giao diện chủ sân; sân **Tạm ẩn** hiện lại, sân **Admin đã ẩn** vẫn ẩn.
+9. **Kiểm tra phụ:** Admin không thấy nút khoá trên chính mình (tài khoản Admin không có trong danh sách Người dùng); người chơi bị khoá không vào được màn đặt sân; mọi thao tác trên đều có dòng trong Hoạt động gần đây.
 
 ## 10. Sản phẩm đầu ra
 

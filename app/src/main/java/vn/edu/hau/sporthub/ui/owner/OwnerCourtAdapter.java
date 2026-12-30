@@ -16,6 +16,7 @@ import vn.edu.hau.sporthub.R;
 import vn.edu.hau.sporthub.data.model.Court;
 import vn.edu.hau.sporthub.data.model.Sport;
 import vn.edu.hau.sporthub.databinding.ItemOwnerCourtBinding;
+import vn.edu.hau.sporthub.ui.common.Pill;
 import vn.edu.hau.sporthub.util.MoneyFormat;
 import vn.edu.hau.sporthub.util.TimeUtils;
 
@@ -44,6 +45,7 @@ public class OwnerCourtAdapter extends ListAdapter<Court, OwnerCourtAdapter.Hold
         h.b.cover.setSport(sport);
         h.b.cover.setImageUrl(c.imageUrl);
         h.b.name.setText(c.name);
+        Pill.court(h.b.status, c);
         String sportLabel = sport == null ? "" : ctx.getString(sport.labelRes);
         h.b.meta.setText(ctx.getString(R.string.court_meta, sportLabel, c.address));
         h.b.price.setText(ctx.getString(R.string.court_price_per_hour, MoneyFormat.full(c.pricePerHour)));
@@ -73,7 +75,8 @@ public class OwnerCourtAdapter extends ListAdapter<Court, OwnerCourtAdapter.Hold
             return Objects.equals(a.name, b.name) && Objects.equals(a.sport, b.sport)
                     && Objects.equals(a.address, b.address) && a.pricePerHour == b.pricePerHour
                     && a.openMinute == b.openMinute && a.closeMinute == b.closeMinute
-                    && Objects.equals(a.imageUrl, b.imageUrl);
+                    && Objects.equals(a.imageUrl, b.imageUrl)
+                    && a.active == b.active && Objects.equals(a.hiddenBy, b.hiddenBy);
         }
     };
 }

@@ -40,6 +40,13 @@
                 android:textColor="@color/sh_text"
                 tools:text="Sân bóng Mỹ Đình" />
 
+            <!-- Đang hiện (xanh) / Admin đã ẩn (đỏ) / Tạm ẩn (xám, do tài khoản bị khoá hoặc thu hồi duyệt) -->
+            <TextView
+                android:id="@+id/status"
+                style="@style/Widget.SportHub.StatusPill"
+                android:layout_marginTop="6dp"
+                tools:text="Đang hiện" />
+
             <TextView
                 android:id="@+id/meta"
                 android:layout_width="match_parent"

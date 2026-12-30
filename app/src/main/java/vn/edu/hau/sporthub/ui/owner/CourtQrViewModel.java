@@ -113,7 +113,7 @@ public class CourtQrViewModel extends ViewModel {
     private void load() {
         court.setValue(UiState.loading());
         ServiceLocator.courts().get(courtId, ResultCallback.of(c -> {
-            if (c == null || !c.active) {
+            if (c == null || c.visibility() == Court.Visibility.DELETED) {
                 court.setValue(UiState.error(R.string.court_qr_gone));
             } else {
                 court.setValue(UiState.success(c));
